@@ -54,15 +54,17 @@ const TILTS = [-3, 2, -1.5, 2.5, -2, 1.5];
 export const BOARD_MAX_ITEMS = MANY.length;
 
 /**
- * Com adesivos, os papéis ficam um pouco menores (5 no máximo) e sobram vãos
+ * Com adesivos, os papéis ficam um pouco menores (6 no máximo, 3 em cima e 3
+ * embaixo) e sobram vãos
  * para os adesivos. [x, y, largura máx., altura máx.]
  */
 const WITH_STICKERS: [number, number, number, number][] = [
   [0.07, 0.06, 0.21, 0.37],
   [0.39, 0.05, 0.21, 0.37],
   [0.71, 0.08, 0.21, 0.37],
-  [0.17, 0.55, 0.22, 0.37],
-  [0.58, 0.56, 0.22, 0.37],
+  [0.08, 0.55, 0.2, 0.36],
+  [0.4, 0.56, 0.2, 0.36],
+  [0.72, 0.54, 0.2, 0.36],
 ];
 
 /**
@@ -72,15 +74,15 @@ const WITH_STICKERS: [number, number, number, number][] = [
 const STICKER_SLOTS: { c: [number, number, number, number]; wide?: boolean }[] = [
   { c: [0.335, 0.15, 0.103, 0.172] },
   { c: [0.655, 0.27, 0.092, 0.161] },
-  { c: [0.06, 0.75, 0.127, 0.184] },
-  { c: [0.49, 0.67, 0.103, 0.172] },
-  { c: [0.9, 0.7, 0.115, 0.184] },
+  { c: [0.045, 0.76, 0.08, 0.17] },
+  { c: [0.34, 0.68, 0.09, 0.17] },
+  { c: [0.96, 0.7, 0.065, 0.15] },
   { c: [0.335, 0.36, 0.092, 0.149] },
   { c: [0.04, 0.48, 0.081, 0.149] },
-  { c: [0.49, 0.87, 0.092, 0.149] },
+  { c: [0.66, 0.86, 0.085, 0.15] },
   { c: [0.29, 0.485, 0.17, 0.07], wide: true },
   { c: [0.71, 0.5, 0.15, 0.07], wide: true },
-  { c: [0.89, 0.9, 0.13, 0.08], wide: true },
+  { c: [0.53, 0.95, 0.13, 0.055], wide: true },
   { c: [0.2, 0.965, 0.14, 0.06], wide: true },
 ];
 /** Inclinação dos adesivos (graus), colados meio tortos. */

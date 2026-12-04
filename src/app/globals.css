@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* As artes originais não têm classes: não varrer (e não travar em arquivo sendo copiado). */
+@source not "../../art-source";
 
 :root {
   --accent: #ffd447;
@@ -317,7 +319,13 @@ body {
   font-size: calc(0.42 * var(--dk));
   line-height: 1.1;
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  /* Nomes compridos (pastas reais): 2 linhas e reticências, sem invadir o ícone de baixo. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
   color: #1c1f26;
 }
 .desktop-icon.on-desktop .desktop-icon-label {

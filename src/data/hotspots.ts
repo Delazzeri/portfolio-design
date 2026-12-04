@@ -1,5 +1,5 @@
 import type { Hotspot } from "@/types";
-import { groupSlugs } from "./pieces";
+import { groupSlugs, monitorFolders } from "./pieces";
 
 /**
  * Imagem-base da cena (versão com quadros, telas e mural vazios — as peças
@@ -112,27 +112,9 @@ export const hotspots: Hotspot[] = [
     collection: {
       layout: "desktop",
       title: { pt: "Área de trabalho" },
-      pieceSlugs: [
-        "tela-exemplo-1",
-        "tela-exemplo-2",
-        "tela-exemplo-3",
-        "tela-exemplo-4",
-        "andamento-landing",
-        "andamento-livro",
-        "andamento-identidade",
-        "andamento-quadro",
-      ],
-      // Placeholder: nomes genéricos até o Eduardo definir as pastas reais.
-      folders: [
-        { id: "pasta-1", title: { pt: "Pasta de exemplo 1" }, pieceSlugs: ["tela-exemplo-1", "tela-exemplo-2"] },
-        { id: "pasta-2", title: { pt: "Pasta de exemplo 2" }, pieceSlugs: ["tela-exemplo-3"] },
-        // Projetos não concluídos (`wip`): abrem dentro da janela, sem o visualizador.
-        {
-          id: "em-andamento",
-          title: { pt: "Em andamento" },
-          pieceSlugs: ["andamento-landing", "andamento-livro", "andamento-identidade", "andamento-quadro"],
-        },
-      ],
+      pieceSlugs: groupSlugs.telas,
+      // Pastas de art-source/pecas/monitor (import, seção "monitor"); peças fora de pasta ficam soltas.
+      folders: monitorFolders,
     },
     label: { pt: "Monitor esquerdo", en: "Left monitor" },
     rect: { left: 32.2, top: 32.9, width: 21.7, height: 24.1 },
@@ -217,6 +199,13 @@ export const hotspots: Hotspot[] = [
       rect: { left: 34.981, top: 68.62, width: 6.541, height: 3.212 },
       mask: "/scene/masks/agenda.png",
     },
+  },
+  {
+    id: "tatuagem",
+    // Antebraço do personagem com a tatuagem (camada tattoo.png, scripts/make-tattoo.mjs).
+    pieceSlug: groupSlugs.tatuagem[0] ?? null,
+    label: { pt: "Tatuagem", en: "Tattoo" },
+    rect: { left: 48.1, top: 65.5, width: 7.5, height: 8.3 },
   },
   {
     id: "rascunhos",

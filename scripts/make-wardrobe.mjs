@@ -115,7 +115,12 @@ flush();
  */
 function garment(x0, w, type, colorHex, drop) {
   const hoodie = type === "hoodie";
-  const color = hex(colorHex);
+  // Manga comprida, punho e barra canelados: moletom com capuz e sem capuz ("crew").
+  const long = hoodie || type === "crew";
+  // Preto puro sumiria no fundo escuro do vão: clareia até um preto de tecido.
+  const raw = hex(colorHex);
+  const lum = 0.299 * raw[0] + 0.587 * raw[1] + 0.114 * raw[2];
+  const color = lum < 46 ? raw.map((c) => c + (46 - lum)) : raw;
   const xc = x0 + Math.floor(w / 2);
   const rod = rodY(xc);
   const top = rod + 4;
@@ -131,15 +136,15 @@ function garment(x0, w, type, colorHex, drop) {
 
   // Largura em cada linha: estreita no cabide, abre no ombro e cai reta.
   const halfAt = (v) => (w / 2) * (v < 12 ? 0.68 + 0.32 * Math.sqrt(v / 12) : 1 + Math.max(0, v - h * 0.7) * 0.004);
-  const sleeveEnd = hoodie ? Math.round(h * 0.72) : Math.round(h * 0.22);
+  const sleeveEnd = long ? Math.round(h * 0.72) : Math.round(h * 0.22);
   for (let v = 0; v < h; v++) {
     const hw = halfAt(v);
     for (let u = Math.floor(w / 2 - hw); u < Math.ceil(w / 2 + hw); u++) {
       if (v === h - 1 && (u + Math.floor(u / 3)) % 5 === 0) continue; // barra ondulada
       const rel = (u - (w / 2 - hw)) / (2 * hw); // 0 = costas, 1 = frente
       let k = 0.74 + 0.38 * rel; // luz da janela, à direita
-      if (hoodie && v >= h - 7) k *= u % 2 ? 0.88 : 0.8; // barra canelada
-      if (!hoodie && v >= h - 3) k *= 0.84;
+      if (long && v >= h - 7) k *= u % 2 ? 0.88 : 0.8; // barra canelada
+      if (!long && v >= h - 3) k *= 0.84;
       if (v > sleeveEnd + 3 && Math.abs(rel - 0.35) < 0.05 && Math.floor(v / 11) % 2 === 0) k *= 0.88; // dobra
       set(u, v, shade(color, k));
     }
@@ -149,15 +154,15 @@ function garment(x0, w, type, colorHex, drop) {
   const s1 = Math.round(w * 0.82);
   for (let v = 8; v < sleeveEnd; v++) {
     // A manga desce um pouco para a frente.
-    const shift = Math.round((v / sleeveEnd) * (hoodie ? 1.5 : 0.8));
-    const flare = hoodie ? (v > sleeveEnd - 8 ? -1 : 0) : Math.round(((v - 8) / Math.max(1, sleeveEnd - 8)) * 1.5);
-    const a0 = s0 + shift - (hoodie ? 0 : flare);
+    const shift = Math.round((v / sleeveEnd) * (long ? 1.5 : 0.8));
+    const flare = long ? (v > sleeveEnd - 8 ? -1 : 0) : Math.round(((v - 8) / Math.max(1, sleeveEnd - 8)) * 1.5);
+    const a0 = s0 + shift - (long ? 0 : flare);
     const a1 = s1 + shift + flare;
     for (let u = a0; u <= a1; u++) {
       let k = 0.9 + 0.3 * ((u - a0) / Math.max(1, a1 - a0));
       if (u === a0) k *= 0.62; // costura/sombra da manga
-      if (hoodie && v >= sleeveEnd - 7) k *= u % 2 ? 0.9 : 0.8; // punho
-      if (!hoodie && v >= sleeveEnd - 2) k *= 0.84;
+      if (long && v >= sleeveEnd - 7) k *= u % 2 ? 0.9 : 0.8; // punho
+      if (!long && v >= sleeveEnd - 2) k *= 0.84;
       set(u, v, shade(color, k));
     }
     if (v === sleeveEnd - 1) for (let u = a0; u <= a1; u++) set(u, v + 1, shade(color, 0.55)); // sombra embaixo
@@ -183,6 +188,10 @@ function garment(x0, w, type, colorHex, drop) {
       set(fx, v, shade(color, 1.02));
       set(fx - 1, v, shade(color, v === p0 || v === p1 - 1 ? 0.7 : 1.1));
     }
+  } else if (long) {
+    // Moletom sem capuz: gola careca canelada, mais larga e alta que a da camiseta.
+    for (let v = 0; v < 3; v++)
+      for (let u = Math.floor(w / 2) - 4; u <= Math.floor(w / 2) + 3; u++) set(u, v, shade(color, v === 2 ? 0.55 : u % 2 ? 0.8 : 0.7));
   } else {
     // Gola aparecendo no ombro.
     for (let u = Math.floor(w / 2) - 2; u <= Math.floor(w / 2) + 2; u++) set(u, 1, shade(color, 0.62));
@@ -221,16 +230,18 @@ const EXAMPLE = [
 const catalog = JSON.parse(fs.readFileSync("src/data/catalog.json", "utf8"));
 const real = (catalog.roupas ?? []).filter((r) => r.garment);
 const ITEMS = real.length ? real.map((r) => [r.garment.type, r.garment.color]) : EXAMPLE;
-const WIDTH = { hoodie: 19, tee: 16 };
+const WIDTH = { hoodie: 19, crew: 19, tee: 16 };
 const OVERLAP = 5;
 const START = 12;
 const END = ROD_X1 - 2;
-// Passo entre roupas: encostadas (sobreposição de 5); se não couberem no
-// varão, ficam mais apertadas (até mostrar 4 colunas de cada uma). Sem roupas
-// importadas, o exemplo enche o varão e o que sobra fica de fora.
+// Passo entre roupas: espalhadas pelo varão inteiro. Poucas: mais afastadas
+// (até uns 3 pixels de folga entre elas); muitas: mais apertadas (até mostrar
+// 4 colunas de cada uma). Sem roupas importadas, o exemplo (encostadas) enche o
+// varão e o que sobra fica de fora.
 const steps = ITEMS.map(([type]) => WIDTH[type] - OVERLAP);
 const need = steps.slice(0, -1).reduce((a, b) => a + b, 0) + WIDTH[ITEMS.at(-1)[0]];
-const squeeze = real.length && need > END - START ? Math.max(4 / 14, (END - START - WIDTH[ITEMS.at(-1)[0]]) / (need - WIDTH[ITEMS.at(-1)[0]])) : 1;
+const lastW = WIDTH[ITEMS.at(-1)[0]];
+const squeeze = real.length && ITEMS.length > 1 ? Math.min(1.6, Math.max(4 / 14, (END - START - lastW) / (need - lastW))) : 1;
 if (real.length && squeeze === 4 / 14) console.warn("Roupas demais para o varão: algumas passam do fim.");
 const placed = [];
 let x = START;

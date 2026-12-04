@@ -1,4 +1,4 @@
-import type { Piece, PieceCategory, PieceImage, PieceSpine } from "@/types";
+import type { DesktopFolder, Piece, PieceCategory, PieceImage, PieceSpine } from "@/types";
 import catalog from "./catalog.json";
 
 /**
@@ -7,8 +7,7 @@ import catalog from "./catalog.json";
  * Peças REAIS (quadros, livros, mural, adesivos, canecas, agenda) vêm de `catalog.json`,
  * gerado a partir de art-source/pecas (imagens convertidas para public/pieces).
  * Títulos, descrições, ano e ferramentas: `DETAILS` abaixo (só o que o
- * Eduardo informar; não inventar). Monitor, "Em andamento", celular e
- * rascunhos ainda são PLACEHOLDER.
+ * Eduardo informar; não inventar). Celular e rascunhos ainda são PLACEHOLDER.
  *
  * Exemplo de peça real:
  *
@@ -144,39 +143,50 @@ const roupas: Piece[] = catalog.roupas.length
       placeholder({ slug: `roupa-exemplo-${i}`, title: `Roupa de exemplo ${i}`, category: "branding", count: 1, width: 1200, height: 1200 }),
     );
 
-const telas: Piece[] = [1, 2, 3, 4].map((i) =>
-  placeholder({
-    slug: `tela-exemplo-${i}`,
-    title: `Projeto de exemplo ${i}`,
-    category: i % 2 ? "branding" : "ui",
-    count: 2,
-    width: 1600,
-    height: 1000,
-  }),
-);
+/**
+ * Tatuagem do braço (o Eduardo montou o desenho). Vem de art-source/pecas/tatuagem
+ * (import, seção "tatuagem": uma peça com todas as imagens da pasta); enquanto
+ * a pasta estiver vazia, PLACEHOLDER (desenho provisório de make-tattoo.mjs).
+ */
+const tatuagem: Piece[] = catalog.tatuagem.length
+  ? catalog.tatuagem.map((e) => fromCatalog(e, "other", "Tatuagem"))
+  : [placeholder({ slug: "tatuagem", title: "Tatuagem de exemplo", category: "other", count: 1, width: 900, height: 1200 })];
 
 /**
- * Projetos em andamento (abas do navegador no monitor secundário).
- * Placeholders: um de cada tipo de visualização.
+ * Área de trabalho do monitor principal. Vem de art-source/pecas/monitor (import,
+ * seção "monitor"): cada pasta de lá vira uma pasta aqui (`folder`), cada
+ * arquivo/subpasta uma peça; arquivos soltos ficam soltos. Sem nada importado,
+ * PLACEHOLDER (2 pastas de exemplo).
  */
-const andamento: Piece[] = [
-  {
-    ...placeholder({ slug: "andamento-landing", title: "Landing page de exemplo", category: "ui", count: 1, width: 1440, height: 3600 }),
-    wip: { stage: { pt: "Em produção" }, url: "em-andamento/landing-page", view: "page" },
-  },
-  {
-    ...placeholder({ slug: "andamento-livro", title: "Livro de exemplo", category: "editorial", count: 6, width: 1000, height: 1400 }),
-    wip: { stage: { pt: "Rascunho" }, url: "em-andamento/livro", view: "book" },
-  },
-  {
-    ...placeholder({ slug: "andamento-identidade", title: "Identidade de exemplo", category: "branding", count: 3, width: 1600, height: 1000 }),
-    wip: { stage: { pt: "Em revisão" }, url: "em-andamento/identidade-visual", view: "gallery" },
-  },
-  {
-    ...placeholder({ slug: "andamento-quadro", title: "Quadro de exemplo", category: "poster", count: 2, width: 1000, height: 1400 }),
-    wip: { stage: { pt: "Rascunho" }, url: "em-andamento/quadro", view: "gallery" },
-  },
-];
+type CatalogMonitor = CatalogEntry & { folder?: string };
+const monitorEntries: CatalogMonitor[] = catalog.monitor;
+/** Categoria só pelo que o próprio nome diz (identidade visual, brand…). */
+const monitorCategory = (e: CatalogMonitor): PieceCategory =>
+  /identidade|brand|logo/i.test(`${e.folder ?? ""} ${e.title}`) ? "branding" : "other";
+const telas: Piece[] = monitorEntries.length
+  ? monitorEntries.map((e) => fromCatalog(e, monitorCategory(e), e.title))
+  : [1, 2, 3, 4].map((i) =>
+      placeholder({
+        slug: `tela-exemplo-${i}`,
+        title: `Projeto de exemplo ${i}`,
+        category: i % 2 ? "branding" : "ui",
+        count: 2,
+        width: 1600,
+        height: 1000,
+      }),
+    );
+
+/** Pastas da área de trabalho (na ordem de art-source/pecas/monitor). */
+export const monitorFolders: DesktopFolder[] = monitorEntries.length
+  ? [...new Set(monitorEntries.flatMap((e) => (e.folder ? [e.folder] : [])))].map((folder, i) => ({
+      id: `pasta-${i + 1}`,
+      title: { pt: folder },
+      pieceSlugs: monitorEntries.filter((e) => e.folder === folder).map((e) => e.slug),
+    }))
+  : [
+      { id: "pasta-1", title: { pt: "Pasta de exemplo 1" }, pieceSlugs: ["tela-exemplo-1", "tela-exemplo-2"] },
+      { id: "pasta-2", title: { pt: "Pasta de exemplo 2" }, pieceSlugs: ["tela-exemplo-3"] },
+    ];
 
 /** Capas da agenda (setas trocam; a escolhida fica na agenda da mesa). `images` = [frente, contracapa]. */
 const objetos: Piece[] = catalog.agendas.map((e) => fromCatalog(e, "editorial", "Capa da agenda"));
@@ -197,7 +207,7 @@ const mobile: Piece[] = [
   placeholder({ slug: "mobile-exemplo-2", title: "Peça mobile de exemplo 2", category: "ui", count: 3, width: 390, height: 844 }),
 ];
 
-export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...roupas, ...telas, ...andamento, ...objetos, ...canecas, ...mobile];
+export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...roupas, ...tatuagem, ...telas, ...objetos, ...canecas, ...mobile];
 
 const bySlug = new Map(pieces.map((piece) => [piece.slug, piece]));
 
@@ -213,6 +223,8 @@ export const groupSlugs = {
   adesivos: adesivos.map((p) => p.slug),
   rascunhos: rascunhos.map((p) => p.slug),
   roupas: roupas.map((p) => p.slug),
+  telas: telas.map((p) => p.slug),
+  tatuagem: tatuagem.map((p) => p.slug),
   canecas: canecas.map((p) => p.slug),
   agendas: objetos.map((p) => p.slug),
 };

@@ -136,6 +136,15 @@ export const figurinesProp = {
 };
 
 /**
+ * Tatuagem no antebraço do personagem (o Eduardo tem o braço fechado):
+ * só a tinta, por cima da pele (scripts/make-tattoo.mjs). A imagem-base não é alterada.
+ */
+export const tattooProp = {
+  rect: { left: 48.11, top: 65.495, width: 7.485, height: 8.333 },
+  src: "/scene/tattoo.png?v=2",
+};
+
+/**
  * Estante baixa da esquerda como guarda-roupa aberto: livros, aparelhos e pastas
  * e a divisória saem; um varão de ponta a ponta com moletons e camisetas
  * pendurados de lado, quase no chão
@@ -143,7 +152,7 @@ export const figurinesProp = {
  */
 export const wardrobeProp = {
   rect: { left: 0, top: 55.99, width: 19.38, height: 23.438 },
-  src: "/scene/wardrobe.png?v=3",
+  src: "/scene/wardrobe.png?v=4",
 };
 
 /** Café: boca da caneca (de onde sai a fumaça), em px da imagem-base. */
