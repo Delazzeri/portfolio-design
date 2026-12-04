@@ -124,7 +124,7 @@ export type HotspotArt = {
  * - tv: televisão com um vídeo do YouTube (src/data/tv.ts); sem peças
  */
 export type HotspotCollection = {
-  layout: "shelf" | "board" | "screen" | "desktop" | "contact" | "frame" | "mug" | "cover" | "pen" | "phone" | "assistant" | "papers" | "tv";
+  layout: "shelf" | "board" | "screen" | "desktop" | "contact" | "frame" | "mug" | "cover" | "pen" | "phone" | "assistant" | "papers" | "tv" | "wardrobe";
   /** Nome do grupo (ex.: "Identidade visual"), mostrado na tela e na lista. */
   title?: LocalizedText;
   /** Todas as peças do objeto (no desktop: das pastas e soltas). */

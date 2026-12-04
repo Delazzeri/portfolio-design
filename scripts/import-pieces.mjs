@@ -110,7 +110,31 @@ async function mainColor(input) {
   return { color: hex, textColor: lum > 140 ? "#1b1b1b" : "#f2efe6" };
 }
 
-const SECTIONS = ["quadros", "livros", "mural", "rascunhos", "canecas", "agendas"];
+/**
+ * Cor da roupa: a cor mais comum, sem o fundo (transparente ou quase branco);
+ * se a roupa for branca, sobra o branco mesmo.
+ */
+async function garmentColor(input) {
+  const { data } = await sharp(input).resize(60, 60, { fit: "fill" }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const all = [];
+  for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 128) all.push([data[i], data[i + 1], data[i + 2]]);
+  const notBg = all.filter(([r, g, b]) => !(r > 232 && g > 232 && b > 232));
+  const px = notBg.length > all.length * 0.06 ? notBg : all;
+  const buckets = new Map();
+  for (const [r, g, b] of px) {
+    const key = (r >> 5) + "," + (g >> 5) + "," + (b >> 5);
+    const k = buckets.get(key) ?? { n: 0, r: 0, g: 0, b: 0 };
+    k.n++;
+    k.r += r;
+    k.g += g;
+    k.b += b;
+    buckets.set(key, k);
+  }
+  const best = [...buckets.values()].sort((a, b) => b.n - a.n)[0] ?? { n: 1, r: 128, g: 128, b: 128 };
+  return "#" + [best.r, best.g, best.b].map((v) => Math.round(v / best.n).toString(16).padStart(2, "0")).join("");
+}
+
+const SECTIONS = ["quadros", "livros", "mural", "rascunhos", "roupas", "canecas", "agendas"];
 const only = process.argv.slice(2);
 if (only.some((s) => !SECTIONS.includes(s))) throw new Error(`Seções: ${SECTIONS.join(", ")}`);
 const run = (section) => only.length === 0 || only.includes(section);
@@ -119,7 +143,7 @@ const STICKER_SHEETS = ["arte 06.pdf"];
 const isSheet = (f) => /adesivo/i.test(f) || STICKER_SHEETS.includes(f);
 
 const previous = fs.existsSync("src/data/catalog.json") ? JSON.parse(fs.readFileSync("src/data/catalog.json", "utf8")) : {};
-const catalog = { quadros: [], livros: [], mural: [], adesivos: [], rascunhos: [], canecas: [], agendas: [] };
+const catalog = { quadros: [], livros: [], mural: [], adesivos: [], rascunhos: [], roupas: [], canecas: [], agendas: [] };
 for (const key of Object.keys(catalog)) {
   const section = key === "adesivos" ? "mural" : key;
   if (!run(section)) catalog[key] = previous[key] ?? [];
@@ -229,6 +253,34 @@ if (run("rascunhos") && fs.existsSync(sketchDir))
     console.log("rascunho", slug);
   }
 
+// Roupas (guarda-roupa): cada imagem/PDF é uma peça; cada subpasta é uma peça
+// com várias imagens (frente, costas, detalhes…), em ordem alfabética. Cada peça
+// vira uma roupa pendurada, na cor da 1ª imagem; "moletom"/"hoodie"/"canguru"
+// no nome = moletom, senão camiseta. Depois o guarda-roupa é redesenhado.
+const clothesDir = SRC + "roupas/";
+if (run("roupas") && fs.existsSync(clothesDir)) {
+  const isArt = (f) => isImg(f) || /.pdf$/i.test(f);
+  const entries = fs.readdirSync(clothesDir).filter((f) => isArt(f) || fs.statSync(clothesDir + f).isDirectory()).sort();
+  for (const [i, f] of entries.entries()) {
+    const slug = `roupa-${String(i + 1).padStart(2, "0")}`;
+    const files = fs.statSync(clothesDir + f).isDirectory()
+      ? fs.readdirSync(clothesDir + f).filter(isArt).sort().map((g) => clothesDir + f + "/" + g)
+      : [clothesDir + f];
+    const images = [];
+    for (const [j, file] of files.entries()) {
+      const input = /.pdf$/i.test(file) ? await pdfImage(file, 2400) : file;
+      images.push(await saveImage(input, slug, String(j + 1).padStart(2, "0"), { full: 2000, thumb: 480 }));
+    }
+    if (!images.length) continue;
+    const garment = {
+      type: /moletom|hoodie|canguru|blusa/i.test(f) ? "hoodie" : "tee",
+      color: await garmentColor(/.pdf$/i.test(files[0]) ? await pdfImage(files[0], 600) : files[0]),
+    };
+    catalog.roupas.push({ slug, title: `Roupa ${i + 1}`, source: f, images, garment });
+    console.log("roupa", slug, images.length, catalog.roupas.at(-1)?.garment);
+  }
+}
+
 // Canecas (estampa = textura da volta inteira: arte 1 na metade esquerda, arte 2 na direita)
 if (run("canecas")) for (const [i, f] of fs.readdirSync(SRC + "canecas").filter(isImg).sort().entries()) {
   const slug = `caneca-${String(i + 1).padStart(2, "0")}`;
@@ -263,3 +315,9 @@ for (const [i, f] of agendaFiles.filter((f) => !/^contracapa/i.test(f)).entries(
 
 fs.writeFileSync("src/data/catalog.json", JSON.stringify(catalog, null, 2) + "\n");
 console.log("catalog ok");
+
+// Guarda-roupa: uma roupa por peça, na cor dela.
+if (run("roupas")) {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, ["scripts/make-wardrobe.mjs"], { stdio: "inherit" });
+}

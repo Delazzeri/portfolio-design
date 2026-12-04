@@ -17,8 +17,8 @@ const W = info.width;
 const H = info.height;
 
 // Camada (px da imagem-base).
-const X0 = 760;
-const Y0 = 100;
+const X0 = 750;
+const Y0 = 90;
 const X1 = 1590;
 const Y1 = 985;
 const LW = X1 - X0;
@@ -28,9 +28,9 @@ const N = LW * LH;
 // Quadros a apagar (moldura + sombra), medidos na arte.
 const FRAMES = [
   // Quadro grande (com a sombra).
-  { x0: 795, y0: 118, x1: 1198, y1: 680 },
+  { x0: 772, y0: 104, x1: 1219, y1: 692 },
   // Os dois quadros (o do meio e o de trás do monitor), com o vão entre eles.
-  { x0: 1219, y0: 150, x1: 1568, y1: 982 },
+  { x0: 1219, y0: 140, x1: 1574, y1: 984 },
 ];
 // O monitor fica na frente do quadro de baixo: não é apagado (canto chanfrado).
 // No preenchimento ele é borda "livre" (não empresta cor), para o branco do
@@ -77,7 +77,7 @@ for (const k of unknown) {
   const t = (k - l) / Math.max(1, r - l);
   for (let c = 0; c < 3; c++) val[c][k] = val[c][l] * (1 - t) + val[c][r] * t;
 }
-for (let it = 0; it < 5000; it++)
+for (let it = 0; it < 4000; it++)
   for (let j = 0; j < unknown.length; j++) {
     const k = unknown[j];
     const q = nbs[j];
@@ -86,7 +86,7 @@ for (let it = 0; it < 5000; it++)
       const v = val[c];
       let sum = 0;
       for (const n of q) sum += v[n];
-      v[k] += 1.9 * (sum / q.length - v[k]);
+      v[k] += 1.98 * (sum / q.length - v[k]);
     }
   }
 
@@ -124,14 +124,6 @@ const unwarp = (x, y) => {
   return [Math.floor((x - TV.x) / AP), Math.min(AH - 1, Math.floor(((y - t) / (BOTTOM - t)) * AH))];
 };
 
-const get = (gx, gy) => {
-  const lx = gx - X0;
-  const ly = gy - Y0;
-  const o = (ly * LW + lx) * 4;
-  if (out[o + 3]) return [out[o], out[o + 1], out[o + 2]];
-  const i = (gy * W + gx) * 3;
-  return [data[i], data[i + 1], data[i + 2]];
-};
 const put = (gx, gy, [r, g, b]) => {
   const o = ((gy - Y0) * LW + (gx - X0)) * 4;
   out[o] = r;
@@ -161,17 +153,7 @@ block(AW - 6, AH - 2, 1, 1, [230, 70, 64]);
 block(2, 2, AW - 4, AH - 5, SCREEN_OFF);
 for (let i = 0; i < 16; i++) block(8 + i, 3 + Math.floor(i * 0.9), 1, 1, [22, 24, 30]);
 
-// Sombra na parede (a luz vem da janela, à direita): para a esquerda e para baixo.
-for (let y = TV.y - 2 * AP; y < BOTTOM + 3 * AP; y++)
-  for (let x = TV.x - 3 * AP; x < TV.x + TV.w; x++) {
-    if (unwarp(x, y)) continue;
-    const core = unwarp(x + AP, y - AP);
-    const soft = core || unwarp(x + 2 * AP, y - 2 * AP);
-    if (!soft) continue;
-    const [r, g, b] = get(x, y);
-    const k = core ? 0.68 : 0.82;
-    put(x, y, [r * k, g * k, b * k].map(Math.round));
-  }
+// Sem sombra na parede (pedido do Eduardo: a TV fica rente à parede).
 // TV entortada na perspectiva da parede.
 for (let y = Math.floor(TV.y); y < BOTTOM; y++)
   for (let x = TV.x; x < TV.x + TV.w; x++) {

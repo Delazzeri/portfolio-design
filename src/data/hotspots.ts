@@ -81,19 +81,19 @@ export const hotspots: Hotspot[] = [
     id: "quadro-cidade",
     pieceSlug: null,
     // Zoom + setas para trocar a imagem; a escolhida fica no quadro.
-    // O quadro foi descido 3,472% (80 px) pela camada tools-frame.png.
+    // O quadro foi esticado para baixo 3,472% (80 px) pela camada tools-frame.png.
     collection: { layout: "frame", pieceSlugs: groupSlugs.quadros },
     label: { pt: "Quadro da direita", en: "Right frame" },
-    rect: { left: 64.0, top: 10.872, width: 6.1, height: 16.5 },
+    rect: { left: 64.0, top: 7.4, width: 6.1, height: 20.0 },
     art: {
       kind: "frame",
       // Área interna inteira até a moldura (scripts/measure-frame-fill.mjs sobre a
       // camada tools-frame.png, máscara alargada 3 px): sem borda clara em volta da arte.
-      rect: { left: 64.462, top: 11.589, width: 5.257, height: 14.887 },
-      mask: "/scene/masks/frame-d-fill.png",
+      rect: { left: 64.462, top: 8.116, width: 5.257, height: 18.359 },
+      mask: "/scene/masks/frame-d-fill.png?v=2",
       // Cantos da máscara: o topo é inclinado.
       quad: [
-        [0, 0.056],
+        [0, 0.046],
         [1, 0],
         [1, 0.99],
         [0, 1],
@@ -172,16 +172,13 @@ export const hotspots: Hotspot[] = [
     rect: { left: 74.61, top: 36.46, width: 7.51, height: 24.31 },
   },
   {
-    id: "estante-baixa",
+    id: "guarda-roupa",
     pieceSlug: null,
-    label: { pt: "Estante baixa", en: "Low shelf" },
-    rect: { left: 0.0, top: 57.3, width: 9.1, height: 19.5 },
-  },
-  {
-    id: "pastas",
-    pieceSlug: null,
-    label: { pt: "Pastas", en: "Binders" },
-    rect: { left: 9.4, top: 63.8, width: 8.7, height: 13.7 },
+    // Estante baixa como guarda-roupa (camada wardrobe.png, scripts/make-wardrobe.mjs):
+    // zoom → cada roupa pendurada abre uma peça (caixas em src/data/wardrobe.json).
+    collection: { layout: "wardrobe", pieceSlugs: groupSlugs.roupas },
+    label: { pt: "Guarda-roupa", en: "Wardrobe" },
+    rect: { left: 0.0, top: 56.5, width: 19.0, height: 22.3 },
   },
   // Objetos da mesa: peças únicas (zoom + visualizador). Rects medidos na arte.
   {

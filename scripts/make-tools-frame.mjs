@@ -1,7 +1,6 @@
-// Parede da direita (abaixo da cortina): tira o quadro pequeno de baixo e desce
-// o quadro de cima (o do pôster "Ferramentas"), SEM alterar a imagem-base:
-// gera uma camada PNG com a parede refeita e o quadro de cima redesenhado
-// SHIFT px mais para baixo. O pôster (SlotArt) usa o rect descido.
+// Parede da direita (abaixo da cortina): tira o quadro pequeno de baixo
+// e estica o quadro de cima (o editável) até onde ficava o de baixo, SEM alterar
+// a imagem-base: gera uma camada PNG com a parede refeita e o quadro redesenhado.
 // Uso: node scripts/make-tools-frame.mjs → imprime o deslocamento em %.
 import sharp from "sharp";
 
@@ -109,19 +108,25 @@ for (const k of unknown) {
   for (let c = 0; c < 3; c++) out[k * 4 + c] = Math.max(0, Math.min(255, Math.round(val[c][k] + d * 0.6)));
   out[k * 4 + 3] = 255;
 }
-// Quadro de cima redesenhado SHIFT px abaixo.
-for (let y = 0; y < LH; y++)
+// Quadro de cima redesenhado ESTICADO: o topo fica onde estava e a base desce
+// SHIFT px (pedido do Eduardo: quadro maior, sem a marca do lugar antigo).
+// As linhas do meio repetem a linha SPLIT (os lados do quadro são verticais).
+const SPLIT = 360; // px da imagem-base, no meio do quadro
+for (let y = 0; y < LH; y++) {
+  const gy = y + Y0;
+  const sy = gy < SPLIT ? gy : gy >= SPLIT + SHIFT ? gy - SHIFT : SPLIT;
+  const ry = sy - Y0;
+  if (ry < 0 || ry >= LH) continue;
   for (let x = 0; x < LW; x++) {
-    if (!frame[y * LW + x]) continue;
-    const ty = y + SHIFT;
-    if (ty >= LH) continue;
-    const i = ((y + Y0) * W + (x + X0)) * 3;
-    const o = (ty * LW + x) * 4;
+    if (!frame[ry * LW + x]) continue;
+    const i = (sy * W + (x + X0)) * 3;
+    const o = (y * LW + x) * 4;
     out[o] = data[i];
     out[o + 1] = data[i + 1];
     out[o + 2] = data[i + 2];
     out[o + 3] = 255;
   }
+}
 
 await sharp(out, { raw: { width: LW, height: LH, channels: 4 } }).png().toFile(OUT);
 const r3 = (v) => Math.round(v * 1000) / 1000;

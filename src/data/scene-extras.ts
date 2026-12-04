@@ -104,24 +104,24 @@ export const echoDot = {
 };
 
 /**
- * Parede da direita: o quadro pequeno some e o quadro do pôster "Ferramentas"
- * desce 80 px (camada com a parede refeita e o quadro redesenhado,
+ * Parede da direita: o quadro pequeno some e o quadro editável é esticado
+ * 80 px para baixo (camada com a parede refeita e o quadro redesenhado,
  * scripts/make-tools-frame.mjs). A imagem-base não é alterada.
  */
 export const toolsFrame = {
   rect: { left: 63.59, top: 6.076, width: 7.146, height: 26.519 },
-  src: "/scene/tools-frame.png",
+  src: "/scene/tools-frame.png?v=2",
 };
 
 /**
  * Televisão de parede no lugar dos três quadros (o grande, o do meio e o de
- * trás do monitor): camada com a parede refeita, a sombra e a TV desenhada
+ * trás do monitor): camada com a parede refeita e a TV desenhada
  * (scripts/make-tv.mjs). O vídeo vai por cima, na tela (TvScreen). A imagem-base
  * não é alterada.
  */
 export const tvProp = {
-  rect: { left: 18.411, top: 4.34, width: 20.107, height: 38.411 },
-  src: "/scene/tv.png?v=3",
+  rect: { left: 18.169, top: 3.906, width: 20.349, height: 38.845 },
+  src: "/scene/tv.png?v=5",
 };
 
 /**
@@ -133,6 +133,17 @@ export const tvProp = {
 export const figurinesProp = {
   rect: { left: 0, top: 45.139, width: 15.504, height: 13.021 },
   src: "/scene/figurines.png?v=3",
+};
+
+/**
+ * Estante baixa da esquerda como guarda-roupa aberto: livros, aparelhos e pastas
+ * e a divisória saem; um varão de ponta a ponta com moletons e camisetas
+ * pendurados de lado, quase no chão
+ * (scripts/make-wardrobe.mjs). A imagem-base não é alterada.
+ */
+export const wardrobeProp = {
+  rect: { left: 0, top: 55.99, width: 19.38, height: 23.438 },
+  src: "/scene/wardrobe.png?v=3",
 };
 
 /** Café: boca da caneca (de onde sai a fumaça), em px da imagem-base. */

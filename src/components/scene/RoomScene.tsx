@@ -18,7 +18,7 @@ import {
 import type { Hotspot as HotspotData, Piece } from "@/types";
 import { hotspots, scene } from "@/data/hotspots";
 import { getPiece, getPieces, pieces } from "@/data/pieces";
-import { clockDisplay, echoDot, figurinesProp, phoneProp, toolsFrame, tvProp } from "@/data/scene-extras";
+import { clockDisplay, echoDot, figurinesProp, phoneProp, toolsFrame, tvProp, wardrobeProp } from "@/data/scene-extras";
 import { tv } from "@/data/tv";
 import { useSecond } from "@/lib/clock";
 import { phaseForHour } from "@/lib/daylight";
@@ -48,6 +48,7 @@ import { DesktopView, type DesktopFolderView } from "./zoom/DesktopView";
 import { ScreenView } from "./zoom/ScreenView";
 import { ShelfView } from "./zoom/ShelfView";
 import { PapersView } from "./zoom/PapersView";
+import { WardrobeView } from "./zoom/WardrobeView";
 import { TvView } from "./zoom/TvView";
 import { TvScreen } from "./TvScreen";
 
@@ -74,6 +75,7 @@ const COLLECTION_NOUN = {
   assistant: "",
   papers: "rascunhos",
   tv: "",
+  wardrobe: "roupas",
 } as const;
 
 /** Escolhas do visitante (imagem do quadro, estilo da caneca, aba…), lembradas neste navegador. */
@@ -395,7 +397,7 @@ export function RoomScene() {
             {/* Objetos trocados (camadas por cima da arte): celular no lugar da mesa
                 digitalizadora, caixa de som no lugar do vaso, TV no lugar de dois quadros,
                 miniaturas das ferramentas no lugar da planta e do notebook */}
-            {[echoDot, phoneProp, toolsFrame, tvProp, figurinesProp].map((prop) => (
+            {[echoDot, phoneProp, toolsFrame, tvProp, figurinesProp, wardrobeProp].map((prop) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={prop.src}
@@ -529,6 +531,9 @@ export function RoomScene() {
                   )}
                   {focusHotspot.collection?.layout === "papers" && focusHotspot.art && (
                     <PapersView art={focusHotspot.art} items={getPieces(focusHotspot.collection.pieceSlugs)} onOpen={open} />
+                  )}
+                  {focusHotspot.collection?.layout === "wardrobe" && (
+                    <WardrobeView items={getPieces(focusHotspot.collection.pieceSlugs)} onOpen={open} />
                   )}
                   {focusHotspot.collection?.layout === "screen" && focusHotspot.art && (
                     <ScreenView

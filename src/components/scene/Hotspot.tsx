@@ -18,6 +18,7 @@ export function isInteractive(h: HotspotData): boolean {
     h.collection?.layout === "contact" ||
     h.collection?.layout === "pen" ||
     h.collection?.layout === "assistant" ||
+    h.collection?.layout === "tv" ||
     Boolean(h.action)
   );
 }

@@ -133,6 +133,17 @@ const rascunhos: Piece[] = catalog.rascunhos.length
       placeholder({ slug: `rascunho-exemplo-${i}`, title: `Rascunho de exemplo ${i}`, category: "process", count: 1, width: 1000, height: 1400 }),
     );
 
+/**
+ * Roupas criadas pelo Eduardo, penduradas no guarda-roupa (cada roupa clicável).
+ * Vêm de art-source/pecas/roupas (import, seção "roupas"); enquanto a pasta
+ * estiver vazia, PLACEHOLDER.
+ */
+const roupas: Piece[] = catalog.roupas.length
+  ? catalog.roupas.map((e) => fromCatalog(e, "branding", "Peça de roupa"))
+  : [1, 2, 3, 4].map((i) =>
+      placeholder({ slug: `roupa-exemplo-${i}`, title: `Roupa de exemplo ${i}`, category: "branding", count: 1, width: 1200, height: 1200 }),
+    );
+
 const telas: Piece[] = [1, 2, 3, 4].map((i) =>
   placeholder({
     slug: `tela-exemplo-${i}`,
@@ -186,7 +197,7 @@ const mobile: Piece[] = [
   placeholder({ slug: "mobile-exemplo-2", title: "Peça mobile de exemplo 2", category: "ui", count: 3, width: 390, height: 844 }),
 ];
 
-export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...telas, ...andamento, ...objetos, ...canecas, ...mobile];
+export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...roupas, ...telas, ...andamento, ...objetos, ...canecas, ...mobile];
 
 const bySlug = new Map(pieces.map((piece) => [piece.slug, piece]));
 
@@ -201,6 +212,7 @@ export const groupSlugs = {
   mural: mural.map((p) => p.slug),
   adesivos: adesivos.map((p) => p.slug),
   rascunhos: rascunhos.map((p) => p.slug),
+  roupas: roupas.map((p) => p.slug),
   canecas: canecas.map((p) => p.slug),
   agendas: objetos.map((p) => p.slug),
 };
