@@ -158,7 +158,7 @@ const tatuagem: Piece[] = catalog.tatuagem.length
  * arquivo/subpasta uma peça; arquivos soltos ficam soltos. Sem nada importado,
  * PLACEHOLDER (2 pastas de exemplo).
  */
-type CatalogMonitor = CatalogEntry & { folder?: string };
+type CatalogMonitor = CatalogEntry & { folder?: string; subfolder?: string };
 const monitorEntries: CatalogMonitor[] = catalog.monitor;
 /** Categoria só pelo que o próprio nome diz (identidade visual, brand…). */
 const monitorCategory = (e: CatalogMonitor): PieceCategory =>
@@ -176,13 +176,25 @@ const telas: Piece[] = monitorEntries.length
       }),
     );
 
-/** Pastas da área de trabalho (na ordem de art-source/pecas/monitor). */
+/**
+ * Pastas da área de trabalho (na ordem de art-source/pecas/monitor). Subpastas
+ * de lá (ex.: Logos, Posts) viram pastas dentro da pasta (`parent`).
+ */
 export const monitorFolders: DesktopFolder[] = monitorEntries.length
-  ? [...new Set(monitorEntries.flatMap((e) => (e.folder ? [e.folder] : [])))].map((folder, i) => ({
-      id: `pasta-${i + 1}`,
-      title: { pt: folder },
-      pieceSlugs: monitorEntries.filter((e) => e.folder === folder).map((e) => e.slug),
-    }))
+  ? [...new Set(monitorEntries.flatMap((e) => (e.folder ? [e.folder] : [])))].flatMap((folder, i) => {
+      const id = `pasta-${i + 1}`;
+      const inFolder = monitorEntries.filter((e) => e.folder === folder);
+      const subs = [...new Set(inFolder.flatMap((e) => (e.subfolder ? [e.subfolder] : [])))];
+      return [
+        { id, title: { pt: folder }, pieceSlugs: inFolder.filter((e) => !e.subfolder).map((e) => e.slug) },
+        ...subs.map((sub, j) => ({
+          id: `${id}-${j + 1}`,
+          title: { pt: sub },
+          parent: id,
+          pieceSlugs: inFolder.filter((e) => e.subfolder === sub).map((e) => e.slug),
+        })),
+      ];
+    })
   : [
       { id: "pasta-1", title: { pt: "Pasta de exemplo 1" }, pieceSlugs: ["tela-exemplo-1", "tela-exemplo-2"] },
       { id: "pasta-2", title: { pt: "Pasta de exemplo 2" }, pieceSlugs: ["tela-exemplo-3"] },

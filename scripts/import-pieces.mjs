@@ -9,8 +9,9 @@
 //   recortada em adesivos soltos (scripts/stickers.mjs); adesivos avulsos em
 //   mural/adesivos/ entram um por arquivo
 // - monitor: cada pasta vira uma pasta da área de trabalho; dentro, cada
-//   imagem/PDF é uma peça (PDF = galeria com todas as páginas) e cada subpasta
-//   é uma peça com as imagens dela; arquivos soltos ficam soltos na área de trabalho
+//   imagem/PDF é uma peça (PDF = galeria com todas as páginas); subpastas viram
+//   pastas dentro da pasta (cada imagem dela, uma peça); arquivos soltos ficam
+//   soltos na área de trabalho
 // - agendas: capa aberta (contracapa à esquerda, frente à direita) vira frente +
 //   contracapa; "contracapa NN.png/jpg" substitui a contracapa da "capa NN"
 // Uso: node scripts/import-pieces.mjs                (refaz tudo; títulos extras em pieces.ts › DETAILS)
@@ -309,25 +310,31 @@ if (run("monitor") && fs.existsSync(monitorDir)) {
     return slug;
   };
   /** Uma peça de um arquivo (imagem ou PDF) ou de uma pasta de imagens. */
-  async function monitorPiece(path, name, folder) {
-    const slug = uniqueSlug("monitor-" + slugify((folder ? folder + " " : "") + titleOf(name)).slice(0, 60));
-    let images = [];
-    if (isDir(path)) {
-      const inner = fs.readdirSync(path).filter(isArt).sort((a, b) => a.localeCompare(b, "pt", { numeric: true }));
-      for (const [j, g] of inner.entries()) {
-        const input = /.pdf$/i.test(g) ? await pdfImage(path + "/" + g, 2400) : path + "/" + g;
-        images.push(await saveImage(input, slug, String(j + 1).padStart(2, "0"), { full: 2000, thumb: 480 }));
-      }
-    } else if (/.pdf$/i.test(name)) images = await savePdfPages(path, slug);
-    else images = [await saveImage(path, slug, "01", { full: 2000, thumb: 480 })];
+  const byName = (a, b) => a.localeCompare(b, "pt", { numeric: true });
+  /** Uma peça de um arquivo (imagem ou PDF), dentro de `folder` (e `subfolder`), se houver. */
+  async function monitorPiece(path, name, folder, subfolder) {
+    const where = [folder, subfolder].filter(Boolean).join(" ");
+    const slug = uniqueSlug("monitor-" + slugify((where ? where + " " : "") + titleOf(name)).slice(0, 60));
+    const images = /\.pdf$/i.test(name) ? await savePdfPages(path, slug) : [await saveImage(path, slug, "01", { full: 2000, thumb: 480 })];
     if (!images.length) return;
-    catalog.monitor.push({ slug, title: titleOf(name), source: (folder ? folder + "/" : "") + name, ...(folder ? { folder: titleOf(folder) } : {}), images });
+    catalog.monitor.push({
+      slug,
+      title: titleOf(name),
+      source: [folder, subfolder, name].filter(Boolean).join("/"),
+      ...(folder ? { folder: titleOf(folder) } : {}),
+      ...(subfolder ? { subfolder: titleOf(subfolder) } : {}),
+      images,
+    });
     console.log("monitor", slug, images.length);
   }
-  const top = fs.readdirSync(monitorDir).sort((a, b) => a.localeCompare(b, "pt", { numeric: true }));
+  const top = fs.readdirSync(monitorDir).sort(byName);
   for (const name of top.filter((n) => isDir(monitorDir + n))) {
-    const entries = fs.readdirSync(monitorDir + name).filter((g) => isArt(g) || isDir(monitorDir + name + "/" + g));
-    for (const g of entries.sort((a, b) => a.localeCompare(b, "pt", { numeric: true }))) await monitorPiece(monitorDir + name + "/" + g, g, name);
+    const dir = monitorDir + name + "/";
+    const entries = fs.readdirSync(dir).sort(byName);
+    for (const g of entries.filter((g) => !isDir(dir + g) && isArt(g))) await monitorPiece(dir + g, g, name, null);
+    // Subpastas (ex.: Logos, Posts): pastas dentro da pasta.
+    for (const sub of entries.filter((g) => isDir(dir + g)))
+      for (const g of fs.readdirSync(dir + sub).filter(isArt).sort(byName)) await monitorPiece(dir + sub + "/" + g, g, name, sub);
   }
   for (const name of top.filter((n) => !isDir(monitorDir + n) && isArt(n))) await monitorPiece(monitorDir + name, name, null);
 }

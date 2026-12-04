@@ -98,6 +98,7 @@ function desktopParts(h: HotspotData): { folders: DesktopFolderView[]; files: Pi
     id: f.id,
     title: t(f.title),
     pieces: getPieces(f.pieceSlugs),
+    parent: f.parent,
   }));
   const inFolder = new Set(folders.flatMap((f) => f.pieces.map((p) => p.slug)));
   const files = getPieces(h.collection?.pieceSlugs ?? []).filter((p) => !inFolder.has(p.slug));
@@ -456,7 +457,7 @@ export function RoomScene() {
                       h.collection?.layout === "desktop"
                         ? (() => {
                             const { folders, files } = desktopParts(h);
-                            return [...folders.map(() => null), ...files.map((p) => p.images[0] ?? null)];
+                            return [...folders.filter((f) => !f.parent).map(() => null), ...files.map((p) => p.images[0] ?? null)];
                           })()
                         : undefined
                     }

@@ -139,6 +139,8 @@ export type DesktopFolder = {
   id: string;
   title: LocalizedText;
   pieceSlugs: string[];
+  /** Subpasta: id da pasta onde ela fica (aparece dentro da janela dela, não na área de trabalho). */
+  parent?: string;
 };
 
 export type Hotspot = {

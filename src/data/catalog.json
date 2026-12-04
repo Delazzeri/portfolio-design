@@ -1186,50 +1186,6 @@
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-logos",
-      "title": "Logos",
-      "source": "Identidade Visual Phill_s Burguer/Logos",
-      "folder": "Identidade Visual Phill's Burguer",
-      "images": [
-        {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/01-thumb.webp",
-          "width": 2000,
-          "height": 1604
-        },
-        {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/02.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/02-thumb.webp",
-          "width": 2000,
-          "height": 1604
-        },
-        {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/03.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/03-thumb.webp",
-          "width": 2000,
-          "height": 1604
-        },
-        {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/04.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/04-thumb.webp",
-          "width": 2000,
-          "height": 1605
-        },
-        {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/05.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/05-thumb.webp",
-          "width": 2000,
-          "height": 1604
-        },
-        {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/06.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos/06-thumb.webp",
-          "width": 2000,
-          "height": 1604
-        }
-      ]
-    },
-    {
       "slug": "monitor-identidade-visual-phill-s-burguer-loja",
       "title": "Loja",
       "source": "Identidade Visual Phill_s Burguer/Loja JPEG.jpg",
@@ -1244,86 +1200,285 @@
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts",
-      "title": "Posts",
-      "source": "Identidade Visual Phill_s Burguer/Posts",
+      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-1",
+      "title": "Ativo 1",
+      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 1.png",
       "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Logos",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/01-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-1/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-1/01-thumb.webp",
+          "width": 2000,
+          "height": 1604
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-2",
+      "title": "Ativo 2",
+      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 2.png",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Logos",
+      "images": [
+        {
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-2/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-2/01-thumb.webp",
+          "width": 2000,
+          "height": 1604
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-3",
+      "title": "Ativo 3",
+      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 3.png",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Logos",
+      "images": [
+        {
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-3/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-3/01-thumb.webp",
+          "width": 2000,
+          "height": 1604
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-4",
+      "title": "Ativo 4",
+      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 4.png",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Logos",
+      "images": [
+        {
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-4/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-4/01-thumb.webp",
+          "width": 2000,
+          "height": 1605
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-6",
+      "title": "Ativo 6",
+      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 6.png",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Logos",
+      "images": [
+        {
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-6/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-6/01-thumb.webp",
+          "width": 2000,
+          "height": 1604
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-7",
+      "title": "Ativo 7",
+      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 7.png",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Logos",
+      "images": [
+        {
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-7/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-7/01-thumb.webp",
+          "width": 2000,
+          "height": 1604
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-bd-bom-pakas",
+      "title": "BD Bom Pakas",
+      "source": "Identidade Visual Phill_s Burguer/Posts/BD Bom Pakas.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
+        {
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-bom-pakas/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-bom-pakas/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-bd-brabo-do-phill",
+      "title": "BD Brabo do Phill",
+      "source": "Identidade Visual Phill_s Burguer/Posts/BD Brabo do Phill.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/02.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/02-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-brabo-do-phill/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-brabo-do-phill/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-bd-loco-de-bom",
+      "title": "BD Loco de Bom",
+      "source": "Identidade Visual Phill_s Burguer/Posts/BD Loco de Bom.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/03.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/03-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-loco-de-bom/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-loco-de-bom/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-bom-pakas",
+      "title": "Bom Pakas",
+      "source": "Identidade Visual Phill_s Burguer/Posts/Bom Pakas.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/04.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/04-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bom-pakas/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bom-pakas/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-brabo-do-phill",
+      "title": "Brabo do Phill",
+      "source": "Identidade Visual Phill_s Burguer/Posts/Brabo do Phill.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/05.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/05-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-brabo-do-phill/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-brabo-do-phill/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-iphone-1",
+      "title": "Iphone 1",
+      "source": "Identidade Visual Phill_s Burguer/Posts/Iphone 1.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/06.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/06-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-1/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-1/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-iphone-2",
+      "title": "Iphone 2",
+      "source": "Identidade Visual Phill_s Burguer/Posts/Iphone 2.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/07.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/07-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-2/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-2/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-iphone-3",
+      "title": "Iphone 3",
+      "source": "Identidade Visual Phill_s Burguer/Posts/Iphone 3.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/08.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/08-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-3/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-3/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-loco-de-bom",
+      "title": "Loco de Bom",
+      "source": "Identidade Visual Phill_s Burguer/Posts/Loco de Bom.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/09.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/09-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-loco-de-bom/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-loco-de-bom/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-phills-burguer",
+      "title": "Phills Burguer",
+      "source": "Identidade Visual Phill_s Burguer/Posts/Phills Burguer.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/10.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/10-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-phills-burguer/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-phills-burguer/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-sereninho",
+      "title": "Sereninho",
+      "source": "Identidade Visual Phill_s Burguer/Posts/Sereninho.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/11.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/11-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-sereninho/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-sereninho/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-tri-afu",
+      "title": "Tri Afu",
+      "source": "Identidade Visual Phill_s Burguer/Posts/Tri Afu.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/12.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/12-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-tri-afu/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-tri-afu/01-thumb.webp",
           "width": 1080,
           "height": 1080
-        },
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-posts-valendao",
+      "title": "Valendão",
+      "source": "Identidade Visual Phill_s Burguer/Posts/Valendão.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "subfolder": "Posts",
+      "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/13.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts/13-thumb.webp",
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-valendao/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-valendao/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }

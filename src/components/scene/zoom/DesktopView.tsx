@@ -18,7 +18,8 @@ import { BOX_ASPECT, DESKTOP_COLORS, TASKBAR_H, TASKBAR_TOP, WALLPAPER, desktopG
 /** Com zoom a tela fica reta e de frente: ícones na proporção da caixa. */
 const GEO = desktopGeometry(BOX_ASPECT);
 
-export type DesktopFolderView = { id: string; title: string; pieces: Piece[] };
+/** `parent`: subpasta (abre dentro da janela da pasta-mãe). */
+export type DesktopFolderView = { id: string; title: string; pieces: Piece[]; parent?: string };
 
 type DesktopViewProps = {
   art: HotspotArt;
@@ -152,7 +153,7 @@ export function DesktopView({ art, title, folders, files, onOpenPiece, keyboard,
   const topZ = windows.reduce((m, w) => Math.max(m, w.z), 0);
 
   const items = [
-    ...folders.map((f) => ({ kind: "folder" as const, id: f.id, label: f.title, piece: null })),
+    ...folders.filter((f) => !f.parent).map((f) => ({ kind: "folder" as const, id: f.id, label: f.title, piece: null })),
     ...files.map((p) => ({ kind: "file" as const, id: p.slug, label: t(p.title), piece: p })),
   ];
 
@@ -208,6 +209,7 @@ export function DesktopView({ art, title, folders, files, onOpenPiece, keyboard,
         const size = sizeOf(w);
         const active = w.z === topZ;
         const folder = w.kind === "folder" ? folders.find((f) => f.id === w.id) : undefined;
+        const subfolders = folder ? folders.filter((f) => f.parent === folder.id) : [];
         const piece = w.kind === "file" ? pieceBySlug.get(w.id) : undefined;
         return (
           <div
@@ -231,6 +233,20 @@ export function DesktopView({ art, title, folders, files, onOpenPiece, keyboard,
             {folder && (
               <div className="desktop-folder-body flex min-h-0 flex-1 flex-col">
                 <div className="flex min-h-0 flex-1 flex-wrap content-start gap-[calc(0.3*var(--dk))] overflow-auto p-[calc(0.35*var(--dk))]">
+                  {subfolders.map((sub) => (
+                    <DesktopIcon
+                      key={sub.id}
+                      id={sub.id}
+                      label={sub.title}
+                      kindLabel="pasta"
+                      selected={selected === `in:${sub.id}`}
+                      onSelect={() => setSelected(`in:${sub.id}`)}
+                      onOpen={() => open("folder", sub.id)}
+                      graphic={<FolderGraphic />}
+                      style={{ width: "22%" }}
+                      graphicStyle={{ width: "70%", aspectRatio: "1 / 1" }}
+                    />
+                  ))}
                   {folder.pieces.map((p) => (
                     <DesktopIcon
                       key={p.slug}
@@ -248,7 +264,7 @@ export function DesktopView({ art, title, folders, files, onOpenPiece, keyboard,
                   ))}
                 </div>
                 <div className="desktop-status font-pixel shrink-0">
-                  {folder.pieces.length} {folder.pieces.length === 1 ? "item" : "itens"}
+                  {subfolders.length + folder.pieces.length} {subfolders.length + folder.pieces.length === 1 ? "item" : "itens"}
                 </div>
               </div>
             )}
