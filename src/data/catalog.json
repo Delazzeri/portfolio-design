@@ -1102,20 +1102,6 @@
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-cardapio-2",
-      "title": "Cardápio 2",
-      "source": "Identidade Visual Phill_s Burguer/Cardápio 2.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
-      "images": [
-        {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-cardapio-2/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-cardapio-2/01-thumb.webp",
-          "width": 2000,
-          "height": 1333
-        }
-      ]
-    },
-    {
       "slug": "monitor-identidade-visual-phill-s-burguer-cardapio",
       "title": "Cardápio",
       "source": "Identidade Visual Phill_s Burguer/Cardápio JPEG.jpg",
@@ -1126,6 +1112,20 @@
           "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-cardapio/01-thumb.webp",
           "width": 1414,
           "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "monitor-identidade-visual-phill-s-burguer-cardapio-2",
+      "title": "Cardápio",
+      "source": "Identidade Visual Phill_s Burguer/Cardápio.jpg",
+      "folder": "Identidade Visual Phill's Burguer",
+      "images": [
+        {
+          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-cardapio-2/01.webp",
+          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-cardapio-2/01-thumb.webp",
+          "width": 2000,
+          "height": 1333
         }
       ]
     },
@@ -1160,7 +1160,7 @@
     {
       "slug": "monitor-identidade-visual-phill-s-burguer-lanche-2",
       "title": "Lanche 2",
-      "source": "Identidade Visual Phill_s Burguer/Lanche 2 PNG.png",
+      "source": "Identidade Visual Phill_s Burguer/Lanche 2.png",
       "folder": "Identidade Visual Phill's Burguer",
       "images": [
         {
@@ -1485,13 +1485,13 @@
       ]
     },
     {
-      "slug": "monitor-01-card",
-      "title": "01. Card",
-      "source": "01. Card.png",
+      "slug": "monitor-anuncio",
+      "title": "Anúncio",
+      "source": "Anúncio.png",
       "images": [
         {
-          "src": "/pieces/monitor-01-card/01.webp",
-          "thumb": "/pieces/monitor-01-card/01-thumb.webp",
+          "src": "/pieces/monitor-anuncio/01.webp",
+          "thumb": "/pieces/monitor-anuncio/01-thumb.webp",
           "width": 1125,
           "height": 2000
         }
