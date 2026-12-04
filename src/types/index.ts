@@ -1,0 +1,151 @@
+export type LocalizedText = { pt: string; en?: string };
+
+export type PieceImage = {
+  src: string; // /pieces/<slug>/01.webp (full, carregada só no visualizador)
+  thumb?: string; // /pieces/<slug>/01-thumb.webp (lista); cai para `src` se ausente
+  alt: LocalizedText;
+  width: number;
+  height: number;
+};
+
+export type PieceCategory =
+  | "poster"
+  | "editorial"
+  | "branding"
+  | "ui"
+  | "social"
+  | "process"
+  | "other";
+
+export type Piece = {
+  slug: string; // único, kebab-case
+  title: LocalizedText;
+  description?: LocalizedText;
+  category: PieceCategory;
+  year?: number;
+  tools?: string[]; // ex.: ["Photoshop", "Illustrator"]
+  images: PieceImage[]; // 1 = peça única; várias = galeria
+  /** Lombada, para livros na estante. Sem imagem, é desenhada com cor + título. */
+  spine?: PieceSpine;
+  /** PDF do livro (estante): abre no lugar da galeria de imagens. */
+  pdf?: string;
+  /** O PDF é uma prévia: páginas mostradas e total do livro. */
+  pdfPages?: { preview: number; total: number };
+  /** Projeto em andamento (pasta "Em andamento" na área de trabalho). */
+  wip?: PieceWip;
+  /** Quadro com informações do Eduardo (não é peça do portfólio): fora da lista de peças. */
+  info?: boolean;
+};
+
+/**
+ * Projeto em andamento, mostrado dentro da tela (sem abrir o visualizador):
+ * - page: página longa rolando sozinha (landing page; `images[0]` = captura inteira)
+ * - book: livro folheando (`images` = capa + páginas)
+ * - gallery: uma imagem por vez com setas (identidade, quadro…)
+ */
+export type PieceWip = {
+  /** Etapa atual (ex.: "Rascunho", "Em produção", "Em revisão"). */
+  stage: LocalizedText;
+  /** Caminho mostrado na barra de endereço. Sem ele, usa o slug. */
+  url?: string;
+  /** Como mostrar. Sem ele: página longa → page; editorial → book; resto → gallery. */
+  view?: "page" | "book" | "gallery";
+};
+
+export type PieceSpine = {
+  color: string; // cor de fundo da lombada
+  textColor?: string;
+  /** Imagem da lombada real (vertical), se houver. */
+  image?: string;
+  /** Espessura relativa do livro (1 = normal; 0.6 = fino; 1.6 = grosso). */
+  thickness?: number;
+  /** Altura relativa (0.7–1). */
+  height?: number;
+};
+
+/** Retângulo em PORCENTAGEM da imagem-base (0–100). */
+export type HotspotRect = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+};
+
+/**
+ * Área da cena onde a peça é desenhada pelo código (miniatura pixelada).
+ * - frame: quadro na parede (passe-partout claro)
+ * - screen: tela de monitor
+ * - board: mural de cortiça (imagens viram papéis presos)
+ * - phone: tela do celular (peça mobile, alinhada pelo topo)
+ */
+export type HotspotArt = {
+  kind: "frame" | "screen" | "board" | "mug" | "cover" | "phone";
+  /** Bounding box da área visível, em % da imagem-base. */
+  rect: HotspotRect;
+  /** PNG com alfa recortando a área visível (ex.: a cabeça na frente do monitor). */
+  mask: string;
+  /** Máscara usada com zoom no objeto (ex.: tela inteira, escondendo a cabeça). */
+  zoomMask?: string;
+  /**
+   * Cantos da área em perspectiva, em fração do rect — [cima-esq, cima-dir,
+   * baixo-dir, baixo-esq]. Com ele, o quadro é preenchido inteiro pela peça,
+   * encaixada na perspectiva (scripts/measure-quad.mjs).
+   */
+  quad?: [number, number][];
+  /** Só `mug`: pixels originais do objeto (PNG com alfa), recoloridos com a cor do design. */
+  base?: string;
+  /** Desenhado nítido (não pixelado), para ler de longe: quadros com informações. */
+  sharp?: boolean;
+  /** Acende sozinho (letreiro): não escurece à noite, como as telas. */
+  glow?: boolean;
+  /** O que fica na frente da tela (a pessoa): desenhado desfocado no zoom. */
+  foreground?: { rect: HotspotRect; mask: string };
+};
+
+/**
+ * Objeto que guarda várias peças. Ao clicar, a câmera dá zoom no objeto e as
+ * peças aparecem nele:
+ * - shelf: lombadas de livros nas prateleiras (`rows`)
+ * - board: papéis presos no mural
+ * - screen: tela do computador, um projeto por vez em tela cheia
+ * - desktop: área de trabalho com pastas, imagens e janelas
+ * - contact: contato num navegador (abas LinkedIn, Instagram, E-mail, WhatsApp); sem peças
+ * - frame: quadro com setas para trocar a imagem (a escolhida fica no quadro)
+ * - mug: caneca com setas para trocar o estilo (o escolhido fica na caneca)
+ * - cover: agenda com setas para trocar a capa (a escolhida fica na agenda)
+ * - pen: caneta 3D (three.js) ao dar zoom no porta-canetas; sem peças
+ * - phone: celular com peças mobile; a tela rola (imagens empilhadas) e setas trocam a peça
+ * - assistant: caixa de som com IA; o visitante pergunta sobre o Eduardo; sem peças
+ */
+export type HotspotCollection = {
+  layout: "shelf" | "board" | "screen" | "desktop" | "contact" | "frame" | "mug" | "cover" | "pen" | "phone" | "assistant";
+  /** Nome do grupo (ex.: "Identidade visual"), mostrado na tela e na lista. */
+  title?: LocalizedText;
+  /** Todas as peças do objeto (no desktop: das pastas e soltas). */
+  pieceSlugs: string[];
+  /** Só para `shelf`: interior de cada prateleira, em %. */
+  rows?: HotspotRect[];
+  /** Só para `desktop`: pastas. Peças fora de pastas viram imagens soltas. */
+  folders?: DesktopFolder[];
+};
+
+export type DesktopFolder = {
+  id: string;
+  title: LocalizedText;
+  pieceSlugs: string[];
+};
+
+export type Hotspot = {
+  id: string;
+  /** Peça única: clicar dá zoom no objeto e abre a peça. */
+  pieceSlug: string | null; // null = hotspot decorativo/ainda sem peça
+  /** Várias peças: clicar dá zoom e mostra as peças no objeto. */
+  collection?: HotspotCollection;
+  /** Objeto interativo sem peça (ex.: acender/apagar a luminária). */
+  action?: "lamp";
+  label: LocalizedText; // texto do tooltip
+  rect: HotspotRect; // área clicável
+  art?: HotspotArt; // onde a peça aparece na cena (opcional)
+  /** Só para ver (quadro com informações): a peça aparece, mas não é clicável. */
+  displayOnly?: boolean;
+};

@@ -1,0 +1,281 @@
+# CLAUDE.md — Portfólio Interativo "Quarto Pixel Art"
+
+> Este arquivo é o contrato entre planejamento e implementação. Leia inteiro antes de escrever código. Em caso de dúvida, pergunte antes de decidir.
+
+## 1. Visão geral
+
+Portfólio de design do Eduardo, apresentado como **uma cena em pixel art vista por uma webcam**: um quarto/estúdio com o designer sentado de costas na mesa, dois monitores, estantes, quadros e um mural.
+
+Os objetos da cena são **clicáveis** e representam peças reais do portfólio:
+
+- Quadros e pôsteres na parede → peças gráficas (cartazes, tipografia, ilustrações)
+- Livros e pastas nas estantes → projetos editoriais, brand books, cases com várias páginas
+- Monitores → projetos principais (identidade visual, UI, carrosséis, sites)
+- Mural de cortiça → sketches, rascunhos, processo
+- Janela, caderno, tablet → sobre mim, contato, extras (fase posterior)
+
+Ao clicar, abre um **visualizador** (modal) com a peça em alta resolução, com zoom, título, descrição e galeria quando houver várias páginas.
+
+**Imagem-base da cena:** a versão com quadros, telas e mural **vazios** (original em `art-source/room-empty.png`, 4128×2304). É servida como WebP q90 em três larguras (`public/scene/room-{1376,2752,4128}.webp`, via `srcset`). As peças são desenhadas por cima **pelo código** (ver 5.4). `art-source/room-filled.png` é só referência visual.
+
+## 2. Stack e convenções
+
+- **Next.js (App Router)**, **TypeScript strict**, **Tailwind CSS**, **Framer Motion**
+- Sem backend na Fase 1: conteúdo em arquivo TypeScript tipado (`src/data/pieces.ts`). Supabase fica para uma fase futura, se fizer sentido.
+- Deploy: Vercel.
+- Identificadores de código em **inglês**; textos de interface e conteúdo em **pt-BR**, com campos prontos para i18n (`{ "pt": "...", "en": "..." }`).
+- Componentes funcionais, sem `any`, sem `// @ts-ignore`. Props tipadas.
+- Antes de adicionar qualquer dependência nova, **pergunte**. Dependências: `motion` (Framer Motion) e `three` (aprovada pelo Eduardo, para a caneta, a caneca e a agenda em 3D; carregada sob demanda só nesses zooms). Dev (só scripts, aprovadas pelo Eduardo): `pdf-to-img` e `pdf-lib`, para importar as artes. Zoom e pan do visualizador devem ser feitos à mão (sem biblioteca) na Fase 1.
+- Código deve ser pensado para ser **encaixado depois no portfólio principal** (Next.js + Tailwind + Framer Motion): mantenha a cena como um componente autocontido (`<RoomScene />`), sem depender de layout global.
+
+## 3. Estrutura de pastas
+
+```
+src/
+  app/
+    layout.tsx
+    page.tsx                  # renderiza <RoomScene />
+  components/
+    scene/
+      RoomScene.tsx           # imagem-base + camada de hotspots + efeitos
+      Hotspot.tsx             # área clicável individual
+      SlotArt.tsx             # miniatura pixelada da peça dentro do quadro/tela/mural
+      ShelfClock.tsx          # hora real no relógio da prateleira
+      TypingHands.tsx         # dedos digitando (sprites + teclado reconstruído)
+      Ambience.tsx            # luz por hora do dia, luminária, brilho das telas
+      SceneDetails.tsx        # fumaça do café, LEDs do gabinete
+      zoom/ShelfView.tsx      # lombadas dos livros na estante
+      zoom/BoardView.tsx      # itens do mural, clicáveis no zoom
+      zoom/ScreenView.tsx     # tela do computador: um projeto por vez, tela cheia
+      zoom/DesktopView.tsx    # monitor principal: área de trabalho (pastas, janelas)
+      zoom/ContactView.tsx    # monitor secundário: contato (LinkedIn, Instagram, e-mail, WhatsApp)
+      zoom/WipViews.tsx       # projetos em andamento: página rolando, livro, galeria
+      zoom/PickerBar.tsx      # setas do quadro e da caneca (troca imagem/estilo)
+      zoom/Object3DView.tsx   # caneta, caneca e agenda em 3D (three.js)
+      zoom/PhoneView.tsx      # tela do celular: peça mobile rolando
+      zoom/AssistantView.tsx  # conversa com a assistente (IA) da caixa de som
+      zoom/ForegroundBlur.tsx # cabeça desfocada na frente do monitor direito
+      WebcamOverlay.tsx       # REC, timestamp, vinheta, scanlines
+      DebugLayer.tsx          # modo ?debug=1 (ver seção 6)
+    viewer/
+      PieceViewer.tsx         # modal/lightbox
+      ZoomPan.tsx             # zoom e arraste da imagem
+      Gallery.tsx             # navegação entre páginas da peça
+    ui/
+      PieceList.tsx           # lista acessível alternativa (mobile / teclado)
+  data/
+    pieces.ts                 # catálogo de peças
+    hotspots.ts               # posição de cada hotspot na cena
+  types/
+    index.ts
+public/
+  scene/room-*.webp           # cena vazia em 3 larguras
+  scene/masks/*.png           # máscara (alfa) de cada área onde a peça aparece
+  pieces/<slug>/              # imagens de cada peça (full + thumb)
+art-source/                   # PNGs originais da cena (não servidos)
+```
+
+## 4. Modelo de dados
+
+```ts
+// src/types/index.ts
+export type LocalizedText = { pt: string; en?: string };
+
+export type PieceImage = {
+  src: string;          // /pieces/<slug>/01.webp
+  alt: LocalizedText;
+  width: number;
+  height: number;
+};
+
+export type Piece = {
+  slug: string;                       // único, kebab-case
+  title: LocalizedText;
+  description?: LocalizedText;
+  category: "poster" | "editorial" | "branding" | "ui" | "social" | "process" | "other";
+  year?: number;
+  tools?: string[];                   // ex.: ["Photoshop", "Illustrator"]
+  images: PieceImage[];               // 1 = peça única; várias = galeria
+};
+
+export type Hotspot = {
+  id: string;
+  pieceSlug: string | null;           // null = hotspot decorativo/ainda sem peça
+  label: LocalizedText;               // texto do tooltip
+  // Retângulo em PORCENTAGEM da imagem-base (0–100)
+  rect: { left: number; top: number; width: number; height: number };
+  art?: HotspotArt;                   // onde a peça é desenhada na cena (5.4)
+  action?: "lamp";                    // objeto interativo sem peça (5.6)
+  collection?: {                      // objeto com várias peças (5.5)
+    layout: "shelf" | "board" | "screen";
+    title?: LocalizedText;            // nome do grupo (telas)
+    pieceSlugs: string[];
+    rows?: HotspotRect[];             // só shelf: interior das prateleiras, em %
+  };
+};
+
+export type HotspotArt = {
+  kind: "frame" | "screen" | "board"; // quadro, tela de monitor, mural
+  rect: HotspotRect;                  // área visível, em %
+  mask: string;                       // PNG com alfa (recorta o que está na frente)
+};
+```
+
+`PieceImage` também aceita `thumb?: string` (miniatura usada na lista e na cena; cai para `src`).
+`Piece` aceita `spine?: { color, textColor?, image?, thickness?, height? }` para a lombada do livro na estante.
+
+Regra: **todas as coordenadas são em porcentagem** da imagem-base, nunca em pixels, para escalar com a cena em qualquer tela.
+
+## 5. Comportamento da cena
+
+### 5.1 Renderização
+- A cena ocupa a largura disponível mantendo a proporção da imagem (`aspect-[16/9]`), centralizada. Em telas muito largas, limitar altura a `100dvh` e centralizar com fundo escuro.
+- Imagem com `image-rendering: pixelated`.
+- Camada de hotspots posicionada em `absolute inset-0`, com cada hotspot em `left/top/width/height` em `%`.
+
+### 5.2 Hotspots
+- Elemento `<button>` real (não `div`), com `aria-label` = título da peça.
+- **Hover/foco:** contorno pixelado (borda 2px, cor de destaque), leve brilho (`mix-blend-mode: screen` ou overlay translúcido) e etiqueta pequena com o nome da peça. Sem animações exageradas.
+- **Clique/Enter/Espaço:** abre o `PieceViewer` para `pieceSlug`.
+- Hotspots com `pieceSlug: null` ficam visíveis apenas no modo debug.
+- Cursor `pointer`.
+
+### 5.3 Efeito webcam (`WebcamOverlay`)
+- Indicador **REC** vermelho piscando no canto superior esquerdo.
+- Timestamp no canto inferior (data e hora reais, atualizando por segundo), fonte monoespaçada.
+- Vinheta sutil nas bordas e scanlines muito leves (opacidade baixa).
+- Parallax discreto com o mouse (máx. ~6px) apenas em desktop. Respeitar `prefers-reduced-motion`: desligar parallax e piscar.
+- O overlay **não pode capturar cliques** (`pointer-events: none`).
+
+### 5.4 Peças dentro da cena (`SlotArt`)
+- Hotspots com `art` e peça definida desenham a primeira imagem da peça (ou várias, no mural) num `<canvas>` de baixa resolução (1 "pixel" = 6px da arte em 4128), ampliado com `image-rendering: pixelated`.
+- `frame`: passe-partout claro + imagem inteira (contain). Com `art.quad` (quadro grande), a peça **preenche o quadro inteiro** (recorte "cover" na proporção do quadro) e é encaixada nos 4 cantos em perspectiva; máscara da área interna até a moldura por `scripts/measure-frame-fill.mjs` (cantos de qualquer máscara: `scripts/measure-quad.mjs`). `screen`: fundo escuro, barra de app, imagem contain. `board`: até 6 imagens como papéis presos com alfinete.
+- A `mask` recorta só a área visível: a cabeça na frente do monitor direito, e o monitor na frente do quadro de baixo.
+- `zoomMask` (opcional) é usada com zoom no objeto: no monitor direito (`screen-r-zoom.png`) o projeto é desenhado na tela inteira. Por cima, `foreground` (`screen-r-foreground.png`, gerada por `scripts/measure-foreground.mjs`) redesenha a pessoa **desfocada e semitransparente** (`zoom/ForegroundBlur.tsx`), como uma câmera focando na tela; ao sair do zoom a cabeça volta nítida.
+- Hotspot sem peça → a área fica vazia, como na arte.
+- `art.rect` e as máscaras foram medidos automaticamente (flood fill sobre `room-empty.png`, comparando com `room-filled.png` para isolar a pessoa). Se a arte mudar, refazer a medição.
+
+### 5.5 Zoom da câmera
+- Clicar num objeto dá zoom nele (`fitCamera` em `src/lib/camera.ts`, transform na camada da cena, 0,8 s; instantâneo com reduced-motion).
+- **Peça única** (agenda): zoom + modal da peça (com atraso de 0,5 s para o zoom aparecer). Fechar → volta à cena.
+- **Quadro grande** (`layout: "frame"`), **caneca** (`layout: "mug"`) e **agenda** (`layout: "cover"`): zoom + barra com setas (`PickerBar`) para trocar imagem/estilo/capa; a escolha fica no objeto ao sair do zoom e é lembrada no navegador (localStorage). Só o quadro grande troca de imagem.
+- **Quadros com informações** (pedido do Eduardo; só para ver, sem clique nem zoom): **quadro da direita** = pôster **"Ferramentas"** com os ícones dos apps (`contactProfile.tools`: Figma, Photoshop, Illustrator, InDesign, Premiere, After Effects; + `about.extraTools`), peça `info: true` (fora da lista) gerada em SVG por `src/lib/posters.ts`, desenhada **nítida** (`art.sharp`) e encaixada nos cantos medidos do quadro (`art.quad`, topo inclinado), hotspot `displayOnly`. O **quadro pequeno da direita foi tirado** e o do pôster **desceu 80 px** (camada `public/scene/tools-frame.png`, `scripts/make-tools-frame.mjs`: parede refeita + quadro redesenhado; hotspot e `art.rect` descidos 3,472%). Os quadros do meio e atrás do monitor continuam vazios.
+- **Caneca e agenda em 3D** (`zoom/Object3DView.tsx`, three.js, mesmo componente da caneta): no zoom o objeto gira no centro com o design escolhido como textura (estampa da caneca = volta inteira, proporção ≈ 2,4:1; capa da agenda em retrato). As setas só trocam a textura. **Na cena**, ao sair, ficam com a **cor principal** do design escolhido (`src/lib/dominant-color.ts`): a caneca **recolore os pixels originais da arte** (`art.base` = `mug-base.png`, cada pixel mantém seu brilho relativo — faces, base, contorno), e a capa da agenda é pintada dessa cor. Máscaras e base: `scripts/measure-mug.mjs` e `scripts/measure-agenda.mjs`.
+- **Celular** (`layout: "phone"`, hotspot `celular`): substitui a mesa digitalizadora da arte. A imagem-base não muda: `public/scene/phone-desk.png` (gerada por `scripts/make-phone.mjs`) refaz a madeira por cima da mesa digitalizadora e desenha um celular **deitado na mesa**, girado e na perspectiva do tampo, com a tela acesa para cima (`masks/phone-desk-screen.png` + `art.quad`). Fora do zoom, a tela mostra o topo da peça escolhida, encaixada em perspectiva; à noite a luz da tela ilumina a mesa (`screenGlows`). No zoom, a tela aparece **de frente no centro** (`zoom/PhoneView.tsx`), nítida, e rola sozinha (`PageView` com `stack`: as imagens da peça empilhadas; roda/arraste/↑ ↓ rolam); as setas da `PickerBar` trocam a peça e a escolha fica na tela. Peças mobile: imagens na largura de celular (ex.: 390 px; telas de 390×844 ou uma captura longa).
+- **Porta-canetas** (`layout: "pen"`): zoom mostra uma caneta 3D (three.js) girando no centro; arraste gira. Modelo em `src/data/pen.ts` (`modelUrl`, .glb do Eduardo — PENDENTE; até lá, caneta genérica).
+- **Livros**: com `pdf` (a prévia), clicar abre o PDF no visualizador (iframe + "Abrir em nova aba"); no celular abre direto em nova aba.
+- **Mural**: os papéis começam um pouco para dentro (`LEFT_INSET` em `board-layout.ts`), porque o mural é cortado pela borda esquerda da imagem.
+- **Coleção**: zoom e as peças aparecem no objeto. `shelf`: lombadas (cor + título, ou `spine.image`). `board`: papéis presos (até 6). `screen`: cada monitor é um **grupo de projetos** (`collection.title`); a tela mostra um projeto por vez em tela cheia, setas/← → trocam de projeto, clicar na imagem ou em "Ampliar" abre o visualizador com a galeria. No monitor direito os controles ficam à direita (a cabeça cobre a esquerda).
+- URL: `?foco=<hotspot>` (zoom) e `?peca=<slug>`. ESC e o "voltar" do navegador desfazem um passo por vez; clicar fora do objeto ou em "← Voltar" sai do zoom.
+- Abrir uma peça pela lista também dá zoom no objeto onde ela está.
+
+### 5.6 Detalhes animados e interativos
+- Relógio da prateleira com a hora real (fonte 3×5 desenhada em canvas, dois-pontos piscando).
+- **Dia/noite pela hora local** (`src/lib/daylight.ts`): amanhecer 6–8h, dia 8–17h, fim de tarde 17–19h, noite 19–6h. Céu da janela (máscara exclui a luminária), estrelas e janelas dos prédios acesas à noite, tom do quarto (as telas não escurecem). `?hora=21` força uma hora para testar.
+- **Luminária** clicável (hotspot com `action: "lamp"`): acende/apaga; apagada à noite, o quarto fica mais escuro e as telas iluminam mais.
+- Fumaça do café, LEDs do gabinete piscando.
+- **Caixa de som** (estilo Echo Dot 5ª geração, sem logo) no lugar do vaso com gravetos da mesa: camada `public/scene/echo-dot.png` (fundo refeito + esfera em pixel art com o anel de luz azul), gerada por `scripts/make-echo.mjs`; à noite o anel ilumina a mesa (`screenGlows`). A imagem-base não muda.
+- **Assistente com IA** (hotspot `assistente`, `layout: "assistant"`, pedido do Eduardo): clicar na caixa de som dá zoom e abre uma conversa (`zoom/AssistantView.tsx`; no celular vira uma folha embaixo da cena). O visitante pergunta sobre o Eduardo; a rota `src/app/api/ask/route.ts` chama a **API do Gemini** por `fetch` (sem dependência), com a chave em `GEMINI_API_KEY` (`.env.local` e variáveis da Vercel; modelo opcional em `GEMINI_MODEL`, padrão `gemini-3.8-flash`, ver `.env.example`). Se o modelo estiver sobrecarregado (503) ou fora do ar, a rota tenta reservas "lite" na ordem de `FALLBACK_MODELS`. Sem chave, responde que está desligada. A IA usa **só** os fatos de `src/data/about.ts` (rascunho vazio para o Eduardo preencher) e `contact.ts` (`src/lib/assistant-knowledge.ts` monta as instruções): não inventa, manda para o botão Contato o que não souber e não escreve e-mail/telefone. Respostas curtas, no idioma da pergunta; "Ouvir" lê em voz alta com a **voz do Gemini** (rota `src/app/api/speak/route.ts`, modelos TTS, voz em `GEMINI_VOICE`, padrão Aoede; o áudio de cada resposta é guardado para ouvir de novo); se a voz falhar ou a cota acabar, usa a voz do navegador (as mais naturais primeiro). Enquanto pensa ou fala, o anel azul pulsa. Limite simples de 20 perguntas por IP a cada 10 min.
+- Dedos digitando: sprites dos dedos sobre um fundo com o teclado reconstruído (`public/scene/hands/`, gerados por `scripts/measure-hands.mjs`); os dedos levantam 1 pixel de arte e batem de volta. Mexer a mão inteira exigiria quadros de animação desenhados.
+- Tudo desligado com reduced-motion. Máscaras da janela/luzes: `scripts/measure-extras.mjs`.
+- **O que é clicável** (`SceneHints.tsx`): no computador, na primeira visita os contornos de todos os objetos piscam em sequência com o aviso "Clique nos objetos para explorar" (`?intro=1` mostra de novo); depois, um brilho pixelado aparece num objeto por vez, em rodízio, a cada ~3 s (some com o mouse sobre um objeto). No celular (toque), um marcador balança acima de cada objeto até a pessoa abri-lo (lembrado no navegador). Sem animação com reduced-motion.
+
+### 5.7 Computadores (pedido do Eduardo, fora das fases originais)
+- **Monitor principal (esquerdo) = área de trabalho** (`collection.layout: "desktop"`, `zoom/DesktopView.tsx`): sistema fictício com visual próprio — **sem logo, ícones ou nomes da Microsoft/Windows**. Papel de parede, ícones de pastas (`collection.folders`) e de imagens soltas (peças fora de pastas), barra de tarefas com relógio real e cursor pixel que segue o mouse dentro da tela.
+- Clique seleciona, segundo clique/duplo clique/Enter abre. Pasta abre janela com as imagens; imagem abre janela com a peça e "Ampliar" leva ao `PieceViewer`. Janelas arrastáveis pela barra de título, fecham no × ou ESC (uma por vez, antes de sair do zoom).
+- Fora do zoom, `SlotArt` desenha uma miniatura pixelada da mesma área de trabalho (geometria compartilhada em `src/lib/desktop-layout.ts`).
+- Na arte, a tela esquerda é um trapézio (monitor levemente virado). **Fora do zoom**, a miniatura segue essa perspectiva (plano girado em Y, `planeStyle`) para casar com a cena. **Com zoom**, a área de trabalho fica **reta e de frente**, ocupando o retângulo inteiro da tela (`art.rect`, sem máscara) — cobre as pontas inclinadas da moldura.
+- **Projetos em andamento** (peças com `wip: { stage, url?, view? }`) ficam na pasta **"Em andamento"** da área de trabalho e abrem **dentro da janela, sem o `PieceViewer`** (`zoom/WipViews.tsx`), com a etapa em texto ("Rascunho", "Em produção", "Em revisão"). Cada tipo do seu jeito (`wip.view`, ou deduzido): `page` = landing page rolando sozinha (roda/arraste/setas rolam e pausam); `book` = capa sozinha e depois páginas em pares; `gallery` = uma imagem por vez (identidade, quadro…). Escolher um deles na lista abre a janela dele na área de trabalho.
+- **Monitor secundário (direito) = Contato** (`collection.layout: "contact"`, sem peças; `zoom/ContactView.tsx`; dados em `src/data/contact.ts`): navegador fictício com abas **LinkedIn, Instagram, E-mail, WhatsApp**, visual próprio sem logos das marcas. Conteúdo à direita (a cabeça, desfocada, cobre a esquerda). E-mail: "Escrever e-mail" (`mailto:` com assunto) e "Copiar endereço". WhatsApp: `wa.me` com mensagem inicial. E-mail e telefone ficam em pedaços no código e só são montados no navegador (não aparecem no HTML). Instagram: "Link em breve" até `INSTAGRAM_URL` ser preenchido. Botão fixo **"Contato"** ao lado de "Ver lista de peças" leva direto ao monitor. (Isso substitui o "Contato no caderno" previsto na Fase 4.)
+- Textos das telas: a camada interna é desenhada 4× maior e reduzida (`--dk` = 1cqw da cena), porque o celular impõe um tamanho mínimo de fonte.
+
+## 6. Modo debug de hotspots (importante)
+
+Como as posições são calibradas à mão, implementar `DebugLayer`, ativado por `?debug=1`:
+- Mostra todos os hotspots com contorno e `id`.
+- Permite **desenhar um retângulo com o mouse** sobre a cena e imprime no console e na tela o objeto `rect` em % pronto para colar em `hotspots.ts`.
+- Opcional: arrastar/redimensionar retângulos existentes e copiar o JSON atualizado.
+- Não deve aparecer em produção sem o parâmetro.
+
+## 7. Visualizador (`PieceViewer`)
+
+- Modal em tela cheia com fundo escurecido, animado com Framer Motion (fade + leve scale).
+- Mostra: imagem da peça, título, descrição, categoria, ano, ferramentas.
+- **Zoom/pan:** zoom por roda do mouse, duplo clique/toque e botões `+ / −`; arrastar para mover quando ampliado. Pinça no mobile.
+- **Galeria:** quando `images.length > 1`, setas (teclado ← →, botões e swipe) e indicador "2 / 8".
+- **Fechar:** ESC, clique no fundo e botão X.
+- **Foco:** focus trap enquanto aberto; devolver o foco ao hotspot ao fechar; `role="dialog"`, `aria-modal="true"`, `aria-labelledby`.
+- Bloquear scroll do body enquanto aberto.
+- **URL:** refletir a peça aberta em `?peca=<slug>` (usar `history.pushState`/`useSearchParams`), para que um link abra direto a peça. Voltar do navegador fecha o modal.
+- Carregar imagens da peça com `next/image` ou `<img loading="lazy">`; pré-carregar a próxima da galeria.
+
+## 8. Mobile e acessibilidade
+
+- Em telas estreitas, a cena continua escalando proporcionalmente; hotspots pequenos devem ter área de toque mínima efetiva de ~44px (aumentar a área clicável com padding invisível, sem mexer no `rect` base).
+- Botão fixo "Ver lista de peças" abre `PieceList` (lista simples e acessível com miniaturas), alternativa a clicar na cena.
+- Contraste adequado nas etiquetas e controles. Navegação 100% por teclado (Tab percorre os hotspots em ordem visual).
+- Respeitar `prefers-reduced-motion`.
+
+## 9. Performance
+
+- Cena: uma única imagem otimizada (PNG/WebP sem suavização que borre o pixel). Verificar que a compressão não destrói o pixel art.
+- Peças: gerar `thumb` e `full` em WebP; carregar `full` só ao abrir o visualizador.
+- Alvo: LCP < 2,5 s em 4G; sem layout shift (reservar o espaço da cena com `aspect-ratio`).
+
+## 10. Conteúdo inicial (placeholder)
+
+**Peças reais (desde 2026-12-02):** quadros (10), livros (19, com PDF), mural (6), canecas (3) e agenda (1) vêm de `src/data/catalog.json`, gerado a partir de `art-source/pecas/` (o Eduardo coloca as artes lá e roda-se `node scripts/import-pieces.mjs`: WebP + miniaturas em `public/pieces/`, PDFs do mural viram imagem, capa = capa.png/jpg/pdf ou 1ª página). **Livros: só uma prévia vai para o site** (~20% das páginas, mínimo 6, `previa.pdf`; se passar de 3 MB, páginas em JPEG ~150 dpi quando fica menor); o visualizador mostra "Prévia: X de Y páginas" (`Piece.pdfPages`). Títulos vêm das pastas/arquivos; descrição, ano e ferramentas vão em `DETAILS` em `pieces.ts`, só quando o Eduardo informar. Monitor, "Em andamento" e celular continuam com placeholders.
+
+Enquanto o Eduardo não envia as peças reais, usar **placeholders claramente marcados** (ex.: imagem cinza com o texto "Peça de exemplo") e títulos genéricos. **Nunca inventar projetos, clientes ou créditos.** O catálogo real é fornecido pelo Eduardo.
+
+### Hotspots iniciais (aproximados, para a imagem de referência 1376×768)
+
+Valores em % — **devem ser calibrados no modo debug**.
+
+| id | objeto | left | top | width | height |
+|---|---|---|---|---|---|
+| poster-grande | quadro P&B grande | 19.6 | 5.5 | 9.1 | 22.9 |
+| poster-tipografia | pôster "tipografia" | 30.2 | 7.2 | 7.6 | 19.5 |
+| quadro-cidade | quadro das ferramentas (descido) | 64.0 | 10.9 | 6.1 | 16.5 |
+| mural-cortica | mural de cortiça | 0.0 | 20.2 | 14.2 | 22.1 |
+| estante-grande | estante de livros (topo) | 39.2 | 11.7 | 23.3 | 20.8 |
+| monitor-esquerdo | monitor esquerdo | 31.8 | 33.2 | 21.8 | 23.4 |
+| monitor-direito | monitor direito | 53.9 | 32.8 | 19.0 | 21.2 |
+| estante-baixa | estante esquerda baixa | 0.0 | 57.3 | 9.1 | 19.5 |
+| pastas | pastas/binders | 9.4 | 63.8 | 8.7 | 13.7 |
+| caderno | caderno na mesa | 34.0 | 68.4 | 8.3 | 4.6 |
+| celular | celular deitado na mesa (no lugar da mesa digitalizadora) | 72.3 | 61.4 | 3.0 | 4.4 |
+| janela | janela | 76.9 | 5.2 | 18.0 | 46.0 |
+
+Cada hotspot começa com `pieceSlug: null` ou apontando para uma peça placeholder.
+
+## 11. Fases de execução
+
+Trabalhar **uma fase por vez**, entregando algo rodando ao final de cada uma e esperando a confirmação do Eduardo antes de avançar.
+
+**Fase 1 — Protótipo funcional**
+1. Projeto Next.js + TS strict + Tailwind + Framer Motion.
+2. `RoomScene` com imagem-base e camada de hotspots em %.
+3. `Hotspot` com hover, foco, tooltip e abertura do viewer.
+4. `PieceViewer` com fechar (ESC/fundo/X), foco e URL `?peca=`.
+5. `WebcamOverlay` (REC, timestamp, vinheta, scanlines).
+6. `DebugLayer` (`?debug=1`) com desenho de retângulos.
+7. 5 peças placeholder.
+
+**Fase 2 — Visualizador completo**
+Zoom/pan, galeria com swipe/teclado, pré-carregamento, `PieceList` mobile.
+
+**Fase 3 — Conteúdo real e arte final**
+Trocar a imagem-base pela arte final em alta resolução, recalibrar hotspots no debug, importar as peças reais e otimizar imagens.
+
+**Fase 4 — Extras (opcional, só se o Eduardo pedir)**
+Tela inicial com o quarto isométrico e transição de zoom para a cena da mesa; hotspots de "Sobre" (janela) e "Contato" (caderno); i18n pt/en; integração ao portfólio principal.
+
+## 12. Regras para o Claude
+
+- Siga a ordem das fases. Não implemente itens de fases futuras sem pedido.
+- Não altere nem recorte a imagem-base. Ela é arte do Eduardo.
+- Não invente conteúdo de portfólio (projetos, clientes, métricas, depoimentos).
+- Não adicione dependências sem perguntar.
+- Ao terminar cada fase: rode `tsc --noEmit` e o lint, abra o projeto e confira desktop e mobile, depois resuma em poucas linhas o que foi feito e o que falta.
+- Se algo neste arquivo estiver ambíguo ou conflitar com o código existente, pergunte em vez de assumir.

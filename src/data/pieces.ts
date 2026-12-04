@@ -1,0 +1,197 @@
+import type { Piece, PieceCategory, PieceImage, PieceSpine } from "@/types";
+import { TOOLS_POSTER, toolsPosterSrc } from "@/lib/posters";
+import catalog from "./catalog.json";
+
+/**
+ * Catálogo de peças.
+ *
+ * Peças REAIS (quadros, livros, mural, canecas, agenda) vêm de `catalog.json`,
+ * gerado a partir de art-source/pecas (imagens convertidas para public/pieces).
+ * Títulos, descrições, ano e ferramentas: `DETAILS` abaixo (só o que o
+ * Eduardo informar; não inventar). Monitor, "Em andamento" e celular ainda são
+ * PLACEHOLDER.
+ *
+ * Exemplo de peça real:
+ *
+ *   {
+ *     slug: "nome-do-livro",
+ *     title: { pt: "Nome do livro" },
+ *     description: { pt: "Projeto gráfico e diagramação…" },
+ *     category: "editorial",
+ *     year: 2024,
+ *     tools: ["InDesign"],
+ *     spine: { color: "#7a2e2e", image: "/pieces/nome-do-livro/lombada.webp" },
+ *     images: [
+ *       { src: "/pieces/nome-do-livro/01.webp", thumb: "/pieces/nome-do-livro/01-thumb.webp",
+ *         alt: { pt: "Capa do livro" }, width: 2000, height: 2800 },
+ *     ],
+ *   }
+ *
+ * Onde cada peça aparece na cena é definido em `hotspots.ts`.
+ */
+
+type PlaceholderOptions = {
+  slug: string;
+  title: string;
+  category: PieceCategory;
+  count: number;
+  width: number;
+  height: number;
+  spine?: PieceSpine;
+};
+
+function placeholder({ slug, title, category, count, width, height, spine }: PlaceholderOptions): Piece {
+  const images: PieceImage[] = Array.from({ length: count }, (_, i) => ({
+    src: `/pieces/${slug}/0${i + 1}.svg`,
+    alt: { pt: `Imagem de exemplo ${i + 1}`, en: `Sample image ${i + 1}` },
+    width,
+    height,
+  }));
+  return {
+    slug,
+    title: { pt: title },
+    description: { pt: "Placeholder. A peça real será adicionada aqui." },
+    category,
+    images,
+    spine,
+  };
+}
+
+type CatalogImage = { src: string; thumb: string; width: number; height: number };
+type CatalogEntry = { slug: string; title: string; images: CatalogImage[] };
+type CatalogBook = CatalogEntry & {
+  pdf: string;
+  pages: number;
+  previewPages: number;
+  spine: { color: string; textColor: string; thickness: number; height: number; image?: string };
+};
+
+/** Informações das peças, por slug (preencher com o que o Eduardo mandar). */
+const DETAILS: Record<string, { title?: string; description?: string; year?: number; tools?: string[] }> = {
+  "planejamento-tributario-o-mapa-basico-para-pmes": { title: "Planejamento Tributário: o mapa básico para PMEs" },
+  "valuation-como-ferramenta-de-gestao": { title: "Valuation como Ferramenta de Gestão" },
+  "multiplique-seu-sucesso": { title: "Multiplique Seu Sucesso" },
+  "a-chave-mestra-para-captacao-de-recursos": { title: "A Chave Mestra para Captação de Recursos" },
+  "mapa-das-fontes-de-capital-para-pme-no-brasil": { title: "Mapa das Fontes de Capital para PME no Brasil" },
+};
+
+function fromCatalog(entry: CatalogEntry, category: PieceCategory, alt: string): Piece {
+  const d = DETAILS[entry.slug] ?? {};
+  const title = d.title ?? entry.title;
+  return {
+    slug: entry.slug,
+    title: { pt: title },
+    ...(d.description ? { description: { pt: d.description } } : {}),
+    ...(d.year ? { year: d.year } : {}),
+    ...(d.tools ? { tools: d.tools } : {}),
+    category,
+    images: entry.images.map((im, i) => ({
+      ...im,
+      alt: { pt: entry.images.length > 1 ? `${alt} — ${title} (${i + 1})` : `${alt} — ${title}` },
+    })),
+  };
+}
+
+/** Imagens do quadro grande (setas trocam; a escolhida fica no quadro). */
+const quadros: Piece[] = catalog.quadros.map((e) => fromCatalog(e, "poster", "Quadro"));
+
+/** Livros na estante: clicar abre a PRÉVIA em PDF (~20% do livro); a capa é a imagem da peça. */
+const livros: Piece[] = (catalog.livros as CatalogBook[]).map((e) => ({
+  ...fromCatalog(e, "editorial", "Capa do livro"),
+  pdf: e.pdf,
+  pdfPages: { preview: e.previewPages, total: e.pages },
+  spine: e.spine,
+}));
+
+/** Artes presas no mural de cortiça (até 6 aparecem). */
+const mural: Piece[] = catalog.mural.map((e) => fromCatalog(e, "social", "Arte"));
+
+const telas: Piece[] = [1, 2, 3, 4].map((i) =>
+  placeholder({
+    slug: `tela-exemplo-${i}`,
+    title: `Projeto de exemplo ${i}`,
+    category: i % 2 ? "branding" : "ui",
+    count: 2,
+    width: 1600,
+    height: 1000,
+  }),
+);
+
+/**
+ * Projetos em andamento (abas do navegador no monitor secundário).
+ * Placeholders: um de cada tipo de visualização.
+ */
+const andamento: Piece[] = [
+  {
+    ...placeholder({ slug: "andamento-landing", title: "Landing page de exemplo", category: "ui", count: 1, width: 1440, height: 3600 }),
+    wip: { stage: { pt: "Em produção" }, url: "em-andamento/landing-page", view: "page" },
+  },
+  {
+    ...placeholder({ slug: "andamento-livro", title: "Livro de exemplo", category: "editorial", count: 6, width: 1000, height: 1400 }),
+    wip: { stage: { pt: "Rascunho" }, url: "em-andamento/livro", view: "book" },
+  },
+  {
+    ...placeholder({ slug: "andamento-identidade", title: "Identidade de exemplo", category: "branding", count: 3, width: 1600, height: 1000 }),
+    wip: { stage: { pt: "Em revisão" }, url: "em-andamento/identidade-visual", view: "gallery" },
+  },
+  {
+    ...placeholder({ slug: "andamento-quadro", title: "Quadro de exemplo", category: "poster", count: 2, width: 1000, height: 1400 }),
+    wip: { stage: { pt: "Rascunho" }, url: "em-andamento/quadro", view: "gallery" },
+  },
+];
+
+/** Capas da agenda (setas trocam; a escolhida fica na agenda da mesa). */
+const objetos: Piece[] = catalog.agendas.map((e) => fromCatalog(e, "editorial", "Capa da agenda"));
+
+/**
+ * Estilos da caneca (setas trocam; o escolhido fica estampado na caneca).
+ * `images[0]` = estampa que envolve a caneca (proporção 2,4:1).
+ */
+const canecas: Piece[] = catalog.canecas.map((e) => fromCatalog(e, "other", "Estampa da caneca"));
+
+/**
+ * Peças mobile (celular da mesa). As imagens de uma peça são telas empilhadas
+ * na rolagem (largura de celular, ex.: 390 px); uma tela longa também serve.
+ */
+const mobile: Piece[] = [
+  placeholder({ slug: "mobile-exemplo-1", title: "Peça mobile de exemplo 1", category: "ui", count: 1, width: 390, height: 1800 }),
+  placeholder({ slug: "mobile-exemplo-2", title: "Peça mobile de exemplo 2", category: "ui", count: 3, width: 390, height: 844 }),
+];
+
+/**
+ * Quadros com informações do Eduardo (não são peças do portfólio): desenhados
+ * pelo código a partir de contact.ts e about.ts (src/lib/posters.ts).
+ */
+const info: Piece[] = [
+  {
+    slug: "quadro-ferramentas",
+    title: { pt: "Ferramentas" },
+    description: { pt: "As ferramentas que o Eduardo usa para criar." },
+    category: "other",
+    info: true,
+    images: [
+      { src: toolsPosterSrc(), alt: { pt: "Pôster com as ferramentas do Eduardo" }, ...TOOLS_POSTER },
+    ],
+  },
+];
+
+export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...telas, ...andamento, ...objetos, ...canecas, ...mobile, ...info];
+
+const bySlug = new Map(pieces.map((piece) => [piece.slug, piece]));
+
+export function getPiece(slug: string | null | undefined): Piece | undefined {
+  return slug ? bySlug.get(slug) : undefined;
+}
+
+/** Slugs de cada grupo (usados pelos hotspots). */
+export const groupSlugs = {
+  quadros: quadros.map((p) => p.slug),
+  livros: livros.map((p) => p.slug),
+  mural: mural.map((p) => p.slug),
+  canecas: canecas.map((p) => p.slug),
+  agendas: objetos.map((p) => p.slug),
+};
+
+export function getPieces(slugs: string[]): Piece[] {
+  return slugs.map((s) => bySlug.get(s)).filter((p): p is Piece => Boolean(p));
+}

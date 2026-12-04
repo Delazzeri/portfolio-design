@@ -1,0 +1,254 @@
+// Importa as artes que o Eduardo coloca em art-source/pecas para public/pieces
+// e gera src/data/catalog.json (títulos, medidas, cores das lombadas…).
+// - imagens → WebP (full + miniatura), em sRGB
+// - PDFs do mural e capas em PDF → imagem (pdf-to-img)
+// - livros: só uma PRÉVIA vai para o site (~20% das páginas, pdf-lib); a capa
+//   vem de capa.png/jpg/pdf ou da 1ª página. lombada.png é IGNORADA: o Eduardo
+//   preferiu as lombadas desenhadas pelo código (cor da capa + título)
+// - mural: folha de adesivos (nome com "adesivo", ou em STICKER_SHEETS) é
+//   recortada em adesivos soltos (scripts/stickers.mjs); adesivos avulsos em
+//   mural/adesivos/ entram um por arquivo
+// - agendas: capa aberta (contracapa à esquerda, frente à direita) vira frente +
+//   contracapa; "contracapa NN.png/jpg" substitui a contracapa da "capa NN"
+// Uso: node scripts/import-pieces.mjs                (refaz tudo; títulos extras em pieces.ts › DETAILS)
+//      node scripts/import-pieces.mjs mural agendas  (só essas seções; o resto do catálogo fica)
+import fs from "fs";
+import { pdf } from "pdf-to-img";
+import { PDFDocument } from "pdf-lib";
+import sharp from "sharp";
+import { splitStickerSheet } from "./stickers.mjs";
+
+const SRC = "art-source/pecas/";
+const OUT = "public/pieces/";
+/** Fração do livro mostrada no site (e mínimo de páginas). */
+const PREVIEW_SHARE = 0.2;
+const PREVIEW_MIN = 6;
+
+/** PDF só com as primeiras páginas (prévia). */
+async function previewPdf(file, out, total) {
+  const keep = Math.min(total, Math.max(PREVIEW_MIN, Math.round(total * PREVIEW_SHARE)));
+  const src = await PDFDocument.load(fs.readFileSync(file), { ignoreEncryption: true });
+  const doc = await PDFDocument.create();
+  const pages = await doc.copyPages(src, Array.from({ length: keep }, (_, i) => i));
+  pages.forEach((p) => doc.addPage(p));
+  doc.setTitle("Prévia");
+  const bytes = await doc.save({ useObjectStreams: true });
+  fs.writeFileSync(out, bytes);
+  // Prévia pesada (imagens grandes nas primeiras páginas): tenta a versão com
+  // cada página em JPEG (~150 dpi) e fica com o arquivo menor.
+  if (bytes.length > 3 * 1048576) {
+    const raster = await PDFDocument.create();
+    raster.setTitle("Prévia");
+    let n = 0;
+    for await (const png of await pdf(out, { scale: 2 })) {
+      if (n++ >= keep) break;
+      const m = await sharp(png).metadata();
+      const jpg = await sharp(png).flatten({ background: "#ffffff" }).jpeg({ quality: 72, mozjpeg: true }).toBuffer();
+      const img = await raster.embedJpg(jpg);
+      // Mesmo tamanho de página do original (pontos = px / escala).
+      const page = raster.addPage([m.width / 2, m.height / 2]);
+      page.drawImage(img, { x: 0, y: 0, width: m.width / 2, height: m.height / 2 });
+    }
+    const rbytes = await raster.save({ useObjectStreams: true });
+    if (rbytes.length < bytes.length) fs.writeFileSync(out, rbytes);
+  }
+  return keep;
+}
+
+const slugify = (s) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const ensure = (d) => fs.mkdirSync(d, { recursive: true });
+const isImg = (f) => /\.(png|jpe?g)$/i.test(f);
+
+/** Salva full + thumb em WebP; devolve as medidas do full. */
+async function saveImage(input, slug, name, { full = 2000, thumb = 480, quality = 86, extract } = {}) {
+  ensure(OUT + slug);
+  let img = sharp(input, { limitInputPixels: false }).toColorspace("srgb");
+  if (extract) img = img.extract(extract);
+  const buf = await img.png().toBuffer();
+  const f = await sharp(buf).resize(full, full, { fit: "inside", withoutEnlargement: true }).webp({ quality }).toFile(`${OUT}${slug}/${name}.webp`);
+  await sharp(buf).resize(thumb, thumb, { fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toFile(`${OUT}${slug}/${name}-thumb.webp`);
+  return { src: `/pieces/${slug}/${name}.webp`, thumb: `/pieces/${slug}/${name}-thumb.webp`, width: f.width, height: f.height };
+}
+
+async function renderPdfPage(file, scale) {
+  const doc = await pdf(file, { scale });
+  for await (const page of doc) return page;
+  return null;
+}
+
+async function pdfInfo(file) {
+  const doc = await pdf(file, { scale: 0.25 });
+  let w = 0;
+  let h = 0;
+  for await (const page of doc) {
+    const m = await sharp(page).metadata();
+    w = m.width / 0.25;
+    h = m.height / 0.25;
+    break;
+  }
+  return { pages: doc.length, w, h };
+}
+
+/** Cor principal (média ponderada dos pixels, sem os quase pretos/brancos se der). */
+async function mainColor(input) {
+  const { data } = await sharp(input).resize(40, 40, { fit: "fill" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const buckets = new Map();
+  for (let i = 0; i < data.length; i += 3) {
+    const key = `${data[i] >> 5},${data[i + 1] >> 5},${data[i + 2] >> 5}`;
+    const b = buckets.get(key) ?? { n: 0, r: 0, g: 0, b: 0 };
+    b.n++;
+    b.r += data[i];
+    b.g += data[i + 1];
+    b.b += data[i + 2];
+    buckets.set(key, b);
+  }
+  const best = [...buckets.values()].sort((a, b) => b.n - a.n)[0];
+  const c = [best.r / best.n, best.g / best.n, best.b / best.n].map(Math.round);
+  const hex = "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+  const lum = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+  return { color: hex, textColor: lum > 140 ? "#1b1b1b" : "#f2efe6" };
+}
+
+const SECTIONS = ["quadros", "livros", "mural", "canecas", "agendas"];
+const only = process.argv.slice(2);
+if (only.some((s) => !SECTIONS.includes(s))) throw new Error(`Seções: ${SECTIONS.join(", ")}`);
+const run = (section) => only.length === 0 || only.includes(section);
+/** Folhas de adesivos que não têm "adesivo" no nome. */
+const STICKER_SHEETS = ["arte 06.pdf"];
+const isSheet = (f) => /adesivo/i.test(f) || STICKER_SHEETS.includes(f);
+
+const previous = fs.existsSync("src/data/catalog.json") ? JSON.parse(fs.readFileSync("src/data/catalog.json", "utf8")) : {};
+const catalog = { quadros: [], livros: [], mural: [], adesivos: [], canecas: [], agendas: [] };
+for (const key of Object.keys(catalog)) {
+  const section = key === "adesivos" ? "mural" : key;
+  if (!run(section)) catalog[key] = previous[key] ?? [];
+}
+
+// Quadros
+if (run("quadros")) for (const [i, f] of fs.readdirSync(SRC + "quadros").filter(isImg).sort().entries()) {
+  const slug = `quadro-${String(i + 1).padStart(2, "0")}`;
+  const img = await saveImage(SRC + "quadros/" + f, slug, "01", { full: 2000, thumb: 400 });
+  catalog.quadros.push({ slug, title: `Quadro ${i + 1}`, source: f, images: [img] });
+  console.log("quadro", slug);
+}
+
+// Livros
+if (run("livros")) for (const dir of fs.readdirSync(SRC + "livros").sort((a, b) => a.localeCompare(b, "pt"))) {
+  const d = SRC + "livros/" + dir + "/";
+  const files = fs.readdirSync(d);
+  const bookPdf = files.find((f) => /\.pdf$/i.test(f) && f !== "capa.pdf");
+  if (!bookPdf) continue;
+  const slug = slugify(dir);
+  ensure(OUT + slug);
+  const info = await pdfInfo(d + bookPdf);
+  if (fs.existsSync(OUT + slug + "/livro.pdf")) fs.unlinkSync(OUT + slug + "/livro.pdf");
+  const previewPages = await previewPdf(d + bookPdf, OUT + slug + "/previa.pdf", info.pages);
+  let coverInput;
+  if (files.includes("capa.png")) coverInput = d + "capa.png";
+  else if (files.includes("capa.jpg")) coverInput = d + "capa.jpg";
+  else if (files.includes("capa.pdf")) coverInput = await renderPdfPage(d + "capa.pdf", 4);
+  else coverInput = await renderPdfPage(d + bookPdf, 2.6);
+  const cover = await saveImage(coverInput, slug, "capa", { full: 1600, thumb: 360 });
+  const spine = await mainColor(coverInput);
+  const thickness = Math.round(Math.min(1.6, Math.max(0.65, 0.6 + (info.pages / 240) * 1.0)) * 100) / 100;
+  // Altura pela página (A5 menor que A4) + leve variação.
+  const base = info.h < 700 ? 0.8 : 0.9;
+  const height = Math.round((base + ((slug.length * 7) % 5) * 0.012) * 1000) / 1000;
+  catalog.livros.push({
+    slug,
+    title: dir,
+    pdf: `/pieces/${slug}/previa.pdf`,
+    pages: info.pages,
+    previewPages,
+    pdfMB: Math.round((fs.statSync(OUT + slug + "/previa.pdf").size / 1048576) * 10) / 10,
+    images: [cover],
+    spine: { ...spine, thickness, height },
+  });
+  console.log("livro", slug, info.pages);
+}
+
+/** Imagem de PDF (1ª página) com o lado maior em `size` px. */
+async function pdfImage(file, size) {
+  const info = await pdfInfo(file);
+  return renderPdfPage(file, size / Math.max(info.w, info.h));
+}
+
+// Mural (artes impressas; folhas de adesivos ficam de fora e viram adesivos)
+const muralFiles = run("mural") ? fs.readdirSync(SRC + "mural").filter((f) => isImg(f) || /\.pdf$/i.test(f)).sort() : [];
+for (const [i, f] of muralFiles.filter((f) => !isSheet(f)).entries()) {
+  const slug = `mural-${String(i + 1).padStart(2, "0")}`;
+  let input = SRC + "mural/" + f;
+  if (/\.pdf$/i.test(f)) input = await pdfImage(input, 2600);
+  const img = await saveImage(input, slug, "01", { full: 2000, thumb: 500 });
+  catalog.mural.push({ slug, title: `Arte ${i + 1}`, source: f, images: [img] });
+  console.log("mural", slug);
+}
+
+// Adesivos: folhas recortadas + avulsos (mural/adesivos/). PNG com alfa (borda de corte).
+if (run("mural")) {
+  const stickers = [];
+  for (const f of muralFiles.filter(isSheet)) {
+    // ~2400 px de largura (limiares do recorte calibrados para 1178 px: unit ≈ 2).
+    const input = /\.pdf$/i.test(f) ? await pdfImage(SRC + "mural/" + f, 3400) : SRC + "mural/" + f;
+    const m = await sharp(input).metadata();
+    const parts = await splitStickerSheet(input, m.width / 1178);
+    parts.forEach((buf, j) => stickers.push({ buf, source: `${f} #${j + 1}` }));
+  }
+  const loose = SRC + "mural/adesivos/";
+  if (fs.existsSync(loose))
+    for (const f of fs.readdirSync(loose).filter(isImg).sort()) {
+      const m = await sharp(loose + f).metadata();
+      // Já recortado (com alfa): usa como está; com fundo branco: recorta.
+      const buf = m.hasAlpha ? fs.readFileSync(loose + f) : (await splitStickerSheet(loose + f, m.width / 1178))[0];
+      if (buf) stickers.push({ buf, source: "adesivos/" + f });
+    }
+  for (const [i, s] of stickers.entries()) {
+    const slug = `adesivo-${String(i + 1).padStart(2, "0")}`;
+    ensure(OUT + slug);
+    const f = await sharp(s.buf).resize(1400, 1400, { fit: "inside", withoutEnlargement: true }).webp({ quality: 88, alphaQuality: 90 }).toFile(`${OUT}${slug}/01.webp`);
+    await sharp(s.buf).resize(400, 400, { fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toFile(`${OUT}${slug}/01-thumb.webp`);
+    catalog.adesivos.push({
+      slug,
+      title: `Adesivo ${i + 1}`,
+      source: s.source,
+      images: [{ src: `/pieces/${slug}/01.webp`, thumb: `/pieces/${slug}/01-thumb.webp`, width: f.width, height: f.height }],
+    });
+    console.log("adesivo", slug, s.source);
+  }
+}
+
+// Canecas (estampa = textura da volta inteira: arte 1 na metade esquerda, arte 2 na direita)
+if (run("canecas")) for (const [i, f] of fs.readdirSync(SRC + "canecas").filter(isImg).sort().entries()) {
+  const slug = `caneca-${String(i + 1).padStart(2, "0")}`;
+  const img = await saveImage(SRC + "canecas/" + f, slug, "01", { full: 2400, thumb: 480, quality: 90 });
+  catalog.canecas.push({ slug, title: `Caneca · estampa ${i + 1}`, source: f, images: [img] });
+  console.log("caneca", slug);
+}
+
+// Agendas: "capa NN" = frente (ou capa aberta: contracapa à esquerda, frente à
+// direita); "contracapa NN" = contracapa avulsa (tem prioridade sobre a da capa aberta).
+const agendaFiles = run("agendas") ? fs.readdirSync(SRC + "agendas").filter(isImg).sort() : [];
+const backFiles = agendaFiles.filter((f) => /^contracapa/i.test(f));
+for (const [i, f] of agendaFiles.filter((f) => !/^contracapa/i.test(f)).entries()) {
+  const slug = `agenda-${String(i + 1).padStart(2, "0")}`;
+  const file = SRC + "agendas/" + f;
+  const m = await sharp(file).metadata();
+  const spread = m.width > m.height;
+  const half = Math.floor(m.width / 2);
+  const front = await saveImage(file, slug, "01", {
+    full: 1600,
+    thumb: 400,
+    extract: spread ? { left: half, top: 0, width: m.width - half, height: m.height } : undefined,
+  });
+  const num = f.match(/\d+/)?.[0];
+  const backFile = backFiles.find((b) => num && b.match(/\d+/)?.[0] === num);
+  let back = null;
+  if (backFile) back = await saveImage(SRC + "agendas/" + backFile, slug, "02", { full: 1600, thumb: 400 });
+  else if (spread) back = await saveImage(file, slug, "02", { full: 1600, thumb: 400, extract: { left: 0, top: 0, width: half, height: m.height } });
+  catalog.agendas.push({ slug, title: `Agenda · capa ${i + 1}`, source: f, images: back ? [front, back] : [front] });
+  console.log("agenda", slug, backFile ? `(contracapa: ${backFile})` : spread ? "(capa aberta: frente + contracapa)" : "(sem contracapa)");
+}
+
+fs.writeFileSync("src/data/catalog.json", JSON.stringify(catalog, null, 2) + "\n");
+console.log("catalog ok");

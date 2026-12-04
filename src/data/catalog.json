@@ -1,0 +1,841 @@
+{
+  "quadros": [
+    {
+      "slug": "quadro-01",
+      "title": "Quadro 1",
+      "source": "01. Quadro.png",
+      "images": [
+        {
+          "src": "/pieces/quadro-01/01.webp",
+          "thumb": "/pieces/quadro-01/01-thumb.webp",
+          "width": 1333,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "quadro-02",
+      "title": "Quadro 2",
+      "source": "02. Quadro.png",
+      "images": [
+        {
+          "src": "/pieces/quadro-02/01.webp",
+          "thumb": "/pieces/quadro-02/01-thumb.webp",
+          "width": 1333,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "quadro-03",
+      "title": "Quadro 3",
+      "source": "03. Quadro.png",
+      "images": [
+        {
+          "src": "/pieces/quadro-03/01.webp",
+          "thumb": "/pieces/quadro-03/01-thumb.webp",
+          "width": 1333,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "quadro-04",
+      "title": "Quadro 4",
+      "source": "04. Quadro.png",
+      "images": [
+        {
+          "src": "/pieces/quadro-04/01.webp",
+          "thumb": "/pieces/quadro-04/01-thumb.webp",
+          "width": 1333,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "quadro-05",
+      "title": "Quadro 5",
+      "source": "05. Quadro.png",
+      "images": [
+        {
+          "src": "/pieces/quadro-05/01.webp",
+          "thumb": "/pieces/quadro-05/01-thumb.webp",
+          "width": 1333,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "quadro-06",
+      "title": "Quadro 6",
+      "source": "06. Quadro.png",
+      "images": [
+        {
+          "src": "/pieces/quadro-06/01.webp",
+          "thumb": "/pieces/quadro-06/01-thumb.webp",
+          "width": 1333,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "quadro-07",
+      "title": "Quadro 7",
+      "source": "07. Quadro.png",
+      "images": [
+        {
+          "src": "/pieces/quadro-07/01.webp",
+          "thumb": "/pieces/quadro-07/01-thumb.webp",
+          "width": 1333,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "quadro-08",
+      "title": "Quadro 8",
+      "source": "08. Quadro.png",
+      "images": [
+        {
+          "src": "/pieces/quadro-08/01.webp",
+          "thumb": "/pieces/quadro-08/01-thumb.webp",
+          "width": 1333,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "quadro-09",
+      "title": "Quadro 9",
+      "source": "09. Quadro.png",
+      "images": [
+        {
+          "src": "/pieces/quadro-09/01.webp",
+          "thumb": "/pieces/quadro-09/01-thumb.webp",
+          "width": 1333,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "quadro-10",
+      "title": "Quadro 10",
+      "source": "10. Quadro.png",
+      "images": [
+        {
+          "src": "/pieces/quadro-10/01.webp",
+          "thumb": "/pieces/quadro-10/01-thumb.webp",
+          "width": 1333,
+          "height": 2000
+        }
+      ]
+    }
+  ],
+  "livros": [
+    {
+      "slug": "a-chave-mestra-para-captacao-de-recursos",
+      "title": "A Chave Mestra Para Captação de Recursos",
+      "pdf": "/pieces/a-chave-mestra-para-captacao-de-recursos/previa.pdf",
+      "pages": 201,
+      "previewPages": 40,
+      "pdfMB": 4.3,
+      "images": [
+        {
+          "src": "/pieces/a-chave-mestra-para-captacao-de-recursos/capa.webp",
+          "thumb": "/pieces/a-chave-mestra-para-captacao-de-recursos/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#131313",
+        "textColor": "#f2efe6",
+        "thickness": 1.44,
+        "height": 0.9
+      }
+    },
+    {
+      "slug": "a-conta-apertada-ao-credito-aprovado",
+      "title": "A Conta Apertada ao Crédito Aprovado",
+      "pdf": "/pieces/a-conta-apertada-ao-credito-aprovado/previa.pdf",
+      "pages": 47,
+      "previewPages": 9,
+      "pdfMB": 0.6,
+      "images": [
+        {
+          "src": "/pieces/a-conta-apertada-ao-credito-aprovado/capa.webp",
+          "thumb": "/pieces/a-conta-apertada-ao-credito-aprovado/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#040503",
+        "textColor": "#f2efe6",
+        "thickness": 0.8,
+        "height": 0.924
+      }
+    },
+    {
+      "slug": "a-mascara-corporativa",
+      "title": "A Máscara Corporativa",
+      "pdf": "/pieces/a-mascara-corporativa/previa.pdf",
+      "pages": 173,
+      "previewPages": 35,
+      "pdfMB": 4.6,
+      "images": [
+        {
+          "src": "/pieces/a-mascara-corporativa/capa.webp",
+          "thumb": "/pieces/a-mascara-corporativa/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#080201",
+        "textColor": "#f2efe6",
+        "thickness": 1.32,
+        "height": 0.924
+      }
+    },
+    {
+      "slug": "codigos-do-equity",
+      "title": "Códigos do Equity",
+      "pdf": "/pieces/codigos-do-equity/previa.pdf",
+      "pages": 236,
+      "previewPages": 47,
+      "pdfMB": 0.8,
+      "images": [
+        {
+          "src": "/pieces/codigos-do-equity/capa.webp",
+          "thumb": "/pieces/codigos-do-equity/capa-thumb.webp",
+          "width": 1128,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#ccd4d3",
+        "textColor": "#1b1b1b",
+        "thickness": 1.58,
+        "height": 0.848
+      }
+    },
+    {
+      "slug": "como-investidores-avaliam-empresas",
+      "title": "Como Investidores Avaliam Empresas",
+      "pdf": "/pieces/como-investidores-avaliam-empresas/previa.pdf",
+      "pages": 232,
+      "previewPages": 46,
+      "pdfMB": 2.5,
+      "images": [
+        {
+          "src": "/pieces/como-investidores-avaliam-empresas/capa.webp",
+          "thumb": "/pieces/como-investidores-avaliam-empresas/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#fdfdfd",
+        "textColor": "#1b1b1b",
+        "thickness": 1.57,
+        "height": 0.936
+      }
+    },
+    {
+      "slug": "direto-e-aspiracional",
+      "title": "Direto e Aspiracional",
+      "pdf": "/pieces/direto-e-aspiracional/previa.pdf",
+      "pages": 50,
+      "previewPages": 10,
+      "pdfMB": 1.2,
+      "images": [
+        {
+          "src": "/pieces/direto-e-aspiracional/capa.webp",
+          "thumb": "/pieces/direto-e-aspiracional/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#f5f7f8",
+        "textColor": "#1b1b1b",
+        "thickness": 0.81,
+        "height": 0.924
+      }
+    },
+    {
+      "slug": "dre-gerencial",
+      "title": "DRE Gerencial",
+      "pdf": "/pieces/dre-gerencial/previa.pdf",
+      "pages": 43,
+      "previewPages": 9,
+      "pdfMB": 0.5,
+      "images": [
+        {
+          "src": "/pieces/dre-gerencial/capa.webp",
+          "thumb": "/pieces/dre-gerencial/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#070a11",
+        "textColor": "#f2efe6",
+        "thickness": 0.78,
+        "height": 0.912
+      }
+    },
+    {
+      "slug": "empresa-nua",
+      "title": "Empresa Nua",
+      "pdf": "/pieces/empresa-nua/previa.pdf",
+      "pages": 211,
+      "previewPages": 42,
+      "pdfMB": 4.1,
+      "images": [
+        {
+          "src": "/pieces/empresa-nua/capa.webp",
+          "thumb": "/pieces/empresa-nua/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#292a2b",
+        "textColor": "#f2efe6",
+        "thickness": 1.48,
+        "height": 0.924
+      }
+    },
+    {
+      "slug": "ignorado",
+      "title": "Ignorado",
+      "pdf": "/pieces/ignorado/previa.pdf",
+      "pages": 53,
+      "previewPages": 11,
+      "pdfMB": 0.6,
+      "images": [
+        {
+          "src": "/pieces/ignorado/capa.webp",
+          "thumb": "/pieces/ignorado/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#272727",
+        "textColor": "#f2efe6",
+        "thickness": 0.82,
+        "height": 0.912
+      }
+    },
+    {
+      "slug": "jogo-de-gente-grande",
+      "title": "Jogo de Gente Grande",
+      "pdf": "/pieces/jogo-de-gente-grande/previa.pdf",
+      "pages": 129,
+      "previewPages": 26,
+      "pdfMB": 0.5,
+      "images": [
+        {
+          "src": "/pieces/jogo-de-gente-grande/capa.webp",
+          "thumb": "/pieces/jogo-de-gente-grande/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#232323",
+        "textColor": "#f2efe6",
+        "thickness": 1.14,
+        "height": 0.9
+      }
+    },
+    {
+      "slug": "mapa-das-fontes-de-capital-para-pme-no-brasil",
+      "title": "Mapa das Fontes de Capital para PME no Brasil",
+      "pdf": "/pieces/mapa-das-fontes-de-capital-para-pme-no-brasil/previa.pdf",
+      "pages": 58,
+      "previewPages": 12,
+      "pdfMB": 1.3,
+      "images": [
+        {
+          "src": "/pieces/mapa-das-fontes-de-capital-para-pme-no-brasil/capa.webp",
+          "thumb": "/pieces/mapa-das-fontes-de-capital-para-pme-no-brasil/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#030303",
+        "textColor": "#f2efe6",
+        "thickness": 0.84,
+        "height": 0.9
+      }
+    },
+    {
+      "slug": "multiplique-seu-sucesso",
+      "title": "Multiplique seu sucesso",
+      "pdf": "/pieces/multiplique-seu-sucesso/previa.pdf",
+      "pages": 140,
+      "previewPages": 28,
+      "pdfMB": 2.9,
+      "images": [
+        {
+          "src": "/pieces/multiplique-seu-sucesso/capa.webp",
+          "thumb": "/pieces/multiplique-seu-sucesso/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#fcfcfc",
+        "textColor": "#1b1b1b",
+        "thickness": 1.18,
+        "height": 0.912
+      }
+    },
+    {
+      "slug": "o-codigo-do-franchising",
+      "title": "O Código do Franchising",
+      "pdf": "/pieces/o-codigo-do-franchising/previa.pdf",
+      "pages": 95,
+      "previewPages": 19,
+      "pdfMB": 1.9,
+      "images": [
+        {
+          "src": "/pieces/o-codigo-do-franchising/capa.webp",
+          "thumb": "/pieces/o-codigo-do-franchising/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#d0d0d4",
+        "textColor": "#1b1b1b",
+        "thickness": 1,
+        "height": 0.912
+      }
+    },
+    {
+      "slug": "o-jogo-do-equity",
+      "title": "O Jogo do Equity",
+      "pdf": "/pieces/o-jogo-do-equity/previa.pdf",
+      "pages": 75,
+      "previewPages": 15,
+      "pdfMB": 0.9,
+      "images": [
+        {
+          "src": "/pieces/o-jogo-do-equity/capa.webp",
+          "thumb": "/pieces/o-jogo-do-equity/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#0b0404",
+        "textColor": "#f2efe6",
+        "thickness": 0.91,
+        "height": 0.924
+      }
+    },
+    {
+      "slug": "o-manifesto-do-arquiteto-do-equity",
+      "title": "O Manifesto do Arquiteto do Equity",
+      "pdf": "/pieces/o-manifesto-do-arquiteto-do-equity/previa.pdf",
+      "pages": 39,
+      "previewPages": 8,
+      "pdfMB": 1.6,
+      "images": [
+        {
+          "src": "/pieces/o-manifesto-do-arquiteto-do-equity/capa.webp",
+          "thumb": "/pieces/o-manifesto-do-arquiteto-do-equity/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#111111",
+        "textColor": "#f2efe6",
+        "thickness": 0.76,
+        "height": 0.936
+      }
+    },
+    {
+      "slug": "o-ponto-cego",
+      "title": "O Ponto Cego",
+      "pdf": "/pieces/o-ponto-cego/previa.pdf",
+      "pages": 97,
+      "previewPages": 19,
+      "pdfMB": 1.6,
+      "images": [
+        {
+          "src": "/pieces/o-ponto-cego/capa.webp",
+          "thumb": "/pieces/o-ponto-cego/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#0b0c0c",
+        "textColor": "#f2efe6",
+        "thickness": 1,
+        "height": 0.948
+      }
+    },
+    {
+      "slug": "planejamento-tributario-o-mapa-basico-para-pmes",
+      "title": "Planejamento Tributário O mapa básico para PMEs",
+      "pdf": "/pieces/planejamento-tributario-o-mapa-basico-para-pmes/previa.pdf",
+      "pages": 50,
+      "previewPages": 10,
+      "pdfMB": 0.4,
+      "images": [
+        {
+          "src": "/pieces/planejamento-tributario-o-mapa-basico-para-pmes/capa.webp",
+          "thumb": "/pieces/planejamento-tributario-o-mapa-basico-para-pmes/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#030305",
+        "textColor": "#f2efe6",
+        "thickness": 0.81,
+        "height": 0.948
+      }
+    },
+    {
+      "slug": "sangue-nas-veias",
+      "title": "Sangue nas Veias",
+      "pdf": "/pieces/sangue-nas-veias/previa.pdf",
+      "pages": 58,
+      "previewPages": 12,
+      "pdfMB": 0.5,
+      "images": [
+        {
+          "src": "/pieces/sangue-nas-veias/capa.webp",
+          "thumb": "/pieces/sangue-nas-veias/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#141218",
+        "textColor": "#f2efe6",
+        "thickness": 0.84,
+        "height": 0.924
+      }
+    },
+    {
+      "slug": "valuation-como-ferramenta-de-gestao",
+      "title": "Valuation Como Ferramenta de Gestão",
+      "pdf": "/pieces/valuation-como-ferramenta-de-gestao/previa.pdf",
+      "pages": 118,
+      "previewPages": 24,
+      "pdfMB": 2.6,
+      "images": [
+        {
+          "src": "/pieces/valuation-como-ferramenta-de-gestao/capa.webp",
+          "thumb": "/pieces/valuation-como-ferramenta-de-gestao/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#252624",
+        "textColor": "#f2efe6",
+        "thickness": 1.09,
+        "height": 0.9
+      }
+    }
+  ],
+  "mural": [
+    {
+      "slug": "mural-01",
+      "title": "Arte 1",
+      "source": "arte 01.pdf",
+      "images": [
+        {
+          "src": "/pieces/mural-01/01.webp",
+          "thumb": "/pieces/mural-01/01-thumb.webp",
+          "width": 1414,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "mural-02",
+      "title": "Arte 2",
+      "source": "arte 02.pdf",
+      "images": [
+        {
+          "src": "/pieces/mural-02/01.webp",
+          "thumb": "/pieces/mural-02/01-thumb.webp",
+          "width": 1500,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "mural-03",
+      "title": "Arte 3",
+      "source": "arte 03.pdf",
+      "images": [
+        {
+          "src": "/pieces/mural-03/01.webp",
+          "thumb": "/pieces/mural-03/01-thumb.webp",
+          "width": 1500,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "mural-04",
+      "title": "Arte 4",
+      "source": "arte 04.png",
+      "images": [
+        {
+          "src": "/pieces/mural-04/01.webp",
+          "thumb": "/pieces/mural-04/01-thumb.webp",
+          "width": 1410,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "mural-05",
+      "title": "Arte 5",
+      "source": "arte 05.png",
+      "images": [
+        {
+          "src": "/pieces/mural-05/01.webp",
+          "thumb": "/pieces/mural-05/01-thumb.webp",
+          "width": 1410,
+          "height": 2000
+        }
+      ]
+    }
+  ],
+  "adesivos": [
+    {
+      "slug": "adesivo-01",
+      "title": "Adesivo 1",
+      "source": "arte 06.pdf #1",
+      "images": [
+        {
+          "src": "/pieces/adesivo-01/01.webp",
+          "thumb": "/pieces/adesivo-01/01-thumb.webp",
+          "width": 875,
+          "height": 913
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-02",
+      "title": "Adesivo 2",
+      "source": "arte 06.pdf #2",
+      "images": [
+        {
+          "src": "/pieces/adesivo-02/01.webp",
+          "thumb": "/pieces/adesivo-02/01-thumb.webp",
+          "width": 827,
+          "height": 407
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-03",
+      "title": "Adesivo 3",
+      "source": "arte 06.pdf #3",
+      "images": [
+        {
+          "src": "/pieces/adesivo-03/01.webp",
+          "thumb": "/pieces/adesivo-03/01-thumb.webp",
+          "width": 902,
+          "height": 902
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-04",
+      "title": "Adesivo 4",
+      "source": "arte 06.pdf #4",
+      "images": [
+        {
+          "src": "/pieces/adesivo-04/01.webp",
+          "thumb": "/pieces/adesivo-04/01-thumb.webp",
+          "width": 558,
+          "height": 542
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-05",
+      "title": "Adesivo 5",
+      "source": "arte 06.pdf #5",
+      "images": [
+        {
+          "src": "/pieces/adesivo-05/01.webp",
+          "thumb": "/pieces/adesivo-05/01-thumb.webp",
+          "width": 821,
+          "height": 628
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-06",
+      "title": "Adesivo 6",
+      "source": "arte 06.pdf #6",
+      "images": [
+        {
+          "src": "/pieces/adesivo-06/01.webp",
+          "thumb": "/pieces/adesivo-06/01-thumb.webp",
+          "width": 962,
+          "height": 868
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-07",
+      "title": "Adesivo 7",
+      "source": "arte 06.pdf #7",
+      "images": [
+        {
+          "src": "/pieces/adesivo-07/01.webp",
+          "thumb": "/pieces/adesivo-07/01-thumb.webp",
+          "width": 608,
+          "height": 609
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-08",
+      "title": "Adesivo 8",
+      "source": "arte 06.pdf #8",
+      "images": [
+        {
+          "src": "/pieces/adesivo-08/01.webp",
+          "thumb": "/pieces/adesivo-08/01-thumb.webp",
+          "width": 759,
+          "height": 932
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-09",
+      "title": "Adesivo 9",
+      "source": "arte 06.pdf #9",
+      "images": [
+        {
+          "src": "/pieces/adesivo-09/01.webp",
+          "thumb": "/pieces/adesivo-09/01-thumb.webp",
+          "width": 581,
+          "height": 586
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-10",
+      "title": "Adesivo 10",
+      "source": "arte 06.pdf #10",
+      "images": [
+        {
+          "src": "/pieces/adesivo-10/01.webp",
+          "thumb": "/pieces/adesivo-10/01-thumb.webp",
+          "width": 1065,
+          "height": 420
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-11",
+      "title": "Adesivo 11",
+      "source": "arte 06.pdf #11",
+      "images": [
+        {
+          "src": "/pieces/adesivo-11/01.webp",
+          "thumb": "/pieces/adesivo-11/01-thumb.webp",
+          "width": 1400,
+          "height": 295
+        }
+      ]
+    },
+    {
+      "slug": "adesivo-12",
+      "title": "Adesivo 12",
+      "source": "arte 06.pdf #12",
+      "images": [
+        {
+          "src": "/pieces/adesivo-12/01.webp",
+          "thumb": "/pieces/adesivo-12/01-thumb.webp",
+          "width": 724,
+          "height": 153
+        }
+      ]
+    }
+  ],
+  "canecas": [
+    {
+      "slug": "caneca-01",
+      "title": "Caneca · estampa 1",
+      "source": "estampa-01.png",
+      "images": [
+        {
+          "src": "/pieces/caneca-01/01.webp",
+          "thumb": "/pieces/caneca-01/01-thumb.webp",
+          "width": 2400,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "slug": "caneca-02",
+      "title": "Caneca · estampa 2",
+      "source": "estampa-02.png",
+      "images": [
+        {
+          "src": "/pieces/caneca-02/01.webp",
+          "thumb": "/pieces/caneca-02/01-thumb.webp",
+          "width": 2400,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "slug": "caneca-03",
+      "title": "Caneca · estampa 3",
+      "source": "estampa-03.png",
+      "images": [
+        {
+          "src": "/pieces/caneca-03/01.webp",
+          "thumb": "/pieces/caneca-03/01-thumb.webp",
+          "width": 2400,
+          "height": 1000
+        }
+      ]
+    }
+  ],
+  "agendas": [
+    {
+      "slug": "agenda-01",
+      "title": "Agenda · capa 1",
+      "source": "capa 01.jpg",
+      "images": [
+        {
+          "src": "/pieces/agenda-01/01.webp",
+          "thumb": "/pieces/agenda-01/01-thumb.webp",
+          "width": 1143,
+          "height": 1600
+        },
+        {
+          "src": "/pieces/agenda-01/02.webp",
+          "thumb": "/pieces/agenda-01/02-thumb.webp",
+          "width": 1143,
+          "height": 1600
+        }
+      ]
+    }
+  ]
+}
