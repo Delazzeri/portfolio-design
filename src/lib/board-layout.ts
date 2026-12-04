@@ -54,21 +54,91 @@ const TILTS = [-3, 2, -1.5, 2.5, -2, 1.5];
 export const BOARD_MAX_ITEMS = MANY.length;
 
 /**
+ * Com adesivos, os papéis ficam um pouco menores (5 no máximo) e sobram vãos
+ * para os adesivos. [x, y, largura máx., altura máx.]
+ */
+const WITH_STICKERS: [number, number, number, number][] = [
+  [0.07, 0.06, 0.21, 0.37],
+  [0.39, 0.05, 0.21, 0.37],
+  [0.71, 0.08, 0.21, 0.37],
+  [0.17, 0.55, 0.22, 0.37],
+  [0.58, 0.56, 0.22, 0.37],
+];
+
+/**
+ * Vãos para os adesivos: [centro x, centro y, largura máx., altura máx.], na
+ * mesma escala dos papéis. "wide" recebe os adesivos compridos (logotipo, faixa).
+ */
+const STICKER_SLOTS: { c: [number, number, number, number]; wide?: boolean }[] = [
+  { c: [0.335, 0.15, 0.103, 0.172] },
+  { c: [0.655, 0.27, 0.092, 0.161] },
+  { c: [0.06, 0.75, 0.127, 0.184] },
+  { c: [0.49, 0.67, 0.103, 0.172] },
+  { c: [0.9, 0.7, 0.115, 0.184] },
+  { c: [0.335, 0.36, 0.092, 0.149] },
+  { c: [0.04, 0.48, 0.081, 0.149] },
+  { c: [0.49, 0.87, 0.092, 0.149] },
+  { c: [0.29, 0.485, 0.17, 0.07], wide: true },
+  { c: [0.71, 0.5, 0.15, 0.07], wide: true },
+  { c: [0.89, 0.9, 0.13, 0.08], wide: true },
+  { c: [0.2, 0.965, 0.14, 0.06], wide: true },
+];
+/** Inclinação dos adesivos (graus), colados meio tortos. */
+const STICKER_TILTS = [-8, 6, -4, 9, -6, 4, -10, 7, -3, 5, -5, 3];
+
+/** Adesivo comprido (altura/largura menor que isso) vai para um vão "wide". */
+const WIDE_RATIO = 0.6;
+
+function fitIn(ratio: number, boardAspect: number, maxW: number, maxH: number) {
+  let w = maxW;
+  let h = w * ratio * boardAspect;
+  if (h > maxH) {
+    h = maxH;
+    w = h / (ratio * boardAspect);
+  }
+  return { w, h };
+}
+
+/**
+ * Papéis presos no mural.
  * @param ratios altura/largura de cada imagem
  * @param boardAspect largura/altura do mural
+ * @param withStickers há adesivos: papéis menores, deixando vãos para eles
  */
-export function boardLayout(ratios: number[], boardAspect: number): BoardItemRect[] {
-  const layout = LAYOUTS[ratios.length] ?? MANY;
+export function boardLayout(ratios: number[], boardAspect: number, withStickers = false): BoardItemRect[] {
+  const layout = withStickers ? WITH_STICKERS : (LAYOUTS[ratios.length] ?? MANY);
   return ratios.slice(0, layout.length).map((ratio, i) => {
     const [fx, fy, fw, fhMax] = layout[i];
     // Converte a proporção da imagem para o espaço do mural (frações).
-    let w = fw;
-    let h = w * ratio * boardAspect;
-    if (h > fhMax) {
-      h = fhMax;
-      w = h / (ratio * boardAspect);
-    }
+    const { w, h } = fitIn(ratio, boardAspect, fw, fhMax);
     const k = 1 - LEFT_INSET;
     return { x: LEFT_INSET + (fx + (fw - w) / 2) * k, y: fy, w: w * k, h: h * k, tilt: TILTS[i % TILTS.length] };
+  });
+}
+
+export const BOARD_MAX_STICKERS = STICKER_SLOTS.length;
+
+/**
+ * Adesivos espalhados nos vãos entre os papéis. Os compridos vão para os vãos
+ * "wide"; o resto, na ordem, para os outros. Devolve um rect por adesivo (na
+ * ordem recebida); os que não couberem ficam de fora.
+ */
+export function stickerLayout(ratios: number[], boardAspect: number): (BoardItemRect | null)[] {
+  const k = 1 - LEFT_INSET;
+  const free = STICKER_SLOTS.map((s, i) => ({ ...s, i, used: false }));
+  return ratios.map((ratio) => {
+    const wide = ratio < WIDE_RATIO;
+    const slot = free.find((s) => !s.used && Boolean(s.wide) === wide) ?? free.find((s) => !s.used);
+    if (!slot) return null;
+    slot.used = true;
+    const [cx, cy, mw, mh] = slot.c;
+    const { w, h } = fitIn(ratio, boardAspect, mw, mh);
+    return {
+      x: LEFT_INSET + (cx - w / 2) * k,
+      y: cy - (h * k) / 2,
+      w: w * k,
+      h: h * k,
+      tilt: STICKER_TILTS[slot.i % STICKER_TILTS.length],
+    };
   });
 }

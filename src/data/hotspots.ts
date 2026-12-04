@@ -28,9 +28,10 @@ export const hotspots: Hotspot[] = [
   {
     id: "mural-cortica",
     pieceSlug: null,
+    // Artes impressas (papéis presos) + adesivos espalhados nos vãos.
     collection: {
       layout: "board",
-      pieceSlugs: groupSlugs.mural,
+      pieceSlugs: [...groupSlugs.mural, ...groupSlugs.adesivos],
     },
     label: { pt: "Mural de cortiça", en: "Cork board" },
     rect: { left: 0.0, top: 20.7, width: 14.0, height: 21.2 },
@@ -41,46 +42,25 @@ export const hotspots: Hotspot[] = [
     },
   },
   {
-    id: "poster-grande",
+    id: "televisao",
     pieceSlug: null,
-    // Zoom + setas para trocar a imagem; a escolhida fica no quadro.
-    collection: { layout: "frame", pieceSlugs: groupSlugs.quadros },
-    label: { pt: "Quadro grande", en: "Large frame" },
-    rect: { left: 20.0, top: 5.8, width: 8.5, height: 22.5 },
+    // TV de parede no lugar dos três quadros, entre o mural e a estante (camada public/scene/tv.png,
+    // scripts/make-tv.mjs). Vídeo do YouTube em src/data/tv.ts.
+    collection: { layout: "tv", pieceSlugs: [] },
+    label: { pt: "Televisão", en: "TV" },
+    rect: { left: 18.75, top: 7.031, width: 15.988, height: 16.927 },
     art: {
-      kind: "frame",
-      // Área interna inteira até a moldura (scripts/measure-frame-fill.mjs):
-      // a peça preenche o quadro todo, na perspectiva (topo inclinado).
-      rect: { left: 20.567, top: 6.554, width: 7.607, height: 20.964 },
-      mask: "/scene/masks/frame-a-fill.png",
+      kind: "tv",
+      rect: { left: 19.041, top: 7.552, width: 15.407, height: 15.712 },
+      mask: "/scene/masks/tv-screen.png?v=2",
+      // Cantos da tela (perspectiva da parede: o topo desce para a direita).
       quad: [
-        [0.006, 0],
-        [0.997, 0.031],
-        [0.997, 1],
-        [0.006, 1],
+        [0, 0],
+        [1, 0.083],
+        [1, 1],
+        [0, 1],
       ],
-    },
-  },
-  {
-    id: "poster-tipografia",
-    pieceSlug: null,
-    label: { pt: "Quadro do meio", en: "Middle frame" },
-    rect: { left: 30.3, top: 6.9, width: 7.6, height: 19.9 },
-    art: {
-      kind: "frame",
-      rect: { left: 30.91, top: 7.9, width: 6.4, height: 17.84 },
-      mask: "/scene/masks/frame-b.png",
-    },
-  },
-  {
-    id: "quadro-baixo-esquerdo",
-    pieceSlug: null,
-    label: { pt: "Quadro atrás do monitor", en: "Frame behind monitor" },
-    rect: { left: 30.2, top: 28.5, width: 7.8, height: 4.4 },
-    art: {
-      kind: "frame",
-      rect: { left: 30.79, top: 29.51, width: 6.66, height: 12.07 },
-      mask: "/scene/masks/frame-c.png",
+      glow: true,
     },
   },
   {
@@ -99,22 +79,23 @@ export const hotspots: Hotspot[] = [
   },
   {
     id: "quadro-cidade",
-    // Pôster "Ferramentas" (src/lib/posters.ts), preenchendo o quadro. Só para ver.
+    pieceSlug: null,
+    // Zoom + setas para trocar a imagem; a escolhida fica no quadro.
     // O quadro foi descido 3,472% (80 px) pela camada tools-frame.png.
-    pieceSlug: "quadro-ferramentas",
-    displayOnly: true,
+    collection: { layout: "frame", pieceSlugs: groupSlugs.quadros },
     label: { pt: "Quadro da direita", en: "Right frame" },
     rect: { left: 64.0, top: 10.872, width: 6.1, height: 16.5 },
     art: {
       kind: "frame",
-      rect: { left: 64.58, top: 11.892, width: 4.94, height: 14.41 },
-      mask: "/scene/masks/frame-d.png",
-      sharp: true,
-      // Cantos medidos na máscara (scripts/measure-quad.mjs): o topo é inclinado.
+      // Área interna inteira até a moldura (scripts/measure-frame-fill.mjs sobre a
+      // camada tools-frame.png, máscara alargada 3 px): sem borda clara em volta da arte.
+      rect: { left: 64.462, top: 11.589, width: 5.257, height: 14.887 },
+      mask: "/scene/masks/frame-d-fill.png",
+      // Cantos da máscara: o topo é inclinado.
       quad: [
-        [0.005, 0.054],
+        [0, 0.056],
         [1, 0],
-        [1, 0.994],
+        [1, 0.99],
         [0, 1],
       ],
     },
@@ -238,6 +219,41 @@ export const hotspots: Hotspot[] = [
       kind: "cover",
       rect: { left: 34.981, top: 68.62, width: 6.541, height: 3.212 },
       mask: "/scene/masks/agenda.png",
+    },
+  },
+  {
+    id: "rascunhos",
+    pieceSlug: null,
+    // Papéis presos na lateral da mesa: os rascunhos (um por papel).
+    collection: { layout: "papers", pieceSlugs: groupSlugs.rascunhos },
+    label: { pt: "Rascunhos", en: "Sketches" },
+    rect: { left: 22.9, top: 69.8, width: 10.2, height: 17.4 },
+    // Máscara e cantos: scripts/measure-sketches.mjs (cantos dos dois papéis da
+    // esquerda, que se tocam embaixo da fita, ajustados à mão).
+    art: {
+      kind: "papers",
+      rect: { left: 23.11, top: 70.009, width: 9.787, height: 16.884 },
+      mask: "/scene/masks/sketches.png",
+      papers: [
+        [
+          [0.009, 0.008],
+          [0.27, 0.091],
+          [0.26, 0.494],
+          [0.009, 0.42],
+        ],
+        [
+          [0.165, 0.47],
+          [0.359, 0.53],
+          [0.352, 0.846],
+          [0.152, 0.764],
+        ],
+        [
+          [0.79, 0.37],
+          [0.978, 0.447],
+          [0.97, 0.982],
+          [0.757, 0.895],
+        ],
+      ],
     },
   },
   {

@@ -8,10 +8,12 @@ Portfólio de design do Eduardo, apresentado como **uma cena em pixel art vista 
 
 Os objetos da cena são **clicáveis** e representam peças reais do portfólio:
 
-- Quadros e pôsteres na parede → peças gráficas (cartazes, tipografia, ilustrações)
+- Quadro da direita → peças gráficas (cartazes, tipografia, ilustrações), trocadas com setas
+- Televisão na parede (no lugar dos quadros da esquerda) → um vídeo do YouTube passando sem som
 - Livros e pastas nas estantes → projetos editoriais, brand books, cases com várias páginas
 - Monitores → projetos principais (identidade visual, UI, carrosséis, sites)
-- Mural de cortiça → sketches, rascunhos, processo
+- Mural de cortiça → artes impressas e adesivos
+- Papéis presos na lateral da mesa → rascunhos (processo)
 - Janela, caderno, tablet → sobre mim, contato, extras (fase posterior)
 
 Ao clicar, abre um **visualizador** (modal) com a peça em alta resolução, com zoom, título, descrição e galeria quando houver várias páginas.
@@ -55,6 +57,9 @@ src/
       zoom/PhoneView.tsx      # tela do celular: peça mobile rolando
       zoom/AssistantView.tsx  # conversa com a assistente (IA) da caixa de som
       zoom/ForegroundBlur.tsx # cabeça desfocada na frente do monitor direito
+      zoom/PapersView.tsx     # rascunhos nos papéis da lateral da mesa, clicáveis no zoom
+      zoom/TvView.tsx         # painel da TV no zoom (título, descrição, "Ver no YouTube")
+      TvScreen.tsx            # vídeo do YouTube (iframe) na tela da TV
       WebcamOverlay.tsx       # REC, timestamp, vinheta, scanlines
       DebugLayer.tsx          # modo ?debug=1 (ver seção 6)
     viewer/
@@ -66,6 +71,7 @@ src/
   data/
     pieces.ts                 # catálogo de peças
     hotspots.ts               # posição de cada hotspot na cena
+    tv.ts                     # link, título e descrição do vídeo da TV
   types/
     index.ts
 public/
@@ -122,7 +128,8 @@ export type HotspotArt = {
 ```
 
 `PieceImage` também aceita `thumb?: string` (miniatura usada na lista e na cena; cai para `src`).
-`Piece` aceita `spine?: { color, textColor?, image?, thickness?, height? }` para a lombada do livro na estante.
+`Piece` aceita `spine?: { color, textColor?, image?, thickness?, height? }` para a lombada do livro na estante (o import não usa mais `lombada.png`: o Eduardo preferiu as lombadas desenhadas pelo código) e `sticker?: true` (adesivo do mural).
+Layouts de coleção também: `papers` (rascunhos; `art.kind: "papers"` com `art.papers` = cantos de cada papel) e `tv` (`art.kind: "tv"`, só marca a tela para a luz).
 
 Regra: **todas as coordenadas são em porcentagem** da imagem-base, nunca em pixels, para escalar com a cena em qualquer tela.
 
@@ -149,7 +156,7 @@ Regra: **todas as coordenadas são em porcentagem** da imagem-base, nunca em pix
 
 ### 5.4 Peças dentro da cena (`SlotArt`)
 - Hotspots com `art` e peça definida desenham a primeira imagem da peça (ou várias, no mural) num `<canvas>` de baixa resolução (1 "pixel" = 6px da arte em 4128), ampliado com `image-rendering: pixelated`.
-- `frame`: passe-partout claro + imagem inteira (contain). Com `art.quad` (quadro grande), a peça **preenche o quadro inteiro** (recorte "cover" na proporção do quadro) e é encaixada nos 4 cantos em perspectiva; máscara da área interna até a moldura por `scripts/measure-frame-fill.mjs` (cantos de qualquer máscara: `scripts/measure-quad.mjs`). `screen`: fundo escuro, barra de app, imagem contain. `board`: até 6 imagens como papéis presos com alfinete.
+- `frame`: passe-partout claro + imagem inteira (contain). Com `art.quad` (quadro da direita), a peça **preenche o quadro inteiro** (recorte "cover" na proporção do quadro) e é encaixada nos 4 cantos em perspectiva; máscara da área interna até a moldura por `scripts/measure-frame-fill.mjs` (quadro da direita: `frame-d-fill.png`, medida sobre a camada `tools-frame.png` e alargada 3 px, para não sobrar borda clara entre a arte e a moldura) (cantos de qualquer máscara: `scripts/measure-quad.mjs`). `screen`: fundo escuro, barra de app, imagem contain. `board`: até 6 imagens como papéis presos com alfinete; com adesivos, até 5 papéis (menores) e os adesivos espalhados nos vãos (`stickerLayout` em `board-layout.ts`). `papers`: cada rascunho num papel claro, encaixado nos 4 cantos do papel e escurecido (multiply) para a sombra da mesa.
 - A `mask` recorta só a área visível: a cabeça na frente do monitor direito, e o monitor na frente do quadro de baixo.
 - `zoomMask` (opcional) é usada com zoom no objeto: no monitor direito (`screen-r-zoom.png`) o projeto é desenhado na tela inteira. Por cima, `foreground` (`screen-r-foreground.png`, gerada por `scripts/measure-foreground.mjs`) redesenha a pessoa **desfocada e semitransparente** (`zoom/ForegroundBlur.tsx`), como uma câmera focando na tela; ao sair do zoom a cabeça volta nítida.
 - Hotspot sem peça → a área fica vazia, como na arte.
@@ -158,13 +165,15 @@ Regra: **todas as coordenadas são em porcentagem** da imagem-base, nunca em pix
 ### 5.5 Zoom da câmera
 - Clicar num objeto dá zoom nele (`fitCamera` em `src/lib/camera.ts`, transform na camada da cena, 0,8 s; instantâneo com reduced-motion).
 - **Peça única** (agenda): zoom + modal da peça (com atraso de 0,5 s para o zoom aparecer). Fechar → volta à cena.
-- **Quadro grande** (`layout: "frame"`), **caneca** (`layout: "mug"`) e **agenda** (`layout: "cover"`): zoom + barra com setas (`PickerBar`) para trocar imagem/estilo/capa; a escolha fica no objeto ao sair do zoom e é lembrada no navegador (localStorage). Só o quadro grande troca de imagem.
-- **Quadros com informações** (pedido do Eduardo; só para ver, sem clique nem zoom): **quadro da direita** = pôster **"Ferramentas"** com os ícones dos apps (`contactProfile.tools`: Figma, Photoshop, Illustrator, InDesign, Premiere, After Effects; + `about.extraTools`), peça `info: true` (fora da lista) gerada em SVG por `src/lib/posters.ts`, desenhada **nítida** (`art.sharp`) e encaixada nos cantos medidos do quadro (`art.quad`, topo inclinado), hotspot `displayOnly`. O **quadro pequeno da direita foi tirado** e o do pôster **desceu 80 px** (camada `public/scene/tools-frame.png`, `scripts/make-tools-frame.mjs`: parede refeita + quadro redesenhado; hotspot e `art.rect` descidos 3,472%). Os quadros do meio e atrás do monitor continuam vazios.
-- **Caneca e agenda em 3D** (`zoom/Object3DView.tsx`, three.js, mesmo componente da caneta): no zoom o objeto gira no centro com o design escolhido como textura (estampa da caneca = volta inteira, proporção ≈ 2,4:1; capa da agenda em retrato). As setas só trocam a textura. **Na cena**, ao sair, ficam com a **cor principal** do design escolhido (`src/lib/dominant-color.ts`): a caneca **recolore os pixels originais da arte** (`art.base` = `mug-base.png`, cada pixel mantém seu brilho relativo — faces, base, contorno), e a capa da agenda é pintada dessa cor. Máscaras e base: `scripts/measure-mug.mjs` e `scripts/measure-agenda.mjs`.
+- **Quadro da direita** (`quadro-cidade`, `layout: "frame"`; trocado com o pôster a pedido do Eduardo, 2026-12-04), **caneca** (`layout: "mug"`) e **agenda** (`layout: "cover"`): zoom + barra com setas (`PickerBar`) para trocar imagem/estilo/capa; a escolha fica no objeto ao sair do zoom e é lembrada no navegador (localStorage). Só o quadro troca de imagem.
+- **Parede da direita**: o **quadro pequeno foi tirado** e o quadro de cima (o editável) **desceu 80 px** (camada `public/scene/tools-frame.png`, `scripts/make-tools-frame.mjs`: parede refeita + quadro redesenhado; hotspot e `art.rect` descidos 3,472%). O pôster "Ferramentas" do quadro grande foi removido a pedido do Eduardo (2026-12-04); as ferramentas aparecem nas miniaturas da prateleira (5.6).
+- **Televisão** (hotspot `televisao`, `layout: "tv"`, pedido do Eduardo): no lugar dos três quadros da parede (o grande, o do meio e o de trás do monitor), maior (110 × 65 pixels de arte) e centralizada entre o mural e a estante, na perspectiva da parede (medida nos quadros que estavam ali: topo descendo 4,8% para a direita, base reta, lados verticais). Camada `public/scene/tv.png` (`scripts/make-tv.mjs`: parede refeita, sombra, TV de parede em pixel art; leva ~2,5 min). Na tela, `TvScreen` põe o vídeo do YouTube (`src/data/tv.ts`: cole o link em `url`) sem som, em loop, sem controles, por um iframe `youtube-nocookie` montado em 640×360 e reduzido até a tela, entortado nos cantos da tela (`art.quad`, CSS matrix3d); ampliado 1,3× para cortar as bordas do player (título, logo); carrega 1,5 s depois da página (não pesa no LCP); toca sempre, também com reduced-motion (pedido do Eduardo), e recebe "play" a cada 4 s pela API do player (`enablejsapi`), caso o navegador pause; sem link, barras de cor com "Vídeo em breve". Não escurece à noite (`art.glow`) e ilumina a parede (`screenGlows`). Clique → zoom + painel (`zoom/TvView.tsx`) com título, descrição e **"Ver no YouTube"** (nova aba).
+- **Caneca e agenda em 3D** (`zoom/Object3DView.tsx`, three.js, mesmo componente da caneta): no zoom o objeto gira no centro com o design escolhido como textura. Estampa da caneca = volta inteira (≈ 2,4:1), com a **emenda embaixo da alça**: arte 1 (metade esquerda da estampa) de um lado e arte 2 (metade direita) do outro, como numa caneca personalizada (alça a oeste, uma arte ao sul, de frente, e a outra ao norte). Agenda: `images` = [frente, contracapa]; a contracapa vai na face de baixo (textura girada 180°, porque a face de baixo da caixa vem invertida); sem contracapa, a face fica lisa. No import, a capa aberta (contracapa à esquerda, frente à direita) vira as duas; `agendas/contracapa NN.png` substitui a contracapa da `capa NN`. As setas só trocam a textura. **Na cena**, ao sair, ficam com a **cor principal** do design escolhido (`src/lib/dominant-color.ts`): a caneca **recolore os pixels originais da arte** (`art.base` = `mug-base.png`, cada pixel mantém seu brilho relativo — faces, base, contorno), e a capa da agenda é pintada dessa cor. Máscaras e base: `scripts/measure-mug.mjs` e `scripts/measure-agenda.mjs`.
 - **Celular** (`layout: "phone"`, hotspot `celular`): substitui a mesa digitalizadora da arte. A imagem-base não muda: `public/scene/phone-desk.png` (gerada por `scripts/make-phone.mjs`) refaz a madeira por cima da mesa digitalizadora e desenha um celular **deitado na mesa**, girado e na perspectiva do tampo, com a tela acesa para cima (`masks/phone-desk-screen.png` + `art.quad`). Fora do zoom, a tela mostra o topo da peça escolhida, encaixada em perspectiva; à noite a luz da tela ilumina a mesa (`screenGlows`). No zoom, a tela aparece **de frente no centro** (`zoom/PhoneView.tsx`), nítida, e rola sozinha (`PageView` com `stack`: as imagens da peça empilhadas; roda/arraste/↑ ↓ rolam); as setas da `PickerBar` trocam a peça e a escolha fica na tela. Peças mobile: imagens na largura de celular (ex.: 390 px; telas de 390×844 ou uma captura longa).
 - **Porta-canetas** (`layout: "pen"`): zoom mostra uma caneta 3D (three.js) girando no centro; arraste gira. Modelo em `src/data/pen.ts` (`modelUrl`, .glb do Eduardo — PENDENTE; até lá, caneta genérica).
 - **Livros**: com `pdf` (a prévia), clicar abre o PDF no visualizador (iframe + "Abrir em nova aba"); no celular abre direto em nova aba.
-- **Mural**: os papéis começam um pouco para dentro (`LEFT_INSET` em `board-layout.ts`), porque o mural é cortado pela borda esquerda da imagem.
+- **Mural**: os papéis começam um pouco para dentro (`LEFT_INSET` em `board-layout.ts`), porque o mural é cortado pela borda esquerda da imagem. **Adesivos** (pedido do Eduardo): a folha de adesivos (`mural/arte 06.pdf`, ou qualquer arquivo com "adesivo" no nome) é recortada pelo import em adesivos soltos com borda branca de corte (`scripts/stickers.mjs`; adesivos avulsos em `mural/adesivos/` entram um por arquivo); cada um é uma peça (`sticker: true`) clicável, com título (o texto do próprio adesivo) e descrição em `DETAILS`. Os compridos vão para os vãos "wide".
+- **Rascunhos** (hotspot `rascunhos`, `layout: "papers"`): os 3 papéis presos na lateral da mesa mostram os rascunhos (máscara e cantos por `scripts/measure-sketches.mjs`; os cantos dos dois papéis da esquerda, que se tocam embaixo da fita, foram ajustados à mão). Zoom → cada papel é um botão (`zoom/PapersView.tsx`) que abre o rascunho. Placeholders até o Eduardo pôr os rascunhos em `art-source/pecas/rascunhos/` (seção `rascunhos` do import; os 3 primeiros aparecem).
 - **Coleção**: zoom e as peças aparecem no objeto. `shelf`: lombadas (cor + título, ou `spine.image`). `board`: papéis presos (até 6). `screen`: cada monitor é um **grupo de projetos** (`collection.title`); a tela mostra um projeto por vez em tela cheia, setas/← → trocam de projeto, clicar na imagem ou em "Ampliar" abre o visualizador com a galeria. No monitor direito os controles ficam à direita (a cabeça cobre a esquerda).
 - URL: `?foco=<hotspot>` (zoom) e `?peca=<slug>`. ESC e o "voltar" do navegador desfazem um passo por vez; clicar fora do objeto ou em "← Voltar" sai do zoom.
 - Abrir uma peça pela lista também dá zoom no objeto onde ela está.
@@ -174,6 +183,7 @@ Regra: **todas as coordenadas são em porcentagem** da imagem-base, nunca em pix
 - **Dia/noite pela hora local** (`src/lib/daylight.ts`): amanhecer 6–8h, dia 8–17h, fim de tarde 17–19h, noite 19–6h. Céu da janela (máscara exclui a luminária), estrelas e janelas dos prédios acesas à noite, tom do quarto (as telas não escurecem). `?hora=21` força uma hora para testar.
 - **Luminária** clicável (hotspot com `action: "lamp"`): acende/apaga; apagada à noite, o quarto fica mais escuro e as telas iluminam mais.
 - Fumaça do café, LEDs do gabinete piscando.
+- **Miniaturas das ferramentas** (pedido do Eduardo): na prateleira da esquerda, no lugar do vaso de planta e do notebook fechado, 6 ícones 3D em pedestais (Figma, Ps, Ai, Id, Pr, Ae): camada `public/scene/figurines.png` gerada por `scripts/make-figurines.mjs` (parede e tampo refeitos). Desenhadas com pixel de 3 px (metade do pixel de arte) para as letras ficarem legíveis, e na perspectiva da prateleira: a fila sobe 5% para a direita e a profundidade vai para cima e para a esquerda (por isso aparece o lado esquerdo de cada peça). Decorativas, sem clique. O Eduardo pode mandar fotos de referência para refazer.
 - **Caixa de som** (estilo Echo Dot 5ª geração, sem logo) no lugar do vaso com gravetos da mesa: camada `public/scene/echo-dot.png` (fundo refeito + esfera em pixel art com o anel de luz azul), gerada por `scripts/make-echo.mjs`; à noite o anel ilumina a mesa (`screenGlows`). A imagem-base não muda.
 - **Assistente com IA** (hotspot `assistente`, `layout: "assistant"`, pedido do Eduardo): clicar na caixa de som dá zoom e abre uma conversa (`zoom/AssistantView.tsx`; no celular vira uma folha embaixo da cena). O visitante pergunta sobre o Eduardo; a rota `src/app/api/ask/route.ts` chama a **API do Gemini** por `fetch` (sem dependência), com a chave em `GEMINI_API_KEY` (`.env.local` e variáveis da Vercel; modelo opcional em `GEMINI_MODEL`, padrão `gemini-3.8-flash`, ver `.env.example`). Se o modelo estiver sobrecarregado (503) ou fora do ar, a rota tenta reservas "lite" na ordem de `FALLBACK_MODELS`. Sem chave, responde que está desligada. A IA usa **só** os fatos de `src/data/about.ts` (rascunho vazio para o Eduardo preencher) e `contact.ts` (`src/lib/assistant-knowledge.ts` monta as instruções): não inventa, manda para o botão Contato o que não souber e não escreve e-mail/telefone. Respostas curtas, no idioma da pergunta; "Ouvir" lê em voz alta com a **voz do Gemini** (rota `src/app/api/speak/route.ts`, modelos TTS, voz em `GEMINI_VOICE`, padrão Aoede; o áudio de cada resposta é guardado para ouvir de novo); se a voz falhar ou a cota acabar, usa a voz do navegador (as mais naturais primeiro). Enquanto pensa ou fala, o anel azul pulsa. Limite simples de 20 perguntas por IP a cada 10 min.
 - Dedos digitando: sprites dos dedos sobre um fundo com o teclado reconstruído (`public/scene/hands/`, gerados por `scripts/measure-hands.mjs`); os dedos levantam 1 pixel de arte e batem de volta. Mexer a mão inteira exigiria quadros de animação desenhados.
@@ -224,7 +234,7 @@ Como as posições são calibradas à mão, implementar `DebugLayer`, ativado po
 
 ## 10. Conteúdo inicial (placeholder)
 
-**Peças reais (desde 2026-12-02):** quadros (10), livros (19, com PDF), mural (6), canecas (3) e agenda (1) vêm de `src/data/catalog.json`, gerado a partir de `art-source/pecas/` (o Eduardo coloca as artes lá e roda-se `node scripts/import-pieces.mjs`: WebP + miniaturas em `public/pieces/`, PDFs do mural viram imagem, capa = capa.png/jpg/pdf ou 1ª página). **Livros: só uma prévia vai para o site** (~20% das páginas, mínimo 6, `previa.pdf`; se passar de 3 MB, páginas em JPEG ~150 dpi quando fica menor); o visualizador mostra "Prévia: X de Y páginas" (`Piece.pdfPages`). Títulos vêm das pastas/arquivos; descrição, ano e ferramentas vão em `DETAILS` em `pieces.ts`, só quando o Eduardo informar. Monitor, "Em andamento" e celular continuam com placeholders.
+**Peças reais (desde 2026-12-02):** quadros (10), livros (19, com PDF), mural (5 artes + 12 adesivos recortados da folha), canecas (3) e agenda (1, frente + contracapa) vêm de `src/data/catalog.json`, gerado a partir de `art-source/pecas/` (o Eduardo coloca as artes lá e roda-se `node scripts/import-pieces.mjs`: WebP + miniaturas em `public/pieces/`, PDFs do mural viram imagem, capa = capa.png/jpg/pdf ou 1ª página). **Livros: só uma prévia vai para o site** (~20% das páginas, mínimo 6, `previa.pdf`; se passar de 3 MB, páginas em JPEG ~150 dpi quando fica menor); o visualizador mostra "Prévia: X de Y páginas" (`Piece.pdfPages`). Títulos vêm das pastas/arquivos; descrição, ano e ferramentas vão em `DETAILS` em `pieces.ts`, só quando o Eduardo informar. Monitor, "Em andamento", celular e rascunhos continuam com placeholders; o vídeo da TV está em `src/data/tv.ts` (falta a descrição). `node scripts/import-pieces.mjs mural agendas` refaz só essas seções (o resto do catálogo fica).
 
 Enquanto o Eduardo não envia as peças reais, usar **placeholders claramente marcados** (ex.: imagem cinza com o texto "Peça de exemplo") e títulos genéricos. **Nunca inventar projetos, clientes ou créditos.** O catálogo real é fornecido pelo Eduardo.
 
@@ -234,9 +244,8 @@ Valores em % — **devem ser calibrados no modo debug**.
 
 | id | objeto | left | top | width | height |
 |---|---|---|---|---|---|
-| poster-grande | quadro P&B grande | 19.6 | 5.5 | 9.1 | 22.9 |
-| poster-tipografia | pôster "tipografia" | 30.2 | 7.2 | 7.6 | 19.5 |
-| quadro-cidade | quadro das ferramentas (descido) | 64.0 | 10.9 | 6.1 | 16.5 |
+| televisao | TV de parede (no lugar dos três quadros, entre o mural e a estante) | 18.75 | 7.0 | 16.0 | 16.9 |
+| quadro-cidade | quadro da direita (editável, descido) | 64.0 | 10.9 | 6.1 | 16.5 |
 | mural-cortica | mural de cortiça | 0.0 | 20.2 | 14.2 | 22.1 |
 | estante-grande | estante de livros (topo) | 39.2 | 11.7 | 23.3 | 20.8 |
 | monitor-esquerdo | monitor esquerdo | 31.8 | 33.2 | 21.8 | 23.4 |
@@ -244,6 +253,7 @@ Valores em % — **devem ser calibrados no modo debug**.
 | estante-baixa | estante esquerda baixa | 0.0 | 57.3 | 9.1 | 19.5 |
 | pastas | pastas/binders | 9.4 | 63.8 | 8.7 | 13.7 |
 | caderno | caderno na mesa | 34.0 | 68.4 | 8.3 | 4.6 |
+| rascunhos | papéis presos na lateral da mesa | 22.9 | 69.8 | 10.2 | 17.4 |
 | celular | celular deitado na mesa (no lugar da mesa digitalizadora) | 72.3 | 61.4 | 3.0 | 4.4 |
 | janela | janela | 76.9 | 5.2 | 18.0 | 46.0 |
 

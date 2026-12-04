@@ -115,6 +115,24 @@ body {
   outline: 0.08cqw solid var(--accent);
   outline-offset: 0.05cqw;
 }
+/* Adesivo: contorno arredondado (o recorte não é retangular). */
+.board-sticker:hover,
+.board-sticker:focus-visible {
+  border-radius: 0.3cqw;
+}
+
+/* Rascunhos (zoom/PapersView): contorno no formato do papel. */
+.paper-item:focus-visible {
+  outline: none;
+}
+.paper-outline {
+  background: transparent;
+  transition: background-color 150ms;
+}
+.paper-item:hover .paper-outline,
+.paper-item:focus-visible .paper-outline {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
 
 .screen-btn {
   cursor: pointer;
@@ -855,4 +873,31 @@ section:has([data-hotspot]:hover) .hint-sparkle {
   .hint-toast {
     animation: none;
   }
+}
+
+/* Televisão da parede (TvScreen): grade de pixels e reflexo leves por cima do vídeo. */
+.tv-glass {
+  /* Uma linha por pixel de arte da tela (32 de altura): some de longe, fica sutil no zoom. */
+  background:
+    linear-gradient(125deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 38%),
+    linear-gradient(0deg, rgb(0 0 0 / 0.1) 0 18%, transparent 18%) 0 0 / 100% calc(100% / 32);
+}
+.tv-nosignal {
+  font-size: 0.9cqw;
+  background:
+    repeating-linear-gradient(90deg, #4b4f8a 0 14.28%, #3f7d6a 14.28% 28.56%, #8a7b3c 28.56% 42.84%, #7a3c5c 42.84% 57.12%, #3c6a8a 57.12% 71.4%, #6a4b8a 71.4% 85.68%, #8a4b3c 85.68% 100%);
+  text-shadow: 0.1cqw 0.1cqw 0 #000;
+}
+.tv-nosignal span {
+  background: rgb(10 10 14 / 0.75);
+  padding: 0.25cqw 0.5cqw 0.35cqw;
+}
+
+/* Painel da TV no zoom (zoom/TvView), fora do zoom da câmera, como a PickerBar. */
+.tv-panel {
+  width: min(92%, 46rem);
+  border: 2px solid rgb(255 255 255 / 0.7);
+  background: rgb(20 20 22 / 0.9);
+  box-shadow: 3px 3px 0 0 #000;
+  color: #fff;
 }

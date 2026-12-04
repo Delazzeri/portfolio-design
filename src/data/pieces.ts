@@ -1,15 +1,14 @@
 import type { Piece, PieceCategory, PieceImage, PieceSpine } from "@/types";
-import { TOOLS_POSTER, toolsPosterSrc } from "@/lib/posters";
 import catalog from "./catalog.json";
 
 /**
  * Catálogo de peças.
  *
- * Peças REAIS (quadros, livros, mural, canecas, agenda) vêm de `catalog.json`,
+ * Peças REAIS (quadros, livros, mural, adesivos, canecas, agenda) vêm de `catalog.json`,
  * gerado a partir de art-source/pecas (imagens convertidas para public/pieces).
  * Títulos, descrições, ano e ferramentas: `DETAILS` abaixo (só o que o
- * Eduardo informar; não inventar). Monitor, "Em andamento" e celular ainda são
- * PLACEHOLDER.
+ * Eduardo informar; não inventar). Monitor, "Em andamento", celular e
+ * rascunhos ainda são PLACEHOLDER.
  *
  * Exemplo de peça real:
  *
@@ -73,6 +72,20 @@ const DETAILS: Record<string, { title?: string; description?: string; year?: num
   "multiplique-seu-sucesso": { title: "Multiplique Seu Sucesso" },
   "a-chave-mestra-para-captacao-de-recursos": { title: "A Chave Mestra para Captação de Recursos" },
   "mapa-das-fontes-de-capital-para-pme-no-brasil": { title: "Mapa das Fontes de Capital para PME no Brasil" },
+  // Adesivos (recortados da folha "arte 06.pdf"): título = o texto do próprio
+  // adesivo. Descrição: preencher com o que o Eduardo mandar.
+  "adesivo-01": { title: "Rumo ao Bilhão" },
+  "adesivo-02": { title: "LTV — Long Term Vision" },
+  "adesivo-03": { title: "Equity não é só para os grandes!" },
+  "adesivo-04": { title: "O faturamento é bom, mas e teu equity?" },
+  "adesivo-05": { title: "Bad to Good, Good to Great" },
+  "adesivo-06": { title: "Growth Equity" },
+  "adesivo-07": { title: "Símbolo Vispe" },
+  "adesivo-08": { title: "EGPI — Equity Growth per Investment" },
+  "adesivo-09": { title: "Símbolo Vispe (contorno)" },
+  "adesivo-10": { title: "Honre seus compromissos" },
+  "adesivo-11": { title: "Vispe Capital" },
+  "adesivo-12": { title: "#VISPE2030" },
 };
 
 function fromCatalog(entry: CatalogEntry, category: PieceCategory, alt: string): Piece {
@@ -103,8 +116,22 @@ const livros: Piece[] = (catalog.livros as CatalogBook[]).map((e) => ({
   spine: e.spine,
 }));
 
-/** Artes presas no mural de cortiça (até 6 aparecem). */
+/** Artes presas no mural de cortiça (com adesivos, até 5 aparecem). */
 const mural: Piece[] = catalog.mural.map((e) => fromCatalog(e, "social", "Arte"));
+
+/** Adesivos espalhados pelo mural (cada um clicável, com descrição). */
+const adesivos: Piece[] = catalog.adesivos.map((e) => ({ ...fromCatalog(e, "branding", "Adesivo"), sticker: true }));
+
+/**
+ * Rascunhos nos papéis presos na lateral da mesa (3 papéis). Vêm de
+ * art-source/pecas/rascunhos (import, seção "rascunhos"); enquanto a pasta
+ * estiver vazia, PLACEHOLDER.
+ */
+const rascunhos: Piece[] = catalog.rascunhos.length
+  ? catalog.rascunhos.map((e) => fromCatalog(e, "process", "Rascunho"))
+  : [1, 2, 3].map((i) =>
+      placeholder({ slug: `rascunho-exemplo-${i}`, title: `Rascunho de exemplo ${i}`, category: "process", count: 1, width: 1000, height: 1400 }),
+    );
 
 const telas: Piece[] = [1, 2, 3, 4].map((i) =>
   placeholder({
@@ -140,12 +167,13 @@ const andamento: Piece[] = [
   },
 ];
 
-/** Capas da agenda (setas trocam; a escolhida fica na agenda da mesa). */
+/** Capas da agenda (setas trocam; a escolhida fica na agenda da mesa). `images` = [frente, contracapa]. */
 const objetos: Piece[] = catalog.agendas.map((e) => fromCatalog(e, "editorial", "Capa da agenda"));
 
 /**
  * Estilos da caneca (setas trocam; o escolhido fica estampado na caneca).
- * `images[0]` = estampa que envolve a caneca (proporção 2,4:1).
+ * `images[0]` = estampa que envolve a caneca (proporção 2,4:1): arte 1 na
+ * metade esquerda, arte 2 na direita; a alça fica na emenda (bordas da imagem).
  */
 const canecas: Piece[] = catalog.canecas.map((e) => fromCatalog(e, "other", "Estampa da caneca"));
 
@@ -158,24 +186,7 @@ const mobile: Piece[] = [
   placeholder({ slug: "mobile-exemplo-2", title: "Peça mobile de exemplo 2", category: "ui", count: 3, width: 390, height: 844 }),
 ];
 
-/**
- * Quadros com informações do Eduardo (não são peças do portfólio): desenhados
- * pelo código a partir de contact.ts e about.ts (src/lib/posters.ts).
- */
-const info: Piece[] = [
-  {
-    slug: "quadro-ferramentas",
-    title: { pt: "Ferramentas" },
-    description: { pt: "As ferramentas que o Eduardo usa para criar." },
-    category: "other",
-    info: true,
-    images: [
-      { src: toolsPosterSrc(), alt: { pt: "Pôster com as ferramentas do Eduardo" }, ...TOOLS_POSTER },
-    ],
-  },
-];
-
-export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...telas, ...andamento, ...objetos, ...canecas, ...mobile, ...info];
+export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...telas, ...andamento, ...objetos, ...canecas, ...mobile];
 
 const bySlug = new Map(pieces.map((piece) => [piece.slug, piece]));
 
@@ -188,6 +199,8 @@ export const groupSlugs = {
   quadros: quadros.map((p) => p.slug),
   livros: livros.map((p) => p.slug),
   mural: mural.map((p) => p.slug),
+  adesivos: adesivos.map((p) => p.slug),
+  rascunhos: rascunhos.map((p) => p.slug),
   canecas: canecas.map((p) => p.slug),
   agendas: objetos.map((p) => p.slug),
 };

@@ -77,6 +77,8 @@ export const screenGlows: { x: number; y: number; w: number; h: number }[] = [
   { x: 73.9, y: 61.3, w: 9, h: 11 },
   // Anel de luz da caixa de som.
   { x: 27.13, y: 64.0, w: 4, h: 3 },
+  // Televisão da parede.
+  { x: 26.74, y: 15.5, w: 26, h: 28 },
 ];
 
 /**
@@ -109,6 +111,28 @@ export const echoDot = {
 export const toolsFrame = {
   rect: { left: 63.59, top: 6.076, width: 7.146, height: 26.519 },
   src: "/scene/tools-frame.png",
+};
+
+/**
+ * Televisão de parede no lugar dos três quadros (o grande, o do meio e o de
+ * trás do monitor): camada com a parede refeita, a sombra e a TV desenhada
+ * (scripts/make-tv.mjs). O vídeo vai por cima, na tela (TvScreen). A imagem-base
+ * não é alterada.
+ */
+export const tvProp = {
+  rect: { left: 18.411, top: 4.34, width: 20.107, height: 38.411 },
+  src: "/scene/tv.png?v=3",
+};
+
+/**
+ * Prateleira da esquerda: o vaso de planta e o notebook fechado saem e entram
+ * miniaturas das ferramentas (Figma, Photoshop, Illustrator, InDesign, Premiere,
+ * After Effects) em pedestais: camada com a parede e o tampo refeitos
+ * (scripts/make-figurines.mjs). A imagem-base não é alterada.
+ */
+export const figurinesProp = {
+  rect: { left: 0, top: 45.139, width: 15.504, height: 13.021 },
+  src: "/scene/figurines.png?v=3",
 };
 
 /** Café: boca da caneca (de onde sai a fumaça), em px da imagem-base. */

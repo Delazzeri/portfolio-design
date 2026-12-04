@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { HotspotArt, PieceImage } from "@/types";
-import { boardLayout } from "@/lib/board-layout";
+import { boardLayout, stickerLayout } from "@/lib/board-layout";
 import { ART_PIXEL } from "@/data/scene-extras";
 import { dominantColor } from "@/lib/dominant-color";
 import { BAR_H, BROWSER_COLORS, PAGE_TOP, TAB_H } from "@/lib/browser-layout";
@@ -31,6 +31,8 @@ type SlotArtProps = {
   desktopIcons?: (PieceImage | null)[];
   /** Contato: navegador com uma aba por canal (cores das abas). */
   contactTabs?: string[];
+  /** Mural: quais imagens são adesivos (recortados, espalhados nos vãos), na ordem de `images`. */
+  stickers?: boolean[];
   /** Com zoom: desenha com pixels menores (mais nítido). */
   detail: boolean;
   sceneWidth: number;
@@ -340,11 +342,12 @@ function drawCoverColor(ctx: CanvasRenderingContext2D, w: number, h: number, col
   ctx.fillRect(0, 0, w, h);
 }
 
-function drawBoard(ctx: CanvasRenderingContext2D, w: number, h: number, imgs: HTMLImageElement[], u: number) {
-  const items = boardLayout(
-    imgs.map((img) => (img.naturalHeight || 1) / (img.naturalWidth || 1)),
-    w / h,
-  );
+const ratioOf = (img: HTMLImageElement) => (img.naturalHeight || 1) / (img.naturalWidth || 1);
+
+function drawBoard(ctx: CanvasRenderingContext2D, w: number, h: number, all: HTMLImageElement[], u: number, stickerFlags: boolean[]) {
+  const imgs = all.filter((_, i) => !stickerFlags[i]);
+  const stickers = all.filter((_, i) => stickerFlags[i]);
+  const items = boardLayout(imgs.map(ratioOf), w / h, stickers.length > 0);
   items.forEach((it, i) => {
     const img = imgs[i];
     const x = Math.round(it.x * w);
@@ -368,6 +371,70 @@ function drawBoard(ctx: CanvasRenderingContext2D, w: number, h: number, imgs: HT
     ctx.fillRect(px, -u, u, u);
     ctx.restore();
   });
+  // Adesivos colados nos vãos, por cima, com uma sombra curta.
+  stickerLayout(stickers.map(ratioOf), w / h).forEach((it, i) => {
+    if (!it) return;
+    const img = stickers[i];
+    const cw = Math.max(2, Math.round(it.w * w));
+    const ch = Math.max(2, Math.round(it.h * h));
+    ctx.save();
+    ctx.translate(Math.round(it.x * w) + cw / 2, Math.round(it.y * h) + ch / 2);
+    ctx.rotate((it.tilt * Math.PI) / 180);
+    ctx.globalAlpha = 0.35;
+    ctx.filter = "brightness(0)";
+    ctx.drawImage(img, -cw / 2 + Math.max(1, u / 2), -ch / 2 + Math.max(1, u / 2), cw, ch);
+    ctx.filter = "none";
+    ctx.globalAlpha = 1;
+    ctx.drawImage(img, -cw / 2, -ch / 2, cw, ch);
+    ctx.restore();
+  });
+}
+
+/** Cor do papel na sombra da mesa (os rascunhos são multiplicados por ela para assentar na cena). */
+const PAPER_SHADE = "#787689";
+
+/**
+ * Rascunhos nos papéis presos (lateral da mesa): cada imagem num papel claro,
+ * encaixada nos 4 cantos do papel; depois escurecida para a luz da cena.
+ */
+function drawPapers(ctx: CanvasRenderingContext2D, w: number, h: number, imgs: HTMLImageElement[], quads: [number, number][][]) {
+  quads.forEach((quad, i) => {
+    const img = imgs[i];
+    if (!img) return;
+    const [TL, TR, BR, BL] = quad.map(([x, y]): Pt => [x * w, y * h]);
+    const qw = Math.max(4, Math.round((Math.hypot(TR[0] - TL[0], TR[1] - TL[1]) + Math.hypot(BR[0] - BL[0], BR[1] - BL[1])) / 2));
+    const qh = Math.max(4, Math.round((Math.hypot(BL[0] - TL[0], BL[1] - TL[1]) + Math.hypot(BR[0] - TR[0], BR[1] - TR[1])) / 2));
+    // O papel reto, num tamanho maior (nitidez), antes da perspectiva.
+    const k = 4;
+    const paper = document.createElement("canvas");
+    paper.width = qw * k;
+    paper.height = qh * k;
+    const pctx = paper.getContext("2d");
+    if (!pctx) return;
+    pctx.fillStyle = "#f2f0ea";
+    pctx.fillRect(0, 0, paper.width, paper.height);
+    const m = Math.round(Math.min(paper.width, paper.height) * 0.06);
+    pctx.imageSmoothingQuality = "high";
+    drawFitted(pctx, img, m, m, paper.width - 2 * m, paper.height - 2 * m, "contain");
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(...TL);
+    ctx.lineTo(...TR);
+    ctx.lineTo(...BR);
+    ctx.lineTo(...BL);
+    ctx.closePath();
+    ctx.clip();
+    const pw = paper.width;
+    const ph = paper.height;
+    drawTriangle(ctx, paper, [[0, 0], [pw, 0], [0, ph]], [TL, TR, BL], false);
+    drawTriangle(ctx, paper, [[pw, 0], [pw, ph], [0, ph]], [TR, BR, BL]);
+    ctx.restore();
+  });
+  ctx.save();
+  ctx.globalCompositeOperation = "multiply";
+  ctx.fillStyle = PAPER_SHADE;
+  ctx.fillRect(0, 0, w, h);
+  ctx.restore();
 }
 
 /**
@@ -375,7 +442,7 @@ function drawBoard(ctx: CanvasRenderingContext2D, w: number, h: number, imgs: HT
  * resolução, ampliada com `image-rendering: pixelated` para combinar com a
  * pixel art. A máscara recorta o que está na frente (ex.: a cabeça).
  */
-export function SlotArt({ art, images, collection, index = 0, desktopIcons, contactTabs, detail, sceneWidth, sceneHeight }: SlotArtProps) {
+export function SlotArt({ art, images, collection, index = 0, desktopIcons, contactTabs, stickers, detail, sceneWidth, sceneHeight }: SlotArtProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const zoomCanvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
@@ -392,6 +459,7 @@ export function SlotArt({ art, images, collection, index = 0, desktopIcons, cont
   /** Ícones da área de trabalho ("" = pasta). */
   const tabsKey = contactTabs ? contactTabs.join("|") : null;
   const desktopKey = desktopIcons ? desktopIcons.map((im) => (im ? (im.thumb ?? im.src) : "")).join("|") : null;
+  const stickerKey = stickers ? stickers.map((v) => (v ? 1 : 0)).join("") : "";
 
   useEffect(() => {
     let cancelled = false;
@@ -419,7 +487,8 @@ export function SlotArt({ art, images, collection, index = 0, desktopIcons, cont
         else if (art.kind === "phone") drawPhone(ctx, cw, ch, imgs[Math.min(index, imgs.length - 1)], art.quad);
         else if (art.kind === "screen" && collection) drawScreenFull(ctx, cw, ch, imgs[Math.min(index, imgs.length - 1)]);
         else if (art.kind === "screen") drawScreen(ctx, cw, ch, imgs[0], u);
-        else drawBoard(ctx, cw, ch, imgs, u);
+        else if (art.kind === "papers") drawPapers(ctx, cw, ch, imgs, art.papers ?? []);
+        else drawBoard(ctx, cw, ch, imgs, u, stickerKey.split("").map((v) => v === "1"));
         // Cópia para a camada do zoom (tela inteira, por cima da cabeça).
         const zoomCtx = zoomCanvasRef.current?.getContext("2d");
         if (zoomCtx) {
@@ -434,7 +503,7 @@ export function SlotArt({ art, images, collection, index = 0, desktopIcons, cont
     return () => {
       cancelled = true;
     };
-  }, [art, srcKey, desktopKey, tabsKey, collection, index, cw, ch, u]);
+  }, [art, srcKey, desktopKey, tabsKey, stickerKey, collection, index, cw, ch, u]);
 
   const layer = (mask: string): CSSProperties => ({
     left: `${art.rect.left}%`,

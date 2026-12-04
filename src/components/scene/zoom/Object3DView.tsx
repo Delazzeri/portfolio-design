@@ -16,6 +16,8 @@ type Object3DViewProps = {
   title: string;
   /** Design aplicado no objeto (estampa da caneca, capa da agenda). */
   textureSrc?: string;
+  /** Só agenda: contracapa (sem ela, a contracapa fica lisa). */
+  backTextureSrc?: string;
 };
 
 /**
@@ -23,13 +25,14 @@ type Object3DViewProps = {
  * caneta, caneca ou agenda. Arraste gira; sem reduced-motion, gira sozinho.
  * Trocar `textureSrc` só troca a textura (sem recriar a cena).
  */
-export function Object3DView({ kind, title, textureSrc }: Object3DViewProps) {
+export function Object3DView({ kind, title, textureSrc, backTextureSrc }: Object3DViewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduceMotion = useReducedMotion();
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   /** Material que recebe o design e o carregador de texturas (preenchidos ao montar). */
-  const printRef = useRef<{ material: Three.MeshStandardMaterial; load: (src: string) => void } | null>(null);
+  const printRef = useRef<{ load: (src: string) => void; loadBack: (src: string | undefined) => void } | null>(null);
   const textureRef = useRef(textureSrc);
+  const backTextureRef = useRef(backTextureSrc);
 
   useEffect(() => {
     let disposed = false;
@@ -78,22 +81,37 @@ export function Object3DView({ kind, title, textureSrc }: Object3DViewProps) {
         }
         holder.rotation.z = 0.45;
       } else {
-        const { group, print } = kind === "mug" ? buildMug(THREE) : buildAgenda(THREE);
+        const { group, print, back } = kind === "mug" ? buildMug(THREE) : buildAgenda(THREE);
         holder.add(group);
+        const blank = back?.color.getHex();
+        /** Troca a textura de um material; `flip` gira 180° (a face de baixo da caixa vem invertida). */
+        const loadInto = (material: Three.MeshStandardMaterial, src: string, flip = false) =>
+          loader.load(src, (tex) => {
+            if (disposed) return;
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.anisotropy = 4;
+            if (flip) {
+              tex.repeat.set(-1, -1);
+              tex.offset.set(1, 1);
+            }
+            material.map?.dispose();
+            material.map = tex;
+            material.color.set(0xffffff);
+            material.needsUpdate = true;
+          });
         printRef.current = {
-          material: print,
-          load: (src) =>
-            loader.load(src, (tex) => {
-              if (disposed) return;
-              tex.colorSpace = THREE.SRGBColorSpace;
-              tex.anisotropy = 4;
-              print.map?.dispose();
-              print.map = tex;
-              print.color.set(0xffffff);
-              print.needsUpdate = true;
-            }),
+          load: (src) => loadInto(print, src),
+          loadBack: (src) => {
+            if (!back) return;
+            if (src) return loadInto(back, src, true);
+            back.map?.dispose();
+            back.map = null;
+            if (blank !== undefined) back.color.setHex(blank);
+            back.needsUpdate = true;
+          },
         };
         if (textureRef.current) printRef.current.load(textureRef.current);
+        printRef.current.loadBack(backTextureRef.current);
       }
 
       const controls = new OrbitControls(camera, canvas);
@@ -154,6 +172,10 @@ export function Object3DView({ kind, title, textureSrc }: Object3DViewProps) {
     textureRef.current = textureSrc;
     if (textureSrc) printRef.current?.load(textureSrc);
   }, [textureSrc]);
+  useEffect(() => {
+    backTextureRef.current = backTextureSrc;
+    printRef.current?.loadBack(backTextureSrc);
+  }, [backTextureSrc]);
 
   return (
     <div className="object-3d absolute top-[6%] bottom-[14%] left-1/2 z-30 flex w-[min(48%,640px)] -translate-x-1/2 flex-col bg-[radial-gradient(closest-side,rgba(10,10,12,0.55),rgba(10,10,12,0))]">
@@ -208,6 +230,10 @@ function buildPen(THREE: ThreeModule) {
 /**
  * Caneca: a estampa envolve o corpo (a volta inteira da textura = circunferência).
  * Proporção de caneca padrão: circunferência/altura ≈ 2,4 (molde de sublimação).
+ * Como numa caneca personalizada, a emenda da estampa (bordas esquerda/direita
+ * da imagem) fica embaixo da alça: a arte 1 (metade esquerda da estampa) e a
+ * arte 2 (metade direita) ficam uma de cada lado. Visto de cima: alça a oeste,
+ * uma arte ao sul (de frente para a câmera) e a outra ao norte.
  */
 function buildMug(THREE: ThreeModule) {
   const group = new THREE.Group();
@@ -216,7 +242,9 @@ function buildMug(THREE: ThreeModule) {
   const print = new THREE.MeshStandardMaterial({ color: 0xdedbd2, roughness: 0.45, metalness: 0 });
   const ceramic = mat(THREE, 0xf1eee6, 0, 0.4);
   // Corpo externo (estampado), aberto em cima e embaixo.
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 64, 1, true), print);
+  // thetaStart = −π/2: a emenda (u = 0) fica em −x, onde está a alça; a arte 1
+  // (u = 0,25) fica em +z, de frente; a arte 2 (u = 0,75), atrás.
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 64, 1, true, -Math.PI / 2), print);
   group.add(body);
   // Parede interna, fundo e café.
   const inner = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.92, R * 0.92, H, 48, 1, true), ceramic);
@@ -234,13 +262,13 @@ function buildMug(THREE: ThreeModule) {
   coffee.rotation.x = -Math.PI / 2;
   coffee.position.y = H / 2 - 0.18;
   group.add(coffee);
-  // Alça.
+  // Alça (à esquerda, em −x, sobre a emenda da estampa).
   const handle = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.11, 16, 32, Math.PI), ceramic);
-  handle.rotation.z = -Math.PI / 2;
-  handle.position.x = R;
+  handle.rotation.z = Math.PI / 2;
+  handle.position.x = -R;
   group.add(handle);
-  group.rotation.y = -0.5; // alça à direita, visível
-  return { group, print };
+  group.rotation.y = 0.35; // arte 1 de frente, alça à esquerda, visível
+  return { group, print, back: null };
 }
 
 /** Agenda: capa em cima, páginas nas bordas e espiral do lado esquerdo. */
@@ -251,9 +279,11 @@ function buildAgenda(THREE: ThreeModule) {
   const D = 2.9;
   const print = new THREE.MeshStandardMaterial({ color: 0x2b2f38, roughness: 0.6, metalness: 0 });
   const pages = mat(THREE, 0xf1eee6, 0, 0.8);
-  const back = mat(THREE, 0x22252c, 0, 0.7);
+  const spine = mat(THREE, 0x22252c, 0, 0.7);
+  // Contracapa: textura própria (girada 180° ao carregar, por ser a face de baixo da caixa).
+  const back = new THREE.MeshStandardMaterial({ color: 0x2b2f38, roughness: 0.6, metalness: 0 });
   // Ordem das faces do BoxGeometry: +x, −x (lombada), +y (capa), −y (contracapa), +z, −z.
-  const book = new THREE.Mesh(new THREE.BoxGeometry(W, T, D), [pages, back, print, print, pages, pages]);
+  const book = new THREE.Mesh(new THREE.BoxGeometry(W, T, D), [pages, spine, print, back, pages, pages]);
   group.add(book);
   // Espiral: anéis ao longo da borda esquerda.
   const ringMat = mat(THREE, 0xb9bec8, 0.9, 0.3);
@@ -267,5 +297,5 @@ function buildAgenda(THREE: ThreeModule) {
   }
   // Inclinada para a capa ficar de frente para a câmera.
   group.rotation.x = 1.0;
-  return { group, print };
+  return { group, print, back };
 }

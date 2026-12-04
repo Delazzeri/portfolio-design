@@ -33,8 +33,8 @@ export type Piece = {
   pdfPages?: { preview: number; total: number };
   /** Projeto em andamento (pasta "Em andamento" na área de trabalho). */
   wip?: PieceWip;
-  /** Quadro com informações do Eduardo (não é peça do portfólio): fora da lista de peças. */
-  info?: boolean;
+  /** Adesivo (recortado, com fundo transparente): espalhado pelo mural, sem papel. */
+  sticker?: boolean;
 };
 
 /**
@@ -77,9 +77,11 @@ export type HotspotRect = {
  * - screen: tela de monitor
  * - board: mural de cortiça (imagens viram papéis presos)
  * - phone: tela do celular (peça mobile, alinhada pelo topo)
+ * - papers: papéis presos (rascunhos), cada um nos seus 4 cantos (`papers`)
+ * - tv: tela da televisão (o vídeo é um iframe por cima; a arte só marca a tela para a luz)
  */
 export type HotspotArt = {
-  kind: "frame" | "screen" | "board" | "mug" | "cover" | "phone";
+  kind: "frame" | "screen" | "board" | "mug" | "cover" | "phone" | "papers" | "tv";
   /** Bounding box da área visível, em % da imagem-base. */
   rect: HotspotRect;
   /** PNG com alfa recortando a área visível (ex.: a cabeça na frente do monitor). */
@@ -100,6 +102,8 @@ export type HotspotArt = {
   glow?: boolean;
   /** O que fica na frente da tela (a pessoa): desenhado desfocado no zoom. */
   foreground?: { rect: HotspotRect; mask: string };
+  /** Só `papers`: cantos de cada papel ([cima-esq, cima-dir, baixo-dir, baixo-esq], fração do rect). */
+  papers?: [number, number][][];
 };
 
 /**
@@ -116,9 +120,11 @@ export type HotspotArt = {
  * - pen: caneta 3D (three.js) ao dar zoom no porta-canetas; sem peças
  * - phone: celular com peças mobile; a tela rola (imagens empilhadas) e setas trocam a peça
  * - assistant: caixa de som com IA; o visitante pergunta sobre o Eduardo; sem peças
+ * - papers: papéis presos na lateral da mesa (rascunhos), um por papel
+ * - tv: televisão com um vídeo do YouTube (src/data/tv.ts); sem peças
  */
 export type HotspotCollection = {
-  layout: "shelf" | "board" | "screen" | "desktop" | "contact" | "frame" | "mug" | "cover" | "pen" | "phone" | "assistant";
+  layout: "shelf" | "board" | "screen" | "desktop" | "contact" | "frame" | "mug" | "cover" | "pen" | "phone" | "assistant" | "papers" | "tv";
   /** Nome do grupo (ex.: "Identidade visual"), mostrado na tela e na lista. */
   title?: LocalizedText;
   /** Todas as peças do objeto (no desktop: das pastas e soltas). */

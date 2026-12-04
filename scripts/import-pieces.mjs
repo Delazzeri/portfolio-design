@@ -110,7 +110,7 @@ async function mainColor(input) {
   return { color: hex, textColor: lum > 140 ? "#1b1b1b" : "#f2efe6" };
 }
 
-const SECTIONS = ["quadros", "livros", "mural", "canecas", "agendas"];
+const SECTIONS = ["quadros", "livros", "mural", "rascunhos", "canecas", "agendas"];
 const only = process.argv.slice(2);
 if (only.some((s) => !SECTIONS.includes(s))) throw new Error(`Seções: ${SECTIONS.join(", ")}`);
 const run = (section) => only.length === 0 || only.includes(section);
@@ -119,7 +119,7 @@ const STICKER_SHEETS = ["arte 06.pdf"];
 const isSheet = (f) => /adesivo/i.test(f) || STICKER_SHEETS.includes(f);
 
 const previous = fs.existsSync("src/data/catalog.json") ? JSON.parse(fs.readFileSync("src/data/catalog.json", "utf8")) : {};
-const catalog = { quadros: [], livros: [], mural: [], adesivos: [], canecas: [], agendas: [] };
+const catalog = { quadros: [], livros: [], mural: [], adesivos: [], rascunhos: [], canecas: [], agendas: [] };
 for (const key of Object.keys(catalog)) {
   const section = key === "adesivos" ? "mural" : key;
   if (!run(section)) catalog[key] = previous[key] ?? [];
@@ -217,6 +217,17 @@ if (run("mural")) {
     console.log("adesivo", slug, s.source);
   }
 }
+
+// Rascunhos (papéis presos na lateral da mesa; os 3 primeiros aparecem)
+const sketchDir = SRC + "rascunhos/";
+if (run("rascunhos") && fs.existsSync(sketchDir))
+  for (const [i, f] of fs.readdirSync(sketchDir).filter((f) => isImg(f) || /.pdf$/i.test(f)).sort().entries()) {
+    const slug = `rascunho-${String(i + 1).padStart(2, "0")}`;
+    const input = /.pdf$/i.test(f) ? await pdfImage(sketchDir + f, 2400) : sketchDir + f;
+    const img = await saveImage(input, slug, "01", { full: 2000, thumb: 480 });
+    catalog.rascunhos.push({ slug, title: `Rascunho ${i + 1}`, source: f, images: [img] });
+    console.log("rascunho", slug);
+  }
 
 // Canecas (estampa = textura da volta inteira: arte 1 na metade esquerda, arte 2 na direita)
 if (run("canecas")) for (const [i, f] of fs.readdirSync(SRC + "canecas").filter(isImg).sort().entries()) {

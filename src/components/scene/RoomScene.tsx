@@ -18,7 +18,8 @@ import {
 import type { Hotspot as HotspotData, Piece } from "@/types";
 import { hotspots, scene } from "@/data/hotspots";
 import { getPiece, getPieces, pieces } from "@/data/pieces";
-import { clockDisplay, echoDot, phoneProp, toolsFrame } from "@/data/scene-extras";
+import { clockDisplay, echoDot, figurinesProp, phoneProp, toolsFrame, tvProp } from "@/data/scene-extras";
+import { tv } from "@/data/tv";
 import { useSecond } from "@/lib/clock";
 import { phaseForHour } from "@/lib/daylight";
 import { CAMERA_IDLE, fitCamera } from "@/lib/camera";
@@ -46,6 +47,9 @@ import { AssistantView } from "./zoom/AssistantView";
 import { DesktopView, type DesktopFolderView } from "./zoom/DesktopView";
 import { ScreenView } from "./zoom/ScreenView";
 import { ShelfView } from "./zoom/ShelfView";
+import { PapersView } from "./zoom/PapersView";
+import { TvView } from "./zoom/TvView";
+import { TvScreen } from "./TvScreen";
 
 const PIECE_PARAM = "peca";
 const FOCUS_PARAM = "foco";
@@ -68,6 +72,8 @@ const COLLECTION_NOUN = {
   pen: "",
   phone: "projetos",
   assistant: "",
+  papers: "rascunhos",
+  tv: "",
 } as const;
 
 /** Escolhas do visitante (imagem do quadro, estilo da caneca, aba…), lembradas neste navegador. */
@@ -108,6 +114,7 @@ function hotspotTitle(h: HotspotData, lampOn: boolean): string {
   if (h.collection?.layout === "contact") return `${t(h.label)} · Contato`;
   if (h.collection?.layout === "pen") return `${t(h.label)} · caneta em 3D`;
   if (h.collection?.layout === "assistant") return `${t(h.label)} · pergunte sobre o Eduardo`;
+  if (h.collection?.layout === "tv") return `${t(h.label)} · ${t(tv.title)}`;
   if (h.collection) {
     const group = h.collection.title ? ` · ${t(h.collection.title)}` : "";
     return `${t(h.label)}${group} · ${h.collection.pieceSlugs.length} ${COLLECTION_NOUN[h.collection.layout]}`;
@@ -386,8 +393,9 @@ export function RoomScene() {
               className="pixelated absolute inset-0 size-full select-none"
             />
             {/* Objetos trocados (camadas por cima da arte): celular no lugar da mesa
-                digitalizadora e caixa de som no lugar do vaso */}
-            {[echoDot, phoneProp, toolsFrame].map((prop) => (
+                digitalizadora, caixa de som no lugar do vaso, TV no lugar de dois quadros,
+                miniaturas das ferramentas no lugar da planta e do notebook */}
+            {[echoDot, phoneProp, toolsFrame, tvProp, figurinesProp].map((prop) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={prop.src}
@@ -440,6 +448,7 @@ export function RoomScene() {
                     art={h.art}
                     images={images}
                     collection={Boolean(h.collection)}
+                    stickers={h.collection?.layout === "board" ? list.filter((p) => p.images[0]).map((p) => Boolean(p.sticker)) : undefined}
                     contactTabs={contact ? CONTACT_CHANNELS.map((c) => c.color) : undefined}
                     desktopIcons={
                       h.collection?.layout === "desktop"
@@ -457,6 +466,9 @@ export function RoomScene() {
                 );
               })}
             </div>
+
+            {/* Vídeo na tela da televisão */}
+            {hotspots.map((h) => (h.art?.kind === "tv" ? <TvScreen key={h.id} rect={h.art.rect} quad={h.art.quad} /> : null))}
 
             {/* Livros na estante (sempre desenhados; clicáveis com zoom) */}
             {hotspots.map((h) =>
@@ -514,6 +526,9 @@ export function RoomScene() {
                       sceneAspect={sceneAspect}
                       onOpen={open}
                     />
+                  )}
+                  {focusHotspot.collection?.layout === "papers" && focusHotspot.art && (
+                    <PapersView art={focusHotspot.art} items={getPieces(focusHotspot.collection.pieceSlugs)} onOpen={open} />
                   )}
                   {focusHotspot.collection?.layout === "screen" && focusHotspot.art && (
                     <ScreenView
@@ -597,9 +612,13 @@ export function RoomScene() {
                 kind={focusHotspot.collection.layout === "mug" ? "mug" : "agenda"}
                 title={current ? t(current.title) : t(focusHotspot.label)}
                 textureSrc={current?.images[0]?.src}
+                backTextureSrc={current?.images[1]?.src}
               />
             );
           })()}
+
+        {/* TV: título, descrição e o botão para o YouTube */}
+        {focusHotspot?.collection?.layout === "tv" && !cameraMoving && <TvView />}
 
         {focusHotspot && (
           <button
@@ -648,7 +667,7 @@ export function RoomScene() {
         {listOpen && (
           <PieceList
             hotspots={hotspots}
-            pieces={pieces.filter((p) => !p.info)}
+            pieces={pieces}
             onSelect={selectFromList}
             onClose={closeList}
           />
