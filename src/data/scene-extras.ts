@@ -161,7 +161,7 @@ export const tattooProp = {
  */
 export const wardrobeProp = {
   rect: { left: 0, top: 55.99, width: 19.38, height: 23.438 },
-  src: "/scene/wardrobe.png?v=4",
+  src: "/scene/wardrobe.png?v=5",
 };
 
 /** Café: boca da caneca (de onde sai a fumaça), em px da imagem-base. */

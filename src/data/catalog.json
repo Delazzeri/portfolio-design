@@ -2247,7 +2247,7 @@
     {
       "slug": "roupa-01",
       "title": "Roupa 1",
-      "source": "Logo b e criativo.png",
+      "source": "Camiseta bege.png",
       "images": [
         {
           "src": "/pieces/roupa-01/01.webp",
@@ -2258,13 +2258,13 @@
       ],
       "garment": {
         "type": "tee",
-        "color": "#d38a02"
+        "color": "#c4b3a3"
       }
     },
     {
       "slug": "roupa-02",
       "title": "Roupa 2",
-      "source": "Logo b e criativo2.png",
+      "source": "Camiseta lilas.png",
       "images": [
         {
           "src": "/pieces/roupa-02/01.webp",
@@ -2275,34 +2275,85 @@
       ],
       "garment": {
         "type": "tee",
-        "color": "#d28a03"
+        "color": "#c3a4d5"
       }
     },
     {
       "slug": "roupa-03",
       "title": "Roupa 3",
-      "source": "Logo p e criativo.png",
+      "source": "Canguru lilas.png",
       "images": [
         {
           "src": "/pieces/roupa-03/01.webp",
           "thumb": "/pieces/roupa-03/01-thumb.webp",
           "width": 2000,
-          "height": 2000
+          "height": 1500
         }
       ],
       "garment": {
-        "type": "tee",
-        "color": "#d28900"
+        "type": "hoodie",
+        "color": "#d2b2e4"
       }
     },
     {
       "slug": "roupa-04",
       "title": "Roupa 4",
-      "source": "Logo p e criativo2.png",
+      "source": "Canguru vermelho.png",
       "images": [
         {
           "src": "/pieces/roupa-04/01.webp",
           "thumb": "/pieces/roupa-04/01-thumb.webp",
+          "width": 2000,
+          "height": 1500
+        }
+      ],
+      "garment": {
+        "type": "hoodie",
+        "color": "#551618"
+      }
+    },
+    {
+      "slug": "roupa-05",
+      "title": "Roupa 5",
+      "source": "Logo b e criativo.png",
+      "images": [
+        {
+          "src": "/pieces/roupa-05/01.webp",
+          "thumb": "/pieces/roupa-05/01-thumb.webp",
+          "width": 2000,
+          "height": 2000
+        }
+      ],
+      "garment": {
+        "type": "tee",
+        "color": "#d38a02"
+      }
+    },
+    {
+      "slug": "roupa-06",
+      "title": "Roupa 6",
+      "source": "Logo b e criativo2.png",
+      "images": [
+        {
+          "src": "/pieces/roupa-06/01.webp",
+          "thumb": "/pieces/roupa-06/01-thumb.webp",
+          "width": 2000,
+          "height": 2000
+        }
+      ],
+      "garment": {
+        "type": "tee",
+        "color": "#d28a03"
+      }
+    },
+    {
+      "slug": "roupa-07",
+      "title": "Roupa 7",
+      "source": "Logo p e criativo.png",
+      "images": [
+        {
+          "src": "/pieces/roupa-07/01.webp",
+          "thumb": "/pieces/roupa-07/01-thumb.webp",
           "width": 2000,
           "height": 2000
         }
@@ -2313,13 +2364,30 @@
       }
     },
     {
-      "slug": "roupa-05",
-      "title": "Roupa 5",
+      "slug": "roupa-08",
+      "title": "Roupa 8",
+      "source": "Logo p e criativo2.png",
+      "images": [
+        {
+          "src": "/pieces/roupa-08/01.webp",
+          "thumb": "/pieces/roupa-08/01-thumb.webp",
+          "width": 2000,
+          "height": 2000
+        }
+      ],
+      "garment": {
+        "type": "tee",
+        "color": "#d28900"
+      }
+    },
+    {
+      "slug": "roupa-09",
+      "title": "Roupa 9",
       "source": "Modelo 1.png",
       "images": [
         {
-          "src": "/pieces/roupa-05/01.webp",
-          "thumb": "/pieces/roupa-05/01-thumb.webp",
+          "src": "/pieces/roupa-09/01.webp",
+          "thumb": "/pieces/roupa-09/01-thumb.webp",
           "width": 2000,
           "height": 1333
         }
@@ -2330,13 +2398,13 @@
       }
     },
     {
-      "slug": "roupa-06",
-      "title": "Roupa 6",
+      "slug": "roupa-10",
+      "title": "Roupa 10",
       "source": "Modelo 2.png",
       "images": [
         {
-          "src": "/pieces/roupa-06/01.webp",
-          "thumb": "/pieces/roupa-06/01-thumb.webp",
+          "src": "/pieces/roupa-10/01.webp",
+          "thumb": "/pieces/roupa-10/01-thumb.webp",
           "width": 2000,
           "height": 1333
         }
@@ -2347,13 +2415,13 @@
       }
     },
     {
-      "slug": "roupa-07",
-      "title": "Roupa 7",
+      "slug": "roupa-11",
+      "title": "Roupa 11",
       "source": "Moletom branco.jpg",
       "images": [
         {
-          "src": "/pieces/roupa-07/01.webp",
-          "thumb": "/pieces/roupa-07/01-thumb.webp",
+          "src": "/pieces/roupa-11/01.webp",
+          "thumb": "/pieces/roupa-11/01-thumb.webp",
           "width": 2000,
           "height": 1500
         }
@@ -2364,13 +2432,13 @@
       }
     },
     {
-      "slug": "roupa-08",
-      "title": "Roupa 8",
+      "slug": "roupa-12",
+      "title": "Roupa 12",
       "source": "Moletom preto.jpg",
       "images": [
         {
-          "src": "/pieces/roupa-08/01.webp",
-          "thumb": "/pieces/roupa-08/01-thumb.webp",
+          "src": "/pieces/roupa-12/01.webp",
+          "thumb": "/pieces/roupa-12/01-thumb.webp",
           "width": 2000,
           "height": 1500
         }
@@ -2381,13 +2449,13 @@
       }
     },
     {
-      "slug": "roupa-09",
-      "title": "Roupa 9",
+      "slug": "roupa-13",
+      "title": "Roupa 13",
       "source": "Moletom_2 2026.png",
       "images": [
         {
-          "src": "/pieces/roupa-09/01.webp",
-          "thumb": "/pieces/roupa-09/01-thumb.webp",
+          "src": "/pieces/roupa-13/01.webp",
+          "thumb": "/pieces/roupa-13/01-thumb.webp",
           "width": 2000,
           "height": 1507
         }
