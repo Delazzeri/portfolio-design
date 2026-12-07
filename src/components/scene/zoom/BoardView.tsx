@@ -25,7 +25,7 @@ export function BoardView({ rect, items, sceneAspect, onOpen }: BoardViewProps) 
   const boardAspect = (rect.width / rect.height) * sceneAspect;
   const placed: { piece: Piece; it: BoardItemRect }[] = [
     ...boardLayout(papers.map(ratioOf), boardAspect, stickers.length > 0).map((it, i) => ({ piece: papers[i], it })),
-    ...stickerLayout(stickers.map(ratioOf), boardAspect).flatMap((it, i) => (it ? [{ piece: stickers[i], it }] : [])),
+    ...stickerLayout(stickers.map(ratioOf), boardAspect, papers.length).flatMap((it, i) => (it ? [{ piece: stickers[i], it }] : [])),
   ];
 
   return (

@@ -372,7 +372,7 @@ function drawBoard(ctx: CanvasRenderingContext2D, w: number, h: number, all: HTM
     ctx.restore();
   });
   // Adesivos colados nos vãos, por cima, com uma sombra curta.
-  stickerLayout(stickers.map(ratioOf), w / h).forEach((it, i) => {
+  stickerLayout(stickers.map(ratioOf), w / h, imgs.length).forEach((it, i) => {
     if (!it) return;
     const img = stickers[i];
     const cw = Math.max(2, Math.round(it.w * w));

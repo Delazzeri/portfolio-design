@@ -297,7 +297,7 @@ async function savePdfPages(file, slug) {
 }
 /** Título a partir do nome do arquivo: sem extensão nem o formato no fim ("Cardápio JPEG"). */
 const titleOf = (name) =>
-  name.replace(/\.(png|jpe?g|pdf)$/i, "").replace(/\s+(png|jpe?g|pdf)$/i, "").replace(/_s\b/g, "'s").trim();
+  name.replace(/\.(png|jpe?g|pdf)$/i, "").replace(/\s+(png|jpe?g|pdf)$/i, "").replace(/_s\b/g, "'s").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
 const monitorDir = SRC + "monitor/";
 if (run("monitor") && fs.existsSync(monitorDir)) {
   const isArt = (f) => isImg(f) || /.pdf$/i.test(f);

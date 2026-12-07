@@ -133,6 +133,50 @@
   ],
   "livros": [
     {
+      "slug": "50-alavancas-de-lucro",
+      "title": "50 Alavancas de Lucro",
+      "pdf": "/pieces/50-alavancas-de-lucro/previa.pdf",
+      "pages": 61,
+      "previewPages": 12,
+      "pdfMB": 2.5,
+      "images": [
+        {
+          "src": "/pieces/50-alavancas-de-lucro/capa.webp",
+          "thumb": "/pieces/50-alavancas-de-lucro/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#0d0904",
+        "textColor": "#f2efe6",
+        "thickness": 0.85,
+        "height": 0.924
+      }
+    },
+    {
+      "slug": "a-arquitetura-do-lucro-real",
+      "title": "A Arquitetura do Lucro Real",
+      "pdf": "/pieces/a-arquitetura-do-lucro-real/previa.pdf",
+      "pages": 89,
+      "previewPages": 18,
+      "pdfMB": 2,
+      "images": [
+        {
+          "src": "/pieces/a-arquitetura-do-lucro-real/capa.webp",
+          "thumb": "/pieces/a-arquitetura-do-lucro-real/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#e9e9e9",
+        "textColor": "#1b1b1b",
+        "thickness": 0.97,
+        "height": 0.948
+      }
+    },
+    {
       "slug": "a-chave-mestra-para-captacao-de-recursos",
       "title": "A Chave Mestra Para Captação de Recursos",
       "pdf": "/pieces/a-chave-mestra-para-captacao-de-recursos/previa.pdf",
@@ -199,6 +243,72 @@
       }
     },
     {
+      "slug": "checklist-m-a",
+      "title": "Checklist M&A",
+      "pdf": "/pieces/checklist-m-a/previa.pdf",
+      "pages": 5,
+      "previewPages": 5,
+      "pdfMB": 0.1,
+      "images": [
+        {
+          "src": "/pieces/checklist-m-a/capa.webp",
+          "thumb": "/pieces/checklist-m-a/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#282b2f",
+        "textColor": "#f2efe6",
+        "thickness": 0.65,
+        "height": 0.912
+      }
+    },
+    {
+      "slug": "checklist-reforma-tributaria",
+      "title": "Checklist Reforma Tributária",
+      "pdf": "/pieces/checklist-reforma-tributaria/previa.pdf",
+      "pages": 6,
+      "previewPages": 6,
+      "pdfMB": 2.6,
+      "images": [
+        {
+          "src": "/pieces/checklist-reforma-tributaria/capa.webp",
+          "thumb": "/pieces/checklist-reforma-tributaria/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#0d0904",
+        "textColor": "#f2efe6",
+        "thickness": 0.65,
+        "height": 0.912
+      }
+    },
+    {
+      "slug": "checklist-valuation-propositivo",
+      "title": "Checklist Valuation Propositivo",
+      "pdf": "/pieces/checklist-valuation-propositivo/previa.pdf",
+      "pages": 4,
+      "previewPages": 4,
+      "pdfMB": 2.6,
+      "images": [
+        {
+          "src": "/pieces/checklist-valuation-propositivo/capa.webp",
+          "thumb": "/pieces/checklist-valuation-propositivo/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#0d0904",
+        "textColor": "#f2efe6",
+        "thickness": 0.65,
+        "height": 0.924
+      }
+    },
+    {
       "slug": "codigos-do-equity",
       "title": "Códigos do Equity",
       "pdf": "/pieces/codigos-do-equity/previa.pdf",
@@ -218,6 +328,28 @@
         "textColor": "#1b1b1b",
         "thickness": 1.58,
         "height": 0.848
+      }
+    },
+    {
+      "slug": "como-aumentar-o-valor-da-sua-empresa",
+      "title": "Como Aumentar o Valor da Sua Empresa",
+      "pdf": "/pieces/como-aumentar-o-valor-da-sua-empresa/previa.pdf",
+      "pages": 21,
+      "previewPages": 6,
+      "pdfMB": 0.8,
+      "images": [
+        {
+          "src": "/pieces/como-aumentar-o-valor-da-sua-empresa/capa.webp",
+          "thumb": "/pieces/como-aumentar-o-valor-da-sua-empresa/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#0a080e",
+        "textColor": "#f2efe6",
+        "thickness": 0.69,
+        "height": 0.924
       }
     },
     {
@@ -375,6 +507,28 @@
       }
     },
     {
+      "slug": "margem-de-contribuicao",
+      "title": "Margem de Contribuição",
+      "pdf": "/pieces/margem-de-contribuicao/previa.pdf",
+      "pages": 11,
+      "previewPages": 6,
+      "pdfMB": 2.5,
+      "images": [
+        {
+          "src": "/pieces/margem-de-contribuicao/capa.webp",
+          "thumb": "/pieces/margem-de-contribuicao/capa-thumb.webp",
+          "width": 903,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#1b1d1d",
+        "textColor": "#f2efe6",
+        "thickness": 0.65,
+        "height": 0.948
+      }
+    },
+    {
       "slug": "multiplique-seu-sucesso",
       "title": "Multiplique seu sucesso",
       "pdf": "/pieces/multiplique-seu-sucesso/previa.pdf",
@@ -393,6 +547,28 @@
         "color": "#fcfcfc",
         "textColor": "#1b1b1b",
         "thickness": 1.18,
+        "height": 0.912
+      }
+    },
+    {
+      "slug": "o-cemiterio-de-empresas",
+      "title": "O Cemitério de Empresas",
+      "pdf": "/pieces/o-cemiterio-de-empresas/previa.pdf",
+      "pages": 25,
+      "previewPages": 6,
+      "pdfMB": 1.9,
+      "images": [
+        {
+          "src": "/pieces/o-cemiterio-de-empresas/capa.webp",
+          "thumb": "/pieces/o-cemiterio-de-empresas/capa-thumb.webp",
+          "width": 1131,
+          "height": 1600
+        }
+      ],
+      "spine": {
+        "color": "#070707",
+        "textColor": "#f2efe6",
+        "thickness": 0.7,
         "height": 0.912
       }
     },
@@ -504,6 +680,50 @@
         "textColor": "#f2efe6",
         "thickness": 0.81,
         "height": 0.948
+      }
+    },
+    {
+      "slug": "revista-das-criancas",
+      "title": "Revista das Crianças",
+      "pdf": "/pieces/revista-das-criancas/previa.pdf",
+      "pages": 8,
+      "previewPages": 6,
+      "pdfMB": 1.1,
+      "images": [
+        {
+          "src": "/pieces/revista-das-criancas/capa.webp",
+          "thumb": "/pieces/revista-das-criancas/capa-thumb.webp",
+          "width": 1031,
+          "height": 1474
+        }
+      ],
+      "spine": {
+        "color": "#68abd1",
+        "textColor": "#1b1b1b",
+        "thickness": 0.65,
+        "height": 0.8
+      }
+    },
+    {
+      "slug": "revista-vem-pra-uno",
+      "title": "Revista Vem Pra Uno",
+      "pdf": "/pieces/revista-vem-pra-uno/previa.pdf",
+      "pages": 16,
+      "previewPages": 6,
+      "pdfMB": 1.6,
+      "images": [
+        {
+          "src": "/pieces/revista-vem-pra-uno/capa.webp",
+          "thumb": "/pieces/revista-vem-pra-uno/capa-thumb.webp",
+          "width": 1031,
+          "height": 1474
+        }
+      ],
+      "spine": {
+        "color": "#e6d4d4",
+        "textColor": "#1b1b1b",
+        "thickness": 0.67,
+        "height": 0.836
       }
     },
     {
@@ -627,6 +847,71 @@
           "thumb": "/pieces/mural-06/01-thumb.webp",
           "width": 960,
           "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "mural-07",
+      "title": "Arte 7",
+      "source": "arte 08.jpg",
+      "images": [
+        {
+          "src": "/pieces/mural-07/01.webp",
+          "thumb": "/pieces/mural-07/01-thumb.webp",
+          "width": 1455,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "mural-08",
+      "title": "Arte 8",
+      "source": "arte 09.jpg",
+      "images": [
+        {
+          "src": "/pieces/mural-08/01.webp",
+          "thumb": "/pieces/mural-08/01-thumb.webp",
+          "width": 426,
+          "height": 596
+        }
+      ]
+    },
+    {
+      "slug": "mural-09",
+      "title": "Arte 9",
+      "source": "arte 10.jpg",
+      "images": [
+        {
+          "src": "/pieces/mural-09/01.webp",
+          "thumb": "/pieces/mural-09/01-thumb.webp",
+          "width": 426,
+          "height": 596
+        }
+      ]
+    },
+    {
+      "slug": "mural-10",
+      "title": "Arte 10",
+      "source": "arte 11.jpg",
+      "images": [
+        {
+          "src": "/pieces/mural-10/01.webp",
+          "thumb": "/pieces/mural-10/01-thumb.webp",
+          "width": 1410,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "mural-11",
+      "title": "Arte 11",
+      "source": "arte 12.jpg",
+      "images": [
+        {
+          "src": "/pieces/mural-11/01.webp",
+          "thumb": "/pieces/mural-11/01-thumb.webp",
+          "width": 1410,
+          "height": 2000
         }
       ]
     }
@@ -789,7 +1074,60 @@
       ]
     }
   ],
-  "rascunhos": [],
+  "rascunhos": [
+    {
+      "slug": "rascunho-01",
+      "title": "Rascunho 1",
+      "source": "rascunho 01.jpg",
+      "images": [
+        {
+          "src": "/pieces/rascunho-01/01.webp",
+          "thumb": "/pieces/rascunho-01/01-thumb.webp",
+          "width": 1500,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "rascunho-02",
+      "title": "Rascunho 2",
+      "source": "rascunho 02.jpg",
+      "images": [
+        {
+          "src": "/pieces/rascunho-02/01.webp",
+          "thumb": "/pieces/rascunho-02/01-thumb.webp",
+          "width": 1500,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "rascunho-03",
+      "title": "Rascunho 3",
+      "source": "rascunho 03.jpg",
+      "images": [
+        {
+          "src": "/pieces/rascunho-03/01.webp",
+          "thumb": "/pieces/rascunho-03/01-thumb.webp",
+          "width": 1125,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "rascunho-04",
+      "title": "Rascunho 4",
+      "source": "rascunho 04.jpg",
+      "images": [
+        {
+          "src": "/pieces/rascunho-04/01.webp",
+          "thumb": "/pieces/rascunho-04/01-thumb.webp",
+          "width": 1125,
+          "height": 2000
+        }
+      ]
+    }
+  ],
   "monitor": [
     {
       "slug": "monitor-hotel-madrid-criar-conta",
@@ -876,875 +1214,1016 @@
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-adesivo",
+      "slug": "monitor-phill-s-burguer-adesivo",
       "title": "Adesivo",
-      "source": "Identidade Visual Phill_s Burguer/Adesivo PNG.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Adesivo PNG.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-adesivo/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-adesivo/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-adesivo/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-adesivo/01-thumb.webp",
           "width": 2000,
           "height": 1500
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-apresentacao",
+      "slug": "monitor-phill-s-burguer-apresentacao",
       "title": "Apresentação",
-      "source": "Identidade Visual Phill_s Burguer/Apresentação.pdf",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Apresentação.pdf",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/01-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/02.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/02-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/02.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/02-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/03.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/03-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/03.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/03-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/04.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/04-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/04.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/04-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/05.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/05-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/05.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/05-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/06.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/06-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/06.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/06-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/07.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/07-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/07.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/07-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/08.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/08-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/08.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/08-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/09.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/09-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/09.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/09-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/10.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/10-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/10.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/10-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/11.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/11-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/11.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/11-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/12.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/12-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/12.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/12-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/13.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-apresentacao/13-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-apresentacao/13.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-apresentacao/13-thumb.webp",
           "width": 2000,
           "height": 1125
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-burguer-1",
+      "slug": "monitor-phill-s-burguer-burguer-1",
       "title": "Burguer 1",
-      "source": "Identidade Visual Phill_s Burguer/Burguer 1.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Burguer 1.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-1/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-1/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-burguer-1/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-burguer-1/01-thumb.webp",
           "width": 2000,
           "height": 1585
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-burguer-2",
+      "slug": "monitor-phill-s-burguer-burguer-2",
       "title": "Burguer 2",
-      "source": "Identidade Visual Phill_s Burguer/Burguer 2.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Burguer 2.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-2/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-2/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-burguer-2/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-burguer-2/01-thumb.webp",
           "width": 1750,
           "height": 1757
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-burguer-3",
+      "slug": "monitor-phill-s-burguer-burguer-3",
       "title": "Burguer 3",
-      "source": "Identidade Visual Phill_s Burguer/Burguer 3.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Burguer 3.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-3/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-3/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-burguer-3/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-burguer-3/01-thumb.webp",
           "width": 685,
           "height": 802
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-burguer-4",
+      "slug": "monitor-phill-s-burguer-burguer-4",
       "title": "Burguer 4",
-      "source": "Identidade Visual Phill_s Burguer/Burguer 4.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Burguer 4.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-4/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-4/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-burguer-4/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-burguer-4/01-thumb.webp",
           "width": 1000,
           "height": 1000
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-burguer-5",
+      "slug": "monitor-phill-s-burguer-burguer-5",
       "title": "Burguer 5",
-      "source": "Identidade Visual Phill_s Burguer/Burguer 5.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Burguer 5.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-5/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-5/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-burguer-5/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-burguer-5/01-thumb.webp",
           "width": 640,
           "height": 464
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-burguer-6",
+      "slug": "monitor-phill-s-burguer-burguer-6",
       "title": "Burguer 6",
-      "source": "Identidade Visual Phill_s Burguer/Burguer 6.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Burguer 6.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-6/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-6/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-burguer-6/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-burguer-6/01-thumb.webp",
           "width": 1500,
           "height": 1500
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-burguer-7",
+      "slug": "monitor-phill-s-burguer-burguer-7",
       "title": "Burguer 7",
-      "source": "Identidade Visual Phill_s Burguer/Burguer 7.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Burguer 7.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-7/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-7/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-burguer-7/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-burguer-7/01-thumb.webp",
           "width": 1000,
           "height": 918
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-burguer-8",
+      "slug": "monitor-phill-s-burguer-burguer-8",
       "title": "Burguer 8",
-      "source": "Identidade Visual Phill_s Burguer/Burguer 8.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Burguer 8.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-8/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-burguer-8/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-burguer-8/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-burguer-8/01-thumb.webp",
           "width": 924,
           "height": 902
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-caneta-e-caderno",
+      "slug": "monitor-phill-s-burguer-caneta-e-caderno",
       "title": "Caneta e caderno",
-      "source": "Identidade Visual Phill_s Burguer/Caneta e caderno JPEG.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Caneta e caderno JPEG.jpg",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-caneta-e-caderno/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-caneta-e-caderno/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-caneta-e-caderno/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-caneta-e-caderno/01-thumb.webp",
           "width": 2000,
           "height": 1333
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-cardapio",
+      "slug": "monitor-phill-s-burguer-cardapio",
       "title": "Cardápio",
-      "source": "Identidade Visual Phill_s Burguer/Cardápio JPEG.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Cardápio JPEG.jpg",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-cardapio/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-cardapio/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-cardapio/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-cardapio/01-thumb.webp",
           "width": 1414,
           "height": 2000
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-cardapio-2",
+      "slug": "monitor-phill-s-burguer-cardapio-2",
       "title": "Cardápio",
-      "source": "Identidade Visual Phill_s Burguer/Cardápio.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Cardápio.jpg",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-cardapio-2/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-cardapio-2/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-cardapio-2/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-cardapio-2/01-thumb.webp",
           "width": 2000,
           "height": 1333
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-cartao",
+      "slug": "monitor-phill-s-burguer-cartao",
       "title": "Cartão",
-      "source": "Identidade Visual Phill_s Burguer/Cartão PNG.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Cartão PNG.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-cartao/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-cartao/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-cartao/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-cartao/01-thumb.webp",
           "width": 2000,
           "height": 1333
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-chaveiro",
+      "slug": "monitor-phill-s-burguer-chaveiro",
       "title": "Chaveiro",
-      "source": "Identidade Visual Phill_s Burguer/Chaveiro JPEG.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Chaveiro JPEG.jpg",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-chaveiro/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-chaveiro/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-chaveiro/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-chaveiro/01-thumb.webp",
           "width": 2000,
           "height": 1500
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-lanche-2",
+      "slug": "monitor-phill-s-burguer-lanche-2",
       "title": "Lanche 2",
-      "source": "Identidade Visual Phill_s Burguer/Lanche 2.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Lanche 2.png",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-lanche-2/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-lanche-2/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-lanche-2/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-lanche-2/01-thumb.webp",
           "width": 2000,
           "height": 1500
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-lanche",
+      "slug": "monitor-phill-s-burguer-lanche",
       "title": "Lanche",
-      "source": "Identidade Visual Phill_s Burguer/Lanche JPEG.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Lanche JPEG.jpg",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-lanche/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-lanche/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-lanche/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-lanche/01-thumb.webp",
           "width": 1333,
           "height": 2000
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-loja",
+      "slug": "monitor-phill-s-burguer-loja",
       "title": "Loja",
-      "source": "Identidade Visual Phill_s Burguer/Loja JPEG.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Loja JPEG.jpg",
+      "folder": "Phill's Burguer",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-loja/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-loja/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-loja/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-loja/01-thumb.webp",
           "width": 1667,
           "height": 2000
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-1",
+      "slug": "monitor-phill-s-burguer-logos-ativo-1",
       "title": "Ativo 1",
-      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 1.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Logos/Ativo 1.png",
+      "folder": "Phill's Burguer",
       "subfolder": "Logos",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-1/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-1/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-logos-ativo-1/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-logos-ativo-1/01-thumb.webp",
           "width": 2000,
           "height": 1604
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-2",
+      "slug": "monitor-phill-s-burguer-logos-ativo-2",
       "title": "Ativo 2",
-      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 2.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Logos/Ativo 2.png",
+      "folder": "Phill's Burguer",
       "subfolder": "Logos",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-2/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-2/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-logos-ativo-2/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-logos-ativo-2/01-thumb.webp",
           "width": 2000,
           "height": 1604
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-3",
+      "slug": "monitor-phill-s-burguer-logos-ativo-3",
       "title": "Ativo 3",
-      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 3.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Logos/Ativo 3.png",
+      "folder": "Phill's Burguer",
       "subfolder": "Logos",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-3/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-3/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-logos-ativo-3/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-logos-ativo-3/01-thumb.webp",
           "width": 2000,
           "height": 1604
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-4",
+      "slug": "monitor-phill-s-burguer-logos-ativo-4",
       "title": "Ativo 4",
-      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 4.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Logos/Ativo 4.png",
+      "folder": "Phill's Burguer",
       "subfolder": "Logos",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-4/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-4/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-logos-ativo-4/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-logos-ativo-4/01-thumb.webp",
           "width": 2000,
           "height": 1605
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-6",
+      "slug": "monitor-phill-s-burguer-logos-ativo-6",
       "title": "Ativo 6",
-      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 6.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Logos/Ativo 6.png",
+      "folder": "Phill's Burguer",
       "subfolder": "Logos",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-6/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-6/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-logos-ativo-6/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-logos-ativo-6/01-thumb.webp",
           "width": 2000,
           "height": 1604
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-logos-ativo-7",
+      "slug": "monitor-phill-s-burguer-logos-ativo-7",
       "title": "Ativo 7",
-      "source": "Identidade Visual Phill_s Burguer/Logos/Ativo 7.png",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Logos/Ativo 7.png",
+      "folder": "Phill's Burguer",
       "subfolder": "Logos",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-7/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-logos-ativo-7/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-logos-ativo-7/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-logos-ativo-7/01-thumb.webp",
           "width": 2000,
           "height": 1604
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-bd-bom-pakas",
+      "slug": "monitor-phill-s-burguer-posts-bd-bom-pakas",
       "title": "BD Bom Pakas",
-      "source": "Identidade Visual Phill_s Burguer/Posts/BD Bom Pakas.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/BD Bom Pakas.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-bom-pakas/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-bom-pakas/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-bd-bom-pakas/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-bd-bom-pakas/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-bd-brabo-do-phill",
+      "slug": "monitor-phill-s-burguer-posts-bd-brabo-do-phill",
       "title": "BD Brabo do Phill",
-      "source": "Identidade Visual Phill_s Burguer/Posts/BD Brabo do Phill.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/BD Brabo do Phill.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-brabo-do-phill/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-brabo-do-phill/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-bd-brabo-do-phill/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-bd-brabo-do-phill/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-bd-loco-de-bom",
+      "slug": "monitor-phill-s-burguer-posts-bd-loco-de-bom",
       "title": "BD Loco de Bom",
-      "source": "Identidade Visual Phill_s Burguer/Posts/BD Loco de Bom.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/BD Loco de Bom.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-loco-de-bom/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bd-loco-de-bom/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-bd-loco-de-bom/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-bd-loco-de-bom/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-bom-pakas",
+      "slug": "monitor-phill-s-burguer-posts-bom-pakas",
       "title": "Bom Pakas",
-      "source": "Identidade Visual Phill_s Burguer/Posts/Bom Pakas.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/Bom Pakas.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bom-pakas/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-bom-pakas/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-bom-pakas/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-bom-pakas/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-brabo-do-phill",
+      "slug": "monitor-phill-s-burguer-posts-brabo-do-phill",
       "title": "Brabo do Phill",
-      "source": "Identidade Visual Phill_s Burguer/Posts/Brabo do Phill.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/Brabo do Phill.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-brabo-do-phill/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-brabo-do-phill/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-brabo-do-phill/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-brabo-do-phill/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-iphone-1",
+      "slug": "monitor-phill-s-burguer-posts-iphone-1",
       "title": "Iphone 1",
-      "source": "Identidade Visual Phill_s Burguer/Posts/Iphone 1.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/Iphone 1.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-1/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-1/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-iphone-1/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-iphone-1/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-iphone-2",
+      "slug": "monitor-phill-s-burguer-posts-iphone-2",
       "title": "Iphone 2",
-      "source": "Identidade Visual Phill_s Burguer/Posts/Iphone 2.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/Iphone 2.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-2/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-2/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-iphone-2/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-iphone-2/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-iphone-3",
+      "slug": "monitor-phill-s-burguer-posts-iphone-3",
       "title": "Iphone 3",
-      "source": "Identidade Visual Phill_s Burguer/Posts/Iphone 3.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/Iphone 3.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-3/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-iphone-3/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-iphone-3/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-iphone-3/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-loco-de-bom",
+      "slug": "monitor-phill-s-burguer-posts-loco-de-bom",
       "title": "Loco de Bom",
-      "source": "Identidade Visual Phill_s Burguer/Posts/Loco de Bom.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/Loco de Bom.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-loco-de-bom/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-loco-de-bom/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-loco-de-bom/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-loco-de-bom/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-phills-burguer",
+      "slug": "monitor-phill-s-burguer-posts-phills-burguer",
       "title": "Phills Burguer",
-      "source": "Identidade Visual Phill_s Burguer/Posts/Phills Burguer.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/Phills Burguer.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-phills-burguer/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-phills-burguer/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-phills-burguer/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-phills-burguer/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-sereninho",
+      "slug": "monitor-phill-s-burguer-posts-sereninho",
       "title": "Sereninho",
-      "source": "Identidade Visual Phill_s Burguer/Posts/Sereninho.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/Sereninho.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-sereninho/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-sereninho/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-sereninho/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-sereninho/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-tri-afu",
+      "slug": "monitor-phill-s-burguer-posts-tri-afu",
       "title": "Tri Afu",
-      "source": "Identidade Visual Phill_s Burguer/Posts/Tri Afu.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/Tri Afu.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-tri-afu/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-tri-afu/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-tri-afu/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-tri-afu/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-identidade-visual-phill-s-burguer-posts-valendao",
+      "slug": "monitor-phill-s-burguer-posts-valendao",
       "title": "Valendão",
-      "source": "Identidade Visual Phill_s Burguer/Posts/Valendão.jpg",
-      "folder": "Identidade Visual Phill's Burguer",
+      "source": "Phill_s Burguer/Posts/Valendão.jpg",
+      "folder": "Phill's Burguer",
       "subfolder": "Posts",
       "images": [
         {
-          "src": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-valendao/01.webp",
-          "thumb": "/pieces/monitor-identidade-visual-phill-s-burguer-posts-valendao/01-thumb.webp",
+          "src": "/pieces/monitor-phill-s-burguer-posts-valendao/01.webp",
+          "thumb": "/pieces/monitor-phill-s-burguer-posts-valendao/01-thumb.webp",
           "width": 1080,
           "height": 1080
         }
       ]
     },
     {
-      "slug": "monitor-anuncio",
-      "title": "Anúncio",
-      "source": "Anúncio.png",
+      "slug": "monitor-trafego-pago-ads-01",
+      "title": "ADS 01",
+      "source": "Tráfego Pago/ADS_01.png",
+      "folder": "Tráfego Pago",
       "images": [
         {
-          "src": "/pieces/monitor-anuncio/01.webp",
-          "thumb": "/pieces/monitor-anuncio/01-thumb.webp",
+          "src": "/pieces/monitor-trafego-pago-ads-01/01.webp",
+          "thumb": "/pieces/monitor-trafego-pago-ads-01/01-thumb.webp",
           "width": 1125,
           "height": 2000
         }
       ]
     },
     {
-      "slug": "monitor-brand-guidelines-book",
-      "title": "Brand Guidelines Book",
-      "source": "Brand Guidelines Book.pdf",
+      "slug": "monitor-trafego-pago-ads-02",
+      "title": "ADS 02",
+      "source": "Tráfego Pago/ADS_02.png",
+      "folder": "Tráfego Pago",
       "images": [
         {
-          "src": "/pieces/monitor-brand-guidelines-book/01.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/01-thumb.webp",
+          "src": "/pieces/monitor-trafego-pago-ads-02/01.webp",
+          "thumb": "/pieces/monitor-trafego-pago-ads-02/01-thumb.webp",
+          "width": 1125,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "monitor-trafego-pago-ads-03",
+      "title": "ADS 03",
+      "source": "Tráfego Pago/ADS_03.png",
+      "folder": "Tráfego Pago",
+      "images": [
+        {
+          "src": "/pieces/monitor-trafego-pago-ads-03/01.webp",
+          "thumb": "/pieces/monitor-trafego-pago-ads-03/01-thumb.webp",
+          "width": 1125,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "monitor-trafego-pago-ads-04",
+      "title": "ADS 04",
+      "source": "Tráfego Pago/ADS_04.png",
+      "folder": "Tráfego Pago",
+      "images": [
+        {
+          "src": "/pieces/monitor-trafego-pago-ads-04/01.webp",
+          "thumb": "/pieces/monitor-trafego-pago-ads-04/01-thumb.webp",
+          "width": 1125,
+          "height": 2000
+        }
+      ]
+    },
+    {
+      "slug": "monitor-vem-pra-uno-post1",
+      "title": "Post1",
+      "source": "Vem Pra Uno/Post1.png",
+      "folder": "Vem Pra Uno",
+      "images": [
+        {
+          "src": "/pieces/monitor-vem-pra-uno-post1/01.webp",
+          "thumb": "/pieces/monitor-vem-pra-uno-post1/01-thumb.webp",
+          "width": 1080,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "slug": "monitor-vem-pra-uno-post2",
+      "title": "Post2",
+      "source": "Vem Pra Uno/Post2.png",
+      "folder": "Vem Pra Uno",
+      "images": [
+        {
+          "src": "/pieces/monitor-vem-pra-uno-post2/01.webp",
+          "thumb": "/pieces/monitor-vem-pra-uno-post2/01-thumb.webp",
+          "width": 1080,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "slug": "monitor-vem-pra-uno-post3",
+      "title": "Post3",
+      "source": "Vem Pra Uno/Post3.png",
+      "folder": "Vem Pra Uno",
+      "images": [
+        {
+          "src": "/pieces/monitor-vem-pra-uno-post3/01.webp",
+          "thumb": "/pieces/monitor-vem-pra-uno-post3/01-thumb.webp",
+          "width": 1080,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "slug": "monitor-vem-pra-uno-post4",
+      "title": "Post4",
+      "source": "Vem Pra Uno/Post4.jpg",
+      "folder": "Vem Pra Uno",
+      "images": [
+        {
+          "src": "/pieces/monitor-vem-pra-uno-post4/01.webp",
+          "thumb": "/pieces/monitor-vem-pra-uno-post4/01-thumb.webp",
+          "width": 1080,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "slug": "monitor-vem-pra-uno-post5",
+      "title": "Post5",
+      "source": "Vem Pra Uno/Post5.jpg",
+      "folder": "Vem Pra Uno",
+      "images": [
+        {
+          "src": "/pieces/monitor-vem-pra-uno-post5/01.webp",
+          "thumb": "/pieces/monitor-vem-pra-uno-post5/01-thumb.webp",
+          "width": 1080,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "slug": "monitor-vem-pra-uno-post6",
+      "title": "Post6",
+      "source": "Vem Pra Uno/Post6.png",
+      "folder": "Vem Pra Uno",
+      "images": [
+        {
+          "src": "/pieces/monitor-vem-pra-uno-post6/01.webp",
+          "thumb": "/pieces/monitor-vem-pra-uno-post6/01-thumb.webp",
+          "width": 1080,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "slug": "monitor-vem-pra-uno-post7",
+      "title": "Post7",
+      "source": "Vem Pra Uno/Post7.png",
+      "folder": "Vem Pra Uno",
+      "images": [
+        {
+          "src": "/pieces/monitor-vem-pra-uno-post7/01.webp",
+          "thumb": "/pieces/monitor-vem-pra-uno-post7/01-thumb.webp",
+          "width": 1080,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "slug": "monitor-brandkit-vispe",
+      "title": "Brandkit Vispe",
+      "source": "Brandkit_Vispe.pdf",
+      "images": [
+        {
+          "src": "/pieces/monitor-brandkit-vispe/01.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/01-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/02.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/02-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/02.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/02-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/03.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/03-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/03.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/03-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/04.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/04-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/04.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/04-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/05.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/05-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/05.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/05-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/06.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/06-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/06.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/06-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/07.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/07-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/07.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/07-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/08.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/08-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/08.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/08-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/09.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/09-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/09.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/09-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/10.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/10-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/10.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/10-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/11.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/11-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/11.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/11-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/12.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/12-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/12.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/12-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/13.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/13-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/13.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/13-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/14.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/14-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/14.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/14-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/15.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/15-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/15.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/15-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/16.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/16-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/16.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/16-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/17.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/17-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/17.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/17-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/18.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/18-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/18.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/18-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/19.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/19-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/19.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/19-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/20.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/20-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/20.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/20-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/21.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/21-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/21.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/21-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/22.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/22-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/22.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/22-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/23.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/23-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/23.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/23-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/24.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/24-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/24.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/24-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/25.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/25-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/25.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/25-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/26.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/26-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/26.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/26-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/27.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/27-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/27.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/27-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/28.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/28-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/28.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/28-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/29.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/29-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/29.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/29-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/30.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/30-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/30.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/30-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/31.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/31-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/31.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/31-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/32.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/32-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/32.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/32-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/33.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/33-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/33.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/33-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/34.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/34-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/34.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/34-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/35.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/35-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/35.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/35-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/36.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/36-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/36.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/36-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/37.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/37-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/37.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/37-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/38.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/38-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/38.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/38-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/39.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/39-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/39.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/39-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/40.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/40-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/40.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/40-thumb.webp",
           "width": 2000,
           "height": 1125
         },
         {
-          "src": "/pieces/monitor-brand-guidelines-book/41.webp",
-          "thumb": "/pieces/monitor-brand-guidelines-book/41-thumb.webp",
+          "src": "/pieces/monitor-brandkit-vispe/41.webp",
+          "thumb": "/pieces/monitor-brandkit-vispe/41-thumb.webp",
           "width": 2000,
           "height": 1125
         }
@@ -1983,6 +2462,25 @@
         {
           "src": "/pieces/agenda-01/02.webp",
           "thumb": "/pieces/agenda-01/02-thumb.webp",
+          "width": 1143,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "slug": "agenda-02",
+      "title": "Agenda · capa 2",
+      "source": "capa 02.png",
+      "images": [
+        {
+          "src": "/pieces/agenda-02/01.webp",
+          "thumb": "/pieces/agenda-02/01-thumb.webp",
+          "width": 1143,
+          "height": 1600
+        },
+        {
+          "src": "/pieces/agenda-02/02.webp",
+          "thumb": "/pieces/agenda-02/02-thumb.webp",
           "width": 1143,
           "height": 1600
         }
