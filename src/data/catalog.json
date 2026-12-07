@@ -914,6 +914,19 @@
           "height": 2000
         }
       ]
+    },
+    {
+      "slug": "mural-12",
+      "title": "Arte 12",
+      "source": "arte 13.jpg",
+      "images": [
+        {
+          "src": "/pieces/mural-12/01.webp",
+          "thumb": "/pieces/mural-12/01-thumb.webp",
+          "width": 1080,
+          "height": 1350
+        }
+      ]
     }
   ],
   "adesivos": [

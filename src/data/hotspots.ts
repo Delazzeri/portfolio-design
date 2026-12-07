@@ -215,11 +215,12 @@ export const hotspots: Hotspot[] = [
     label: { pt: "Rascunhos", en: "Sketches" },
     rect: { left: 22.9, top: 69.8, width: 10.2, height: 17.4 },
     // Máscara e cantos: scripts/measure-sketches.mjs (cantos dos dois papéis da
-    // esquerda, que se tocam embaixo da fita, ajustados à mão).
+    // esquerda, que se tocam embaixo da fita, ajustados à mão); o 4º papel e a
+    // parte dele na máscara vêm de scripts/make-paper4.mjs.
     art: {
       kind: "papers",
       rect: { left: 23.11, top: 70.009, width: 9.787, height: 16.884 },
-      mask: "/scene/masks/sketches.png",
+      mask: "/scene/masks/sketches.png?v=2",
       papers: [
         [
           [0.009, 0.008],
@@ -238,6 +239,13 @@ export const hotspots: Hotspot[] = [
           [0.978, 0.447],
           [0.97, 0.982],
           [0.757, 0.895],
+        ],
+        // 4º papel, desenhado por scripts/make-paper4.mjs (camada paperProp).
+        [
+          [0.446, 0.265],
+          [0.683, 0.347],
+          [0.678, 0.851],
+          [0.438, 0.774],
         ],
       ],
     },

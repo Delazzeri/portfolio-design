@@ -136,6 +136,15 @@ export const figurinesProp = {
 };
 
 /**
+ * 4º papel preso na lateral da mesa (rascunho 4), entre os papéis da arte
+ * (scripts/make-paper4.mjs). A imagem-base não é alterada.
+ */
+export const paperProp = {
+  rect: { left: 26.744, top: 73.438, width: 3.634, height: 11.979 },
+  src: "/scene/paper4.png",
+};
+
+/**
  * Tatuagem no antebraço do personagem (o Eduardo tem o braço fechado):
  * só a tinta, por cima da pele (scripts/make-tattoo.mjs). A imagem-base não é alterada.
  */

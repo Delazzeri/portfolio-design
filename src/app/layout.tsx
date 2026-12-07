@@ -14,7 +14,7 @@ const pixel = VT323({
 });
 
 export const metadata: Metadata = {
-  title: "Eduardo — Portfólio de design",
+  title: "Eduardo Delazeri — Designer Gráfico",
   description: "Portfólio interativo de design em pixel art.",
 };
 
