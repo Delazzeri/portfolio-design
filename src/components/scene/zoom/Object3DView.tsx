@@ -3,10 +3,16 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type * as Three from "three";
-import { pen } from "@/data/pen";
+import { dominantColor } from "@/lib/dominant-color";
 
-/** Cada pixel do render = 3 px de tela (combina com a pixel art). */
-const PIXEL = 3;
+/**
+ * Os objetos 3D são desenhados em resolução cheia: com o pixel grande da cena,
+ * logos e textos finos dos designs somem. O canvas tem o dobro do tamanho
+ * mostrado e o navegador reduz, o que suaviza as bordas.
+ */
+const RENDER_SCALE = 2;
+/** Distância inicial da câmera por objeto (para caber inteiro, com a alça da caneca). */
+const DISTANCE: Record<Object3DKind, number> = { pen: 4.9, mug: 8, agenda: 7.5 };
 
 export type Object3DKind = "pen" | "mug" | "agenda";
 
@@ -14,7 +20,7 @@ type Object3DViewProps = {
   kind: Object3DKind;
   /** Nome mostrado embaixo (ex.: "Caneca · estilo 2"). */
   title: string;
-  /** Design aplicado no objeto (estampa da caneca, capa da agenda). */
+  /** Design aplicado no objeto (arte da caneta, estampa da caneca, capa da agenda). */
   textureSrc?: string;
   /** Só agenda: contracapa (sem ela, a contracapa fica lisa). */
   backTextureSrc?: string;
@@ -54,8 +60,7 @@ export function Object3DView({ kind, title, textureSrc, backTextureSrc }: Object
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-      // Distância por objeto, para caber inteiro (com a alça, no caso da caneca).
-      camera.position.set(0, 1.2, { pen: 6, mug: 8, agenda: 7.5 }[kind]);
+      camera.position.set(0, kind === "pen" ? 0.5 : 1.2, DISTANCE[kind]);
 
       scene.add(new THREE.HemisphereLight(0xfff4e0, 0x2a2f3a, 1.7));
       const key = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -66,22 +71,10 @@ export function Object3DView({ kind, title, textureSrc, backTextureSrc }: Object
       scene.add(holder);
       const loader = new THREE.TextureLoader();
 
-      if (kind === "pen") {
-        if (pen.modelUrl) {
-          const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
-          try {
-            const gltf = await new GLTFLoader().loadAsync(pen.modelUrl);
-            if (disposed) return;
-            fitInto(THREE, holder, gltf.scene, 3);
-          } catch {
-            setStatus("error");
-          }
-        } else {
-          holder.add(buildPen(THREE));
-        }
-        holder.rotation.z = 0.45;
-      } else {
-        const { group, print, back } = kind === "mug" ? buildMug(THREE) : buildAgenda(THREE);
+      {
+        const { group, print, back, accent } = kind === "pen" ? buildPen(THREE) : kind === "mug" ? buildMug(THREE) : buildAgenda(THREE);
+        // A caneta fica um pouco inclinada, como se estivesse na mão.
+        if (kind === "pen") holder.rotation.z = 0.34;
         holder.add(group);
         const blank = back?.color.getHex();
         /** Troca a textura de um material; `flip` gira 180° (a face de baixo da caixa vem invertida). */
@@ -89,7 +82,7 @@ export function Object3DView({ kind, title, textureSrc, backTextureSrc }: Object
           loader.load(src, (tex) => {
             if (disposed) return;
             tex.colorSpace = THREE.SRGBColorSpace;
-            tex.anisotropy = 4;
+            tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
             if (flip) {
               tex.repeat.set(-1, -1);
               tex.offset.set(1, 1);
@@ -98,6 +91,8 @@ export function Object3DView({ kind, title, textureSrc, backTextureSrc }: Object
             material.map = tex;
             material.color.set(0xffffff);
             material.needsUpdate = true;
+            // Peças lisas (alça da caneca) ficam na cor principal do design.
+            if (accent && material === print && tex.image instanceof HTMLImageElement) accent.color.set(dominantColor(tex.image));
           });
         printRef.current = {
           load: (src) => loadInto(print, src),
@@ -115,17 +110,21 @@ export function Object3DView({ kind, title, textureSrc, backTextureSrc }: Object
       }
 
       const controls = new OrbitControls(camera, canvas);
-      controls.enableZoom = false;
+      // Roda do mouse/pinça aproximam, para ver o design de perto.
+      controls.enableZoom = true;
+      controls.minDistance = DISTANCE[kind] * 0.33;
+      controls.maxDistance = DISTANCE[kind] * 1.25;
       controls.enablePan = false;
       controls.enableDamping = true;
       controls.autoRotate = !reduceMotion;
-      controls.autoRotateSpeed = 2.4;
+      // Gira devagar, para dar tempo de ver o design.
+      controls.autoRotateSpeed = 1.2;
 
       const resize = () => {
         const w = canvas.clientWidth;
         const h = canvas.clientHeight;
         if (w === 0 || h === 0) return;
-        renderer.setSize(Math.max(1, Math.round(w / PIXEL)), Math.max(1, Math.round(h / PIXEL)), false);
+        renderer.setSize(Math.max(1, Math.round(w * RENDER_SCALE)), Math.max(1, Math.round(h * RENDER_SCALE)), false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       };
@@ -183,10 +182,10 @@ export function Object3DView({ kind, title, textureSrc, backTextureSrc }: Object
         ref={canvasRef}
         aria-label={`${title} em 3D. Arraste para girar.`}
         role="img"
-        className="pixelated min-h-0 w-full flex-1 cursor-grab touch-none active:cursor-grabbing"
+        className="min-h-0 w-full flex-1 cursor-grab touch-none active:cursor-grabbing"
       />
       <p className="font-pixel mt-2 text-center text-[clamp(13px,1.5vw,20px)] leading-none text-white drop-shadow-[2px_2px_0_rgba(0,0,0,0.85)]">
-        {status === "error" ? "Não foi possível mostrar o objeto em 3D" : `${title} · arraste para girar`}
+        {status === "error" ? "Não foi possível mostrar o objeto em 3D" : `${title} · arraste para girar, role para aproximar`}
       </p>
     </div>
   );
@@ -194,37 +193,50 @@ export function Object3DView({ kind, title, textureSrc, backTextureSrc }: Object
 
 type ThreeModule = typeof import("three");
 
-/** Centraliza um modelo e ajusta para caber em `size`. */
-function fitInto(THREE: ThreeModule, holder: Three.Group, model: Three.Object3D, size: number) {
-  const box = new THREE.Box3().setFromObject(model);
-  const dims = box.getSize(new THREE.Vector3());
-  model.position.sub(box.getCenter(new THREE.Vector3()));
-  holder.scale.setScalar(size / Math.max(dims.x, dims.y, dims.z));
-  holder.add(model);
-}
-
 const mat = (THREE: ThreeModule, color: number, metal = 0.1, rough = 0.5) =>
   new THREE.MeshStandardMaterial({ color, metalness: metal, roughness: rough });
 
-/** Caneta genérica de exemplo (até o modelo real do Eduardo chegar). */
+/**
+ * Caneta: a arte envolve o corpo como um adesivo (como a estampa da caneca).
+ * Corpo de 2,2 × 0,24 (comprimento ≈ 3 × a volta): arte de 3 : 1, com o
+ * comprimento na horizontal (ponta à esquerda, topo à direita) e a volta na
+ * vertical; o meio da altura da arte fica de frente (+z) e as bordas de cima e
+ * de baixo se encontram atrás, embaixo do clipe. Ponta, anel e clipe metálicos.
+ */
 function buildPen(THREE: ThreeModule) {
   const group = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.2, 24), mat(THREE, 0x2b3a67));
-  group.add(body);
-  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.12, 0.6, 24), mat(THREE, 0x1c1f26, 0, 0.9));
-  grip.position.y = -1.15;
-  group.add(grip);
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.38, 24), mat(THREE, 0xc9c9c9, 0.9, 0.25));
-  cone.position.y = -1.64;
+  const R = 0.12;
+  const L = 2.2;
+  const print = new THREE.MeshStandardMaterial({ color: 0x2b3a67, roughness: 0.4, metalness: 0.05 });
+  // thetaStart = π: u = 0 atrás (−z), u = 0,5 na frente (+z).
+  // Corpo aberto (as pontas ficam cobertas pelos anéis metálicos).
+  const geometry = new THREE.CylinderGeometry(R, R, L, 48, 1, true, Math.PI);
+  // Gira a textura: x da arte = comprimento (uv.y do cilindro, 0 na ponta), y da
+  // arte = volta (1 − u, para a arte não sair espelhada).
+  const uv = geometry.getAttribute("uv");
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i), 1 - uv.getX(i));
+  uv.needsUpdate = true;
+  const metal = mat(THREE, 0xc9c9c9, 0.9, 0.25);
+  group.add(new THREE.Mesh(geometry, print));
+  // Ponta de escrever (cone metálico com a esfera da ponta).
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(R * 0.95, 0.36, 32), metal);
+  cone.position.y = -L / 2 - 0.18;
   cone.rotation.x = Math.PI;
   group.add(cone);
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.5, 24), mat(THREE, 0xe8b54a, 0.6, 0.35));
-  cap.position.y = 1.35;
-  group.add(cap);
-  const clip = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.75, 0.06), mat(THREE, 0xc9c9c9, 0.9, 0.25));
-  clip.position.set(0, 1.1, 0.15);
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.04, R * 1.04, 0.05, 32), metal);
+  ring.position.y = -L / 2 + 0.02;
+  group.add(ring);
+  // Topo: anel e botão metálicos, clipe atrás (sobre a emenda da arte).
+  const topRing = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.04, R * 1.04, 0.06, 32), metal);
+  topRing.position.y = L / 2 - 0.02;
+  group.add(topRing);
+  const button = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.7, R * 0.8, 0.14, 32), metal);
+  button.position.y = L / 2 + 0.07;
+  group.add(button);
+  const clip = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.8, 0.04), metal);
+  clip.position.set(0, L / 2 - 0.42, -R - 0.03);
   group.add(clip);
-  return group;
+  return { group, print, back: undefined as Three.MeshStandardMaterial | undefined, accent: undefined as Three.MeshStandardMaterial | undefined };
 }
 
 /**
@@ -262,13 +274,15 @@ function buildMug(THREE: ThreeModule) {
   coffee.rotation.x = -Math.PI / 2;
   coffee.position.y = H / 2 - 0.18;
   group.add(coffee);
-  // Alça (à esquerda, em −x, sobre a emenda da estampa).
-  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.11, 16, 32, Math.PI), ceramic);
+  // Alça (à esquerda, em −x, sobre a emenda da estampa), na cor principal da
+  // estampa escolhida (como numa caneca colorida); por dentro, cerâmica branca.
+  const accent = mat(THREE, 0xf1eee6, 0, 0.4);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.11, 16, 32, Math.PI), accent);
   handle.rotation.z = Math.PI / 2;
   handle.position.x = -R;
   group.add(handle);
   group.rotation.y = 0.35; // arte 1 de frente, alça à esquerda, visível
-  return { group, print, back: null };
+  return { group, print, back: null, accent };
 }
 
 /** Agenda: capa em cima, páginas nas bordas e espiral do lado esquerdo. */
@@ -297,5 +311,5 @@ function buildAgenda(THREE: ThreeModule) {
   }
   // Inclinada para a capa ficar de frente para a câmera.
   group.rotation.x = 1.0;
-  return { group, print, back };
+  return { group, print, back, accent: undefined };
 }

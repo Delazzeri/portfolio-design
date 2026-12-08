@@ -2528,6 +2528,34 @@
       ]
     }
   ],
+  "canetas": [
+    {
+      "slug": "caneta-01",
+      "title": "Caneta · design 1",
+      "source": "caneta 01.png",
+      "images": [
+        {
+          "src": "/pieces/caneta-01/01.webp",
+          "thumb": "/pieces/caneta-01/01-thumb.webp",
+          "width": 3000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "slug": "caneta-02",
+      "title": "Caneta · design 2",
+      "source": "caneta 02.png",
+      "images": [
+        {
+          "src": "/pieces/caneta-02/01.webp",
+          "thumb": "/pieces/caneta-02/01-thumb.webp",
+          "width": 3000,
+          "height": 1000
+        }
+      ]
+    }
+  ],
   "agendas": [
     {
       "slug": "agenda-01",

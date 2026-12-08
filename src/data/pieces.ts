@@ -211,6 +211,12 @@ const objetos: Piece[] = catalog.agendas.map((e) => fromCatalog(e, "editorial", 
 const canecas: Piece[] = catalog.canecas.map((e) => fromCatalog(e, "other", "Estampa da caneca"));
 
 /**
+ * Designs da caneta (setas trocam; o escolhido envolve a caneta 3D e dá a cor da
+ * caneta do porta-canetas). `images[0]` = arte do corpo, 3 : 1, ponta à esquerda.
+ */
+const canetas: Piece[] = catalog.canetas.map((e) => fromCatalog(e, "other", "Design da caneta"));
+
+/**
  * Peças mobile (celular da mesa). As imagens de uma peça são telas empilhadas
  * na rolagem (largura de celular, ex.: 390 px); uma tela longa também serve.
  */
@@ -219,7 +225,7 @@ const mobile: Piece[] = [
   placeholder({ slug: "mobile-exemplo-2", title: "Peça mobile de exemplo 2", category: "ui", count: 3, width: 390, height: 844 }),
 ];
 
-export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...roupas, ...tatuagem, ...telas, ...objetos, ...canecas, ...mobile];
+export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...roupas, ...tatuagem, ...telas, ...objetos, ...canecas, ...canetas, ...mobile];
 
 const bySlug = new Map(pieces.map((piece) => [piece.slug, piece]));
 
@@ -238,6 +244,7 @@ export const groupSlugs = {
   telas: telas.map((p) => p.slug),
   tatuagem: tatuagem.map((p) => p.slug),
   canecas: canecas.map((p) => p.slug),
+  canetas: canetas.map((p) => p.slug),
   agendas: objetos.map((p) => p.slug),
 };
 

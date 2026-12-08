@@ -39,8 +39,7 @@ import { TypingHands } from "./TypingHands";
 import { WebcamOverlay } from "./WebcamOverlay";
 import { BoardView } from "./zoom/BoardView";
 import { CONTACT_CHANNELS, ContactView } from "./zoom/ContactView";
-import { Object3DView } from "./zoom/Object3DView";
-import { pen } from "@/data/pen";
+import { Object3DView, type Object3DKind } from "./zoom/Object3DView";
 import { PickerBar } from "./zoom/PickerBar";
 import { PhoneView } from "./zoom/PhoneView";
 import { AssistantView } from "./zoom/AssistantView";
@@ -581,6 +580,7 @@ export function RoomScene() {
         {/* Quadro e caneca: setas trocam a imagem/estilo (fica no objeto ao sair) */}
         {(focusHotspot?.collection?.layout === "frame" ||
           focusHotspot?.collection?.layout === "mug" ||
+          (focusHotspot?.collection?.layout === "pen" && focusHotspot.collection.pieceSlugs.length > 0) ||
           focusHotspot?.collection?.layout === "cover" ||
           focusHotspot?.collection?.layout === "phone") && (
           <PickerBar
@@ -590,8 +590,8 @@ export function RoomScene() {
             onIndex={(i) => setScreenIndex((prev) => ({ ...prev, [focusHotspot.id]: i }))}
             onExpand={open}
             noun={
-              { frame: "Imagem", mug: "Estilo", cover: "Capa", phone: "Projeto" }[
-                focusHotspot.collection.layout as "frame" | "mug" | "cover" | "phone"
+              { frame: "Imagem", mug: "Estilo", pen: "Design", cover: "Capa", phone: "Projeto" }[
+                focusHotspot.collection.layout as "frame" | "mug" | "pen" | "cover" | "phone"
               ]
             }
             keyboard={!modalPiece}
@@ -606,8 +606,9 @@ export function RoomScene() {
             return current ? <PhoneView piece={current} /> : null;
           })()}
         {/* Objetos em 3D no centro: caneta, caneca e agenda (o design escolhido vira textura) */}
-        {focusHotspot?.collection?.layout === "pen" && !cameraMoving && <Object3DView kind="pen" title={pen.title} />}
-        {(focusHotspot?.collection?.layout === "mug" || focusHotspot?.collection?.layout === "cover") &&
+        {(focusHotspot?.collection?.layout === "pen" ||
+          focusHotspot?.collection?.layout === "mug" ||
+          focusHotspot?.collection?.layout === "cover") &&
           !cameraMoving &&
           (() => {
             const items = getPieces(focusHotspot.collection.pieceSlugs);
@@ -615,7 +616,7 @@ export function RoomScene() {
             return (
               <Object3DView
                 key={`3d-${focusHotspot.id}`}
-                kind={focusHotspot.collection.layout === "mug" ? "mug" : "agenda"}
+                kind={{ pen: "pen", mug: "mug", cover: "agenda" }[focusHotspot.collection.layout as "pen" | "mug" | "cover"] as Object3DKind}
                 title={current ? t(current.title) : t(focusHotspot.label)}
                 textureSrc={current?.images[0]?.src}
                 backTextureSrc={current?.images[1]?.src}

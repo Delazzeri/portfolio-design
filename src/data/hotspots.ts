@@ -166,8 +166,8 @@ export const hotspots: Hotspot[] = [
   {
     id: "porta-canetas",
     pieceSlug: null,
-    // Zoom mostra a caneta em 3D (three.js); modelo em src/data/pen.ts.
-    collection: { layout: "pen", pieceSlugs: [] },
+    // Zoom: caneta 3D com o design escolhido (setas trocam), como a caneca.
+    collection: { layout: "pen", pieceSlugs: groupSlugs.canetas },
     label: { pt: "Porta-canetas", en: "Pen holder" },
     rect: { left: 13.8, top: 45.0, width: 2.8, height: 8.7 },
   },

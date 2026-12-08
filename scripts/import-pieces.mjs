@@ -164,7 +164,7 @@ const GARMENT_TYPES = { "Modelo 1.png": "crew", "Modelo 2.png": "crew", "Moletom
 const garmentType = (name) =>
   GARMENT_TYPES[name] ?? (/canguru|hoodie|capuz/i.test(name) ? "hoodie" : /moletom|blusa|sweat/i.test(name) ? "crew" : "tee");
 
-const SECTIONS = ["quadros", "livros", "mural", "rascunhos", "monitor", "roupas", "tatuagem", "canecas", "agendas"];
+const SECTIONS = ["quadros", "livros", "mural", "rascunhos", "monitor", "roupas", "tatuagem", "canecas", "canetas", "agendas"];
 const only = process.argv.slice(2);
 if (only.some((s) => !SECTIONS.includes(s))) throw new Error(`Seções: ${SECTIONS.join(", ")}`);
 const run = (section) => only.length === 0 || only.includes(section);
@@ -173,7 +173,7 @@ const STICKER_SHEETS = ["arte 06.pdf"];
 const isSheet = (f) => /adesivo/i.test(f) || STICKER_SHEETS.includes(f);
 
 const previous = fs.existsSync("src/data/catalog.json") ? JSON.parse(fs.readFileSync("src/data/catalog.json", "utf8")) : {};
-const catalog = { quadros: [], livros: [], mural: [], adesivos: [], rascunhos: [], monitor: [], roupas: [], tatuagem: [], canecas: [], agendas: [] };
+const catalog = { quadros: [], livros: [], mural: [], adesivos: [], rascunhos: [], monitor: [], roupas: [], tatuagem: [], canecas: [], canetas: [], agendas: [] };
 for (const key of Object.keys(catalog)) {
   const section = key === "adesivos" ? "mural" : key;
   if (!run(section)) catalog[key] = previous[key] ?? [];
@@ -390,6 +390,17 @@ if (run("canecas")) for (const [i, f] of fs.readdirSync(SRC + "canecas").filter(
   const img = await saveImage(SRC + "canecas/" + f, slug, "01", { full: 2400, thumb: 480, quality: 90 });
   catalog.canecas.push({ slug, title: `Caneca · estampa ${i + 1}`, source: f, images: [img] });
   console.log("caneca", slug);
+}
+
+// Canetas: cada imagem é a arte que envolve o corpo da caneta (3000 × 1000 px,
+// comprimento na horizontal com a ponta à esquerda; o meio da altura fica de frente).
+// Pasta "caneta" ou "canetas".
+const PEN_DIR = ["canetas", "caneta"].find((d) => fs.existsSync(SRC + d));
+if (run("canetas") && PEN_DIR) for (const [i, f] of fs.readdirSync(SRC + PEN_DIR).filter(isImg).sort().entries()) {
+  const slug = `caneta-${String(i + 1).padStart(2, "0")}`;
+  const img = await saveImage(SRC + PEN_DIR + "/" + f, slug, "01", { full: 3000, thumb: 600, quality: 90 });
+  catalog.canetas.push({ slug, title: `Caneta · design ${i + 1}`, source: f, images: [img] });
+  console.log("caneta", slug);
 }
 
 // Agendas: "capa NN" = frente (ou capa aberta: contracapa à esquerda, frente à

@@ -2,12 +2,24 @@
 
 import { useSyncExternalStore } from "react";
 
+/**
+ * Segundo guardado, que só muda no tique do relógio. Ler `Date.now()` direto no
+ * snapshot fazia o valor mudar entre a renderização e o commit quando o segundo
+ * virava no meio (comum com a página carregando o 3D ou num aparelho lento), e o
+ * React re-renderizava em loop ("Maximum update depth exceeded").
+ */
+let current = Math.floor(Date.now() / 1000);
+
 function subscribe(onTick: () => void): () => void {
-  const id = window.setInterval(onTick, 1000);
+  current = Math.floor(Date.now() / 1000);
+  const id = window.setInterval(() => {
+    current = Math.floor(Date.now() / 1000);
+    onTick();
+  }, 1000);
   return () => window.clearInterval(id);
 }
 
-const getSecond = (): number => Math.floor(Date.now() / 1000);
+const getSecond = (): number => current;
 const getServerSecond = (): null => null;
 
 /** Segundo atual (epoch), atualizando a cada segundo. `null` no servidor. */
