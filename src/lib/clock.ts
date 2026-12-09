@@ -27,4 +27,14 @@ export function useSecond(): number | null {
   return useSyncExternalStore(subscribe, getSecond, getServerSecond);
 }
 
+const getHour = (): number => new Date(current * 1000).getHours();
+
+/**
+ * Hora local (0–23); só re-renderiza quando a hora vira. Para quem não mostra os
+ * segundos (a cena inteira re-renderizava a cada segundo só para saber a hora).
+ */
+export function useHour(): number | null {
+  return useSyncExternalStore(subscribe, getHour, getServerSecond);
+}
+
 export const pad2 = (n: number): string => String(n).padStart(2, "0");

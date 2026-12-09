@@ -7,9 +7,9 @@
 const cache = new Map<string, string>();
 const SIZE = 48;
 
-export function dominantColor(img: HTMLImageElement): string {
-  const key = img.currentSrc || img.src;
-  const hit = cache.get(key);
+/** `key` identifica a imagem no cache (o endereço; numa ImageBitmap, que não tem, é obrigatório). */
+export function dominantColor(img: HTMLImageElement | ImageBitmap, key = img instanceof HTMLImageElement ? img.currentSrc || img.src : ""): string {
+  const hit = key ? cache.get(key) : undefined;
   if (hit) return hit;
 
   const canvas = document.createElement("canvas");
@@ -46,6 +46,6 @@ export function dominantColor(img: HTMLImageElement): string {
   const hex = best
     ? `#${[best.r, best.g, best.b].map((v) => Math.round(v / best.n).toString(16).padStart(2, "0")).join("")}`
     : "#888888";
-  cache.set(key, hex);
+  if (key) cache.set(key, hex);
   return hex;
 }

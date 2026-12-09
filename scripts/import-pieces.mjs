@@ -164,7 +164,7 @@ const GARMENT_TYPES = { "Modelo 1.png": "crew", "Modelo 2.png": "crew", "Moletom
 const garmentType = (name) =>
   GARMENT_TYPES[name] ?? (/canguru|hoodie|capuz/i.test(name) ? "hoodie" : /moletom|blusa|sweat/i.test(name) ? "crew" : "tee");
 
-const SECTIONS = ["quadros", "livros", "mural", "rascunhos", "monitor", "roupas", "tatuagem", "canecas", "canetas", "agendas"];
+const SECTIONS = ["quadros", "livros", "mural", "rascunhos", "monitor", "roupas", "tatuagem", "canecas", "canetas", "copos", "agendas"];
 const only = process.argv.slice(2);
 if (only.some((s) => !SECTIONS.includes(s))) throw new Error(`Seções: ${SECTIONS.join(", ")}`);
 const run = (section) => only.length === 0 || only.includes(section);
@@ -173,7 +173,7 @@ const STICKER_SHEETS = ["arte 06.pdf"];
 const isSheet = (f) => /adesivo/i.test(f) || STICKER_SHEETS.includes(f);
 
 const previous = fs.existsSync("src/data/catalog.json") ? JSON.parse(fs.readFileSync("src/data/catalog.json", "utf8")) : {};
-const catalog = { quadros: [], livros: [], mural: [], adesivos: [], rascunhos: [], monitor: [], roupas: [], tatuagem: [], canecas: [], canetas: [], agendas: [] };
+const catalog = { quadros: [], livros: [], mural: [], adesivos: [], rascunhos: [], monitor: [], roupas: [], tatuagem: [], canecas: [], canetas: [], copos: [], agendas: [] };
 for (const key of Object.keys(catalog)) {
   const section = key === "adesivos" ? "mural" : key;
   if (!run(section)) catalog[key] = previous[key] ?? [];
@@ -401,6 +401,18 @@ if (run("canetas") && PEN_DIR) for (const [i, f] of fs.readdirSync(SRC + PEN_DIR
   const img = await saveImage(SRC + PEN_DIR + "/" + f, slug, "01", { full: 3000, thumb: 600, quality: 90 });
   catalog.canetas.push({ slug, title: `Caneta · design ${i + 1}`, source: f, images: [img] });
   console.log("caneta", slug);
+}
+
+// Copos (copo ECO de plástico): cada imagem é a estampa que envolve o copo
+// (3000 × 1500 px, 2 : 1; como a caneca: arte 1 na metade esquerda, de frente,
+// arte 2 na direita). PNG com fundo transparente deixa ver o plástico.
+// Pasta "copos" ou "copo".
+const CUP_DIR = ["copos", "copo"].find((d) => fs.existsSync(SRC + d));
+if (run("copos") && CUP_DIR) for (const [i, f] of fs.readdirSync(SRC + CUP_DIR).filter(isImg).sort().entries()) {
+  const slug = `copo-${String(i + 1).padStart(2, "0")}`;
+  const img = await saveImage(SRC + CUP_DIR + "/" + f, slug, "01", { full: 3000, thumb: 600, quality: 90 });
+  catalog.copos.push({ slug, title: `Copo · modelo ${i + 1}`, source: f, images: [img] });
+  console.log("copo", slug);
 }
 
 // Agendas: "capa NN" = frente (ou capa aberta: contracapa à esquerda, frente à

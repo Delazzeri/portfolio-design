@@ -20,7 +20,7 @@ import { hotspots, scene } from "@/data/hotspots";
 import { getPiece, getPieces, pieces } from "@/data/pieces";
 import { clockDisplay, echoDot, figurinesProp, phoneProp, toolsFrame, paperProp, tattooProp, tvProp, wardrobeProp } from "@/data/scene-extras";
 import { tv } from "@/data/tv";
-import { useSecond } from "@/lib/clock";
+import { useHour } from "@/lib/clock";
 import { phaseForHour } from "@/lib/daylight";
 import { CAMERA_IDLE, fitCamera } from "@/lib/camera";
 import { t } from "@/lib/text";
@@ -39,7 +39,7 @@ import { TypingHands } from "./TypingHands";
 import { WebcamOverlay } from "./WebcamOverlay";
 import { BoardView } from "./zoom/BoardView";
 import { CONTACT_CHANNELS, ContactView } from "./zoom/ContactView";
-import { Object3DView, type Object3DKind } from "./zoom/Object3DView";
+import { Object3DView, preloadObject3D, type Object3DKind } from "./zoom/Object3DView";
 import { PickerBar } from "./zoom/PickerBar";
 import { PhoneView } from "./zoom/PhoneView";
 import { AssistantView } from "./zoom/AssistantView";
@@ -68,6 +68,7 @@ const COLLECTION_NOUN = {
   contact: "canais",
   frame: "imagens",
   mug: "estilos",
+  cup: "modelos",
   cover: "capas",
   pen: "",
   phone: "projetos",
@@ -169,10 +170,10 @@ export function RoomScene() {
   const [desktopOpen, setDesktopOpen] = useState<string | null>(null);
 
   // Dia/noite pela hora real (?hora=21 força uma hora, para testar).
-  const second = useSecond();
+  const realHour = useHour();
   const hourParam = useSearchParam("hora");
   const forcedHour = hourParam !== null && /^[0-9]{1,2}$/.test(hourParam) ? Number(hourParam) % 24 : null;
-  const hour = forcedHour ?? (second === null ? 12 : new Date(second * 1000).getHours());
+  const hour = forcedHour ?? realHour ?? 12;
   const phase = phaseForHour(hour);
 
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -327,6 +328,14 @@ export function RoomScene() {
     };
   }, [cameraKey, reduceMotion, camScale, camX, camY]);
 
+  // three.js baixado e compilado com o navegador ocioso, depois que a cena carregou:
+  // o primeiro zoom na caneta/caneca/copo/agenda não espera o download.
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1));
+    const timer = window.setTimeout(() => idle(preloadObject3D), 4000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const closeList = () => setListOpen(false);
   const selectFromList = (slug: string) => {
     setListOpen(false);
@@ -365,17 +374,19 @@ export function RoomScene() {
           containerType: "inline-size",
         }}
       >
-        {/* Câmera: zoom no objeto em foco */}
+        {/* Câmera: zoom no objeto em foco. Durante o movimento a cena vira uma
+            camada própria (will-change): a GPU só a estica, sem redesenhar a cada
+            quadro; ao parar, sai da camada e é redesenhada nítida no novo zoom. */}
         <motion.div
           className="absolute inset-0"
-          style={{ transformOrigin: "0 0", scale: camScale, x: camX, y: camY }}
+          style={{ transformOrigin: "0 0", scale: camScale, x: camX, y: camY, willChange: cameraMoving ? "transform" : "auto" }}
         >
           {/* Parallax */}
           <motion.div
             className="absolute inset-0"
             style={
               parallaxEnabled
-                ? { x, y, scale: PARALLAX_SCALE }
+                ? { x, y, scale: PARALLAX_SCALE, willChange: cameraMoving ? "auto" : "transform" }
                 : { x: 0, y: 0, scale: debug ? 1 : PARALLAX_SCALE }
             }
           >
@@ -580,7 +591,8 @@ export function RoomScene() {
         {/* Quadro e caneca: setas trocam a imagem/estilo (fica no objeto ao sair) */}
         {(focusHotspot?.collection?.layout === "frame" ||
           focusHotspot?.collection?.layout === "mug" ||
-          (focusHotspot?.collection?.layout === "pen" && focusHotspot.collection.pieceSlugs.length > 0) ||
+          ((focusHotspot?.collection?.layout === "pen" || focusHotspot?.collection?.layout === "cup") &&
+            focusHotspot.collection.pieceSlugs.length > 0) ||
           focusHotspot?.collection?.layout === "cover" ||
           focusHotspot?.collection?.layout === "phone") && (
           <PickerBar
@@ -590,8 +602,8 @@ export function RoomScene() {
             onIndex={(i) => setScreenIndex((prev) => ({ ...prev, [focusHotspot.id]: i }))}
             onExpand={open}
             noun={
-              { frame: "Imagem", mug: "Estilo", pen: "Design", cover: "Capa", phone: "Projeto" }[
-                focusHotspot.collection.layout as "frame" | "mug" | "pen" | "cover" | "phone"
+              { frame: "Imagem", mug: "Estilo", cup: "Modelo", pen: "Design", cover: "Capa", phone: "Projeto" }[
+                focusHotspot.collection.layout as "frame" | "mug" | "cup" | "pen" | "cover" | "phone"
               ]
             }
             keyboard={!modalPiece}
@@ -605,9 +617,10 @@ export function RoomScene() {
             const current = items[(screenIndex[focusHotspot.id] ?? 0) % Math.max(1, items.length)];
             return current ? <PhoneView piece={current} /> : null;
           })()}
-        {/* Objetos em 3D no centro: caneta, caneca e agenda (o design escolhido vira textura) */}
+        {/* Objetos em 3D no centro: caneta, caneca, copo e agenda (o design escolhido vira textura) */}
         {(focusHotspot?.collection?.layout === "pen" ||
           focusHotspot?.collection?.layout === "mug" ||
+          focusHotspot?.collection?.layout === "cup" ||
           focusHotspot?.collection?.layout === "cover") &&
           !cameraMoving &&
           (() => {
@@ -616,7 +629,11 @@ export function RoomScene() {
             return (
               <Object3DView
                 key={`3d-${focusHotspot.id}`}
-                kind={{ pen: "pen", mug: "mug", cover: "agenda" }[focusHotspot.collection.layout as "pen" | "mug" | "cover"] as Object3DKind}
+                kind={
+                  ({ pen: "pen", mug: "mug", cup: "cup", cover: "agenda" } as const)[
+                    focusHotspot.collection.layout as "pen" | "mug" | "cup" | "cover"
+                  ] satisfies Object3DKind
+                }
                 title={current ? t(current.title) : t(focusHotspot.label)}
                 textureSrc={current?.images[0]?.src}
                 backTextureSrc={current?.images[1]?.src}

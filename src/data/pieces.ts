@@ -217,6 +217,13 @@ const canecas: Piece[] = catalog.canecas.map((e) => fromCatalog(e, "other", "Est
 const canetas: Piece[] = catalog.canetas.map((e) => fromCatalog(e, "other", "Design da caneta"));
 
 /**
+ * Modelos do copo ECO (copo d'água da mesa; setas trocam, o escolhido fica no
+ * copo). `images[0]` = estampa que envolve o copo (2 : 1): arte 1 na metade
+ * esquerda (de frente), arte 2 na direita.
+ */
+const copos: Piece[] = catalog.copos.map((e) => fromCatalog(e, "other", "Estampa do copo"));
+
+/**
  * Peças mobile (celular da mesa). As imagens de uma peça são telas empilhadas
  * na rolagem (largura de celular, ex.: 390 px); uma tela longa também serve.
  */
@@ -225,7 +232,7 @@ const mobile: Piece[] = [
   placeholder({ slug: "mobile-exemplo-2", title: "Peça mobile de exemplo 2", category: "ui", count: 3, width: 390, height: 844 }),
 ];
 
-export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...roupas, ...tatuagem, ...telas, ...objetos, ...canecas, ...canetas, ...mobile];
+export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...roupas, ...tatuagem, ...telas, ...objetos, ...canecas, ...canetas, ...copos, ...mobile];
 
 const bySlug = new Map(pieces.map((piece) => [piece.slug, piece]));
 
@@ -245,6 +252,7 @@ export const groupSlugs = {
   tatuagem: tatuagem.map((p) => p.slug),
   canecas: canecas.map((p) => p.slug),
   canetas: canetas.map((p) => p.slug),
+  copos: copos.map((p) => p.slug),
   agendas: objetos.map((p) => p.slug),
 };
 

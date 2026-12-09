@@ -116,15 +116,16 @@ export type HotspotArt = {
  * - contact: contato num navegador (abas LinkedIn, Instagram, E-mail, WhatsApp); sem peças
  * - frame: quadro com setas para trocar a imagem (a escolhida fica no quadro)
  * - mug: caneca com setas para trocar o estilo (o escolhido fica na caneca)
+ * - cup: copo ECO (copo d'água da mesa), como a caneca; setas só com modelos importados
  * - cover: agenda com setas para trocar a capa (a escolhida fica na agenda)
- * - pen: caneta 3D (three.js) ao dar zoom no porta-canetas; sem peças
+ * - pen: caneta 3D (three.js) ao dar zoom no porta-canetas, com os designs importados
  * - phone: celular com peças mobile; a tela rola (imagens empilhadas) e setas trocam a peça
  * - assistant: caixa de som com IA; o visitante pergunta sobre o Eduardo; sem peças
  * - papers: papéis presos na lateral da mesa (rascunhos), um por papel
  * - tv: televisão com um vídeo do YouTube (src/data/tv.ts); sem peças
  */
 export type HotspotCollection = {
-  layout: "shelf" | "board" | "screen" | "desktop" | "contact" | "frame" | "mug" | "cover" | "pen" | "phone" | "assistant" | "papers" | "tv" | "wardrobe";
+  layout: "shelf" | "board" | "screen" | "desktop" | "contact" | "frame" | "mug" | "cup" | "cover" | "pen" | "phone" | "assistant" | "papers" | "tv" | "wardrobe";
   /** Nome do grupo (ex.: "Identidade visual"), mostrado na tela e na lista. */
   title?: LocalizedText;
   /** Todas as peças do objeto (no desktop: das pastas e soltas). */

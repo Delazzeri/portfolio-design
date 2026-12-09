@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import type { HotspotArt } from "@/types";
 import type { DayPhase } from "@/lib/daylight";
 import { ART_PIXEL, lampBulb, lampBulbArea, screenGlows, stars, windowGlass } from "@/data/scene-extras";
@@ -40,7 +40,88 @@ const SKY: Record<DayPhase, string | null> = {
   night: "linear-gradient(to bottom, #0e1430 0%, #1b2450 60%, #2a3260 100%)",
 };
 
-const pctPos = (left: number, width: number) => `${(left / (100 - width)) * 100}%`;
+/** Máscaras já carregadas (as telas recortam o tom do quarto). */
+const images = new Map<string, Promise<HTMLImageElement>>();
+function loadImage(src: string): Promise<HTMLImageElement> {
+  let p = images.get(src);
+  if (!p) {
+    p = new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+    images.set(src, p);
+  }
+  return p;
+}
+
+/** Brilho radial em elipse, como `radial-gradient(ellipse rx ry at x y, c0, c1)` (tudo em %). */
+function ellipseGlow(ctx: CanvasRenderingContext2D, w: number, h: number, x: number, y: number, rx: number, ry: number, c0: string, c1: string) {
+  ctx.save();
+  ctx.translate((x / 100) * w, (y / 100) * h);
+  ctx.scale((rx / 100) * w, (ry / 100) * h);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.addColorStop(0, c0);
+  g.addColorStop(1, c1);
+  ctx.fillStyle = g;
+  ctx.fillRect(-1, -1, 2, 2);
+  ctx.restore();
+}
+
+/**
+ * Camada de luz que cobre a cena inteira, desenhada num canvas só quando muda.
+ * Com divs (gradientes, máscaras e blend modes do CSS), a placa de vídeo
+ * redesenhava cada camada a cada quadro do zoom da câmera, e o zoom travava;
+ * o canvas é uma imagem pronta, que ela só estica.
+ */
+function LightCanvas({
+  width,
+  height,
+  paintKey,
+  paint,
+  className,
+  style,
+}: {
+  width: number;
+  height: number;
+  /** Muda quando o desenho muda (redesenha). */
+  paintKey: string;
+  paint: (ctx: CanvasRenderingContext2D, w: number, h: number) => Promise<void> | void;
+  className: string;
+  style?: CSSProperties;
+}) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const paintRef = useRef(paint);
+  useEffect(() => {
+    paintRef.current = paint;
+  });
+  useEffect(() => {
+    const ctx = ref.current?.getContext("2d");
+    if (!ctx) return;
+    let current = true;
+    // Desenha fora da tela e só copia quando pronto (as máscaras carregam antes).
+    const off = document.createElement("canvas");
+    off.width = width;
+    off.height = height;
+    const octx = off.getContext("2d");
+    if (!octx) return;
+    void Promise.resolve(paintRef.current(octx, width, height))
+      .then(() => {
+        if (!current) return;
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(off, 0, 0);
+      })
+      .catch(() => {
+        /* máscara não carregou: fica sem esta luz */
+      });
+    return () => {
+      current = false;
+    };
+  }, [paintKey, width, height]);
+  return <canvas ref={ref} width={width} height={height} className={`absolute inset-0 size-full ${className}`} style={style} />;
+}
+
 
 function maskLayers(url: string): CSSProperties {
   return {
@@ -62,21 +143,14 @@ export function Ambience({ phase, lampOn, zoomed, screens, sceneWidth, sceneHeig
   const warm = phase === "dusk" || phase === "dawn";
   const w = windowGlass.rect;
 
-  // Quarto escurece/esquenta, exceto as telas (emitem luz).
-  const roomMask: CSSProperties = {
-    maskImage: ["linear-gradient(#000, #000)", ...screens.map((s) => `url("${s.mask}")`)].join(", "),
-    WebkitMaskImage: ["linear-gradient(#000, #000)", ...screens.map((s) => `url("${s.mask}")`)].join(", "),
-    maskSize: ["100% 100%", ...screens.map((s) => `${s.rect.width}% ${s.rect.height}%`)].join(", "),
-    WebkitMaskSize: ["100% 100%", ...screens.map((s) => `${s.rect.width}% ${s.rect.height}%`)].join(", "),
-    maskPosition: ["0 0", ...screens.map((s) => `${pctPos(s.rect.left, s.rect.width)} ${pctPos(s.rect.top, s.rect.height)}`)].join(", "),
-    WebkitMaskPosition: ["0 0", ...screens.map((s) => `${pctPos(s.rect.left, s.rect.width)} ${pctPos(s.rect.top, s.rect.height)}`)].join(", "),
-    maskRepeat: "no-repeat",
-    WebkitMaskRepeat: "no-repeat",
-    maskComposite: "exclude",
-    WebkitMaskComposite: "xor",
-  };
 
   const roomTint = roomTintColor(phase, lampOn);
+  // Canvas do tom do quarto na metade da resolução da arte (bordas das telas
+  // nítidas); brilhos, que são suaves, num canvas pequeno.
+  const tintW = Math.round(sceneWidth / 2);
+  const tintH = Math.round(sceneHeight / 2);
+  const glowW = Math.round(sceneWidth / 6);
+  const glowH = Math.round(sceneHeight / 6);
   // Com zoom os efeitos ficam mais suaves. A opacidade vai em CADA camada:
   // opacidade no contêiner isolaria os blend modes (multiply/screen) e a cor
   // seria pintada chapada por cima da cena.
@@ -138,19 +212,37 @@ export function Ambience({ phase, lampOn, zoomed, screens, sceneWidth, sceneHeig
         </>
       )}
 
-      {/* Tom do quarto */}
+      {/* Tom do quarto: escurece/esquenta, exceto as telas (emitem luz) */}
       {phase !== "day" && (
-        <div className="absolute inset-0 mix-blend-multiply transition-colors duration-700" style={{ background: roomTint, ...roomMask, ...fade() }} />
+        <LightCanvas
+          width={tintW}
+          height={tintH}
+          className="mix-blend-multiply"
+          style={fade()}
+          paintKey={[roomTint, ...screens.map((s) => s.mask)].join("|")}
+          paint={async (ctx, cw, ch) => {
+            const masks = await Promise.all(screens.map((s) => loadImage(s.mask)));
+            ctx.fillStyle = roomTint;
+            ctx.fillRect(0, 0, cw, ch);
+            ctx.globalCompositeOperation = "destination-out";
+            screens.forEach((s, i) =>
+              ctx.drawImage(masks[i], (s.rect.left / 100) * cw, (s.rect.top / 100) * ch, (s.rect.width / 100) * cw, (s.rect.height / 100) * ch),
+            );
+          }}
+        />
       )}
 
       {/* Luminária */}
       {lampOn ? (
-        <div
-          className="lamp-glow absolute inset-0 mix-blend-screen"
-          style={{
-            ...fade(),
-            background: `radial-gradient(ellipse 22% 34% at ${lampBulb.x}% ${lampBulb.y}%, rgba(255, 196, 120, ${dark ? 0.42 : warm ? 0.25 : 0.1}) 0%, rgba(255, 180, 100, 0) 100%)`,
-          }}
+        <LightCanvas
+          width={glowW}
+          height={glowH}
+          className="lamp-glow mix-blend-screen"
+          style={fade()}
+          paintKey={phase}
+          paint={(ctx, cw, ch) =>
+            ellipseGlow(ctx, cw, ch, lampBulb.x, lampBulb.y, 22, 34, `rgba(255, 196, 120, ${dark ? 0.42 : warm ? 0.25 : 0.1})`, "rgba(255, 180, 100, 0)")
+          }
         />
       ) : (
         // Apagada: só a parte acesa dentro da cúpula escurece (máscara exata).
@@ -168,17 +260,21 @@ export function Ambience({ phase, lampOn, zoomed, screens, sceneWidth, sceneHeig
       )}
 
       {/* Telas iluminam a mesa à noite */}
-      {(dark || warm) &&
-        screenGlows.map((g, i) => (
-          <div
-            key={i}
-            className="absolute inset-0 mix-blend-screen"
-            style={{
-              ...fade(),
-              background: `radial-gradient(ellipse ${g.w / 2}% ${g.h / 2}% at ${g.x}% ${g.y}%, rgba(120, 160, 255, ${dark ? (lampOn ? 0.14 : 0.22) : 0.06}) 0%, rgba(120, 160, 255, 0) 100%)`,
-            }}
-          />
-        ))}
+      {(dark || warm) && (
+        <LightCanvas
+          width={glowW}
+          height={glowH}
+          className="mix-blend-screen"
+          style={fade()}
+          paintKey={`${phase}|${lampOn}`}
+          paint={(ctx, cw, ch) => {
+            // Cada brilho clareia por cima dos outros (screen), como as camadas separadas.
+            ctx.globalCompositeOperation = "screen";
+            const a = dark ? (lampOn ? 0.14 : 0.22) : 0.06;
+            for (const g of screenGlows) ellipseGlow(ctx, cw, ch, g.x, g.y, g.w / 2, g.h / 2, `rgba(120, 160, 255, ${a})`, "rgba(120, 160, 255, 0)");
+          }}
+        />
+      )}
     </div>
   );
 }
