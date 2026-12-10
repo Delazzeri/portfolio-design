@@ -160,7 +160,7 @@ async function garmentColor(input) {
  * moletom sem capuz (gola careca); senão camiseta. GARMENT_TYPES corrige
  * arquivos cujo nome não diz (vistos nas fotos).
  */
-const GARMENT_TYPES = { "Modelo 1.png": "crew", "Modelo 2.png": "crew", "Moletom_2 2026.png": "hoodie" };
+const GARMENT_TYPES = { "Modelo 1.png": "crew", "Modelo 2.png": "crew", "Moletom_2 2026.png": "hoodie", "Moletom 01.png": "hoodie", "Moletom 02.png": "hoodie" };
 const garmentType = (name) =>
   GARMENT_TYPES[name] ?? (/canguru|hoodie|capuz/i.test(name) ? "hoodie" : /moletom|blusa|sweat/i.test(name) ? "crew" : "tee");
 
@@ -405,7 +405,7 @@ if (run("canetas") && PEN_DIR) for (const [i, f] of fs.readdirSync(SRC + PEN_DIR
 
 // Copos (copo ECO de plástico): cada imagem é a estampa que envolve o copo
 // (3000 × 1500 px, 2 : 1; como a caneca: arte 1 na metade esquerda, de frente,
-// arte 2 na direita). PNG com fundo transparente deixa ver o plástico.
+// arte 2 na direita). Cobre o copo inteiro, do fundo à boca.
 // Pasta "copos" ou "copo".
 const CUP_DIR = ["copos", "copo"].find((d) => fs.existsSync(SRC + d));
 if (run("copos") && CUP_DIR) for (const [i, f] of fs.readdirSync(SRC + CUP_DIR).filter(isImg).sort().entries()) {

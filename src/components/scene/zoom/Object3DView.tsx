@@ -13,7 +13,7 @@ import { dominantColor } from "@/lib/dominant-color";
  */
 const RENDER_SCALE = 2;
 /** Distância inicial da câmera por objeto (para caber inteiro, com a alça da caneca). */
-const DISTANCE: Record<Object3DKind, number> = { pen: 4.9, mug: 8, agenda: 7.5, cup: 6.2 };
+const DISTANCE: Record<Object3DKind, number> = { pen: 4.9, mug: 8, agenda: 7.5, cup: 6.6 };
 
 export type Object3DKind = "pen" | "mug" | "agenda" | "cup";
 
@@ -428,75 +428,46 @@ function buildMug(THREE: ThreeModule): Built {
 }
 
 /**
- * Copo ECO (copo de plástico reutilizável), cônico: boca mais larga que o fundo,
- * com o degrau perto da boca e a borda enrolada. A estampa envolve a parte de
- * baixo do degrau (proporção ≈ 2 : 1, 3000 × 1500 px), como na caneca: arte 1
- * (metade esquerda da imagem) de frente e arte 2 (metade direita) atrás; a emenda
- * (bordas da imagem) fica de lado, à esquerda. Partes transparentes da arte
- * deixam ver o plástico e a água; a estampa de trás aparece invertida através do
- * plástico, como num copo de verdade.
+ * Copo ECO / copo térmico (plástico ou isopor, opaco), cônico: boca mais larga
+ * que o fundo. A estampa cobre o copo inteiro, do fundo à boca: as proporções do
+ * copo seguem a arte de 3000 × 1500 px (volta média = 2 × altura). Como na
+ * caneca, arte 1 (metade esquerda da imagem) de frente e arte 2 (metade direita)
+ * atrás; a emenda (bordas da imagem) fica de lado, à esquerda. Fundo, borda e a
+ * parte de dentro ficam na cor principal da estampa (partes transparentes do PNG
+ * também mostram essa cor).
  */
 function buildCup(THREE: ThreeModule): Built {
   const group = new THREE.Group();
-  const H = 2.1;
-  const RB = 0.47; // fundo
-  const STEP = 0.7; // altura do degrau
-  const RS = 0.585; // raio logo abaixo do degrau
-  /** Raio da parte de baixo (cônica) na altura y. */
-  const radiusAt = (y: number) => RB + ((y + H / 2) * (RS - RB)) / (STEP + H / 2);
-  // Casca de plástico transparente (perfil girado: fundo, degrau, boca).
-  const plastic = new THREE.MeshStandardMaterial({
-    color: 0xe8f1f5,
-    roughness: 0.15,
-    metalness: 0,
-    transparent: true,
-    opacity: 0.22,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-  });
-  const profile = [
-    [RB, -H / 2],
-    [RS, STEP],
-    [RS + 0.03, STEP + 0.04],
-    [RS + 0.05, H / 2 - 0.02],
-  ].map(([r, y]) => new THREE.Vector2(r, y));
-  const shell = new THREE.Mesh(new THREE.LatheGeometry(profile, 64), plastic);
-  shell.renderOrder = 2;
-  group.add(shell);
-  // Borda enrolada da boca.
-  const lip = new THREE.Mesh(new THREE.TorusGeometry(RS + 0.05, 0.025, 8, 64), plastic);
-  lip.rotation.x = Math.PI / 2;
-  lip.position.y = H / 2 - 0.02;
-  lip.renderOrder = 2;
-  group.add(lip);
-  const bottom = new THREE.Mesh(new THREE.CircleGeometry(RB, 48), plastic);
+  const H = 2.0;
+  const RT = 0.71; // boca
+  const RB = 0.565; // fundo (volta média = π × (RT + RB) ≈ 2 × H)
+  // Cor do copo (troca para a cor principal da estampa quando ela carrega).
+  // Dos dois lados: o mesmo material faz a parede de dentro, vista pela boca.
+  const accent = new THREE.MeshStandardMaterial({ color: 0xf1eee6, roughness: 0.6, metalness: 0, side: THREE.DoubleSide });
+  // thetaStart = −π/2: a emenda (u = 0) fica em −x; a arte 1 (u = 0,25) em +z, de frente.
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(RT, RB, H, 64, 1, true, -Math.PI / 2), accent);
+  group.add(body);
+  // Estampa por cima do corpo, do fundo à boca; partes transparentes da arte
+  // somem (alphaTest) e mostram o corpo.
+  const print = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0, alphaTest: 0.5 });
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(RT + 0.003, RB + 0.003, H, 64, 1, true, -Math.PI / 2), print);
+  group.add(band);
+  // Fundo por dentro (visto pela boca) e por fora, na cor do copo.
+  const innerFloor = new THREE.Mesh(new THREE.CircleGeometry(RB - 0.025, 48), accent);
+  innerFloor.rotation.x = -Math.PI / 2;
+  innerFloor.position.y = -H / 2 + 0.06;
+  group.add(innerFloor);
+  const bottom = new THREE.Mesh(new THREE.CircleGeometry(RB, 48), accent);
   bottom.rotation.x = Math.PI / 2;
   bottom.position.y = -H / 2;
-  bottom.renderOrder = 2;
   group.add(bottom);
-  // Água até um pouco abaixo do degrau.
-  const WATER = 0.35;
-  const water = new THREE.Mesh(
-    new THREE.CylinderGeometry(radiusAt(WATER) - 0.02, RB - 0.02, WATER + H / 2 - 0.03, 48),
-    new THREE.MeshStandardMaterial({ color: 0x9cc9dc, roughness: 0.1, metalness: 0, transparent: true, opacity: 0.35, depthWrite: false }),
-  );
-  water.position.y = (WATER - H / 2 + 0.03) / 2;
-  water.renderOrder = 1;
-  group.add(water);
-  // Estampa: um pouco por fora do plástico, recortada pelo alfa da arte
-  // (alphaTest), dos dois lados.
-  const yTop = STEP - 0.04;
-  const yBottom = -H / 2 + 0.12;
-  const print = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0, alphaTest: 0.5, side: THREE.DoubleSide });
-  // thetaStart = −π/2: a emenda (u = 0) fica em −x; a arte 1 (u = 0,25) em +z, de frente.
-  const band = new THREE.Mesh(
-    new THREE.CylinderGeometry(radiusAt(yTop) + 0.004, radiusAt(yBottom) + 0.004, yTop - yBottom, 64, 1, true, -Math.PI / 2),
-    print,
-  );
-  band.position.y = (yTop + yBottom) / 2;
-  group.add(band);
+  // Borda enrolada da boca.
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(RT - 0.005, 0.03, 10, 64), accent);
+  lip.rotation.x = Math.PI / 2;
+  lip.position.y = H / 2;
+  group.add(lip);
   group.rotation.y = 0.35;
-  return { group, print, back: null, accent: undefined };
+  return { group, print, back: null, accent };
 }
 
 /** Agenda: capa em cima, páginas nas bordas e espiral do lado esquerdo. */

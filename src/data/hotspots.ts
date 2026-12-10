@@ -161,9 +161,10 @@ export const hotspots: Hotspot[] = [
     collection: { layout: "cup", pieceSlugs: groupSlugs.copos },
     label: { pt: "Copo", en: "Cup" },
     rect: { left: 82.3, top: 54.8, width: 3.3, height: 8.4 },
-    // Copo inteiro (sem o contorno): scripts/measure-cup.mjs.
+    // Copo inteiro (sem o contorno): scripts/measure-cup.mjs. Desenhado opaco,
+    // com a frente da estampa (SlotArt, drawCup).
     art: {
-      kind: "mug",
+      kind: "cup",
       rect: { left: 82.607, top: 55.295, width: 2.641, height: 7.465 },
       mask: "/scene/masks/cup.png",
       base: "/scene/masks/cup-base.png",

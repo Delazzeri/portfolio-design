@@ -333,6 +333,94 @@ function drawMugColor(ctx: CanvasRenderingContext2D, w: number, h: number, base:
   ctx.putImageData(img, 0, 0);
 }
 
+/**
+ * Copo na cena: copo opaco (ECO / isopor) no formato do copo da arte (`base`, só
+ * o alfa), com a frente da estampa enrolada como num cilindro (o centro da arte 1,
+ * metade esquerda da imagem, de frente), sombra nas laterais (luz da esquerda) e
+ * a boca na cor principal. O desenho de vidro da arte não aparece.
+ */
+function drawCup(ctx: CanvasRenderingContext2D, w: number, h: number, base: HTMLImageElement, tex: HTMLImageElement, color: string) {
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(base, 0, 0, w, h);
+  const shape = ctx.getImageData(0, 0, w, h).data;
+  // Estampa reduzida (amostrada pixel a pixel).
+  const TW = 256;
+  const TH = 128;
+  const tc = document.createElement("canvas");
+  tc.width = TW;
+  tc.height = TH;
+  const tctx = tc.getContext("2d", { willReadFrequently: true });
+  if (!tctx) return;
+  tctx.imageSmoothingQuality = "high";
+  tctx.drawImage(tex, 0, 0, TW, TH);
+  const t = tctx.getImageData(0, 0, TW, TH).data;
+  const accent = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+  const solid = (x: number, y: number) => shape[(y * w + x) * 4 + 3] >= 128;
+  let top = -1;
+  let bottom = -1;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++)
+      if (solid(x, y)) {
+        if (top < 0) top = y;
+        bottom = y;
+        break;
+      }
+  if (top < 0) return;
+  // Boca (vista um pouco de cima): o alto do desenho, até a borda da frente.
+  const mouthEnd = top + Math.round((bottom - top) * 0.13);
+  const out = ctx.createImageData(w, h);
+  const o = out.data;
+  // Começo e fim de cada linha; a mediana das 5 linhas vizinhas tira os
+  // tracinhos de uma linha só que a máscara tem fora do contorno.
+  const ends: [number, number][] = [];
+  for (let y = top; y <= bottom; y++) {
+    let first = -1;
+    let last = -1;
+    for (let x = 0; x < w; x++)
+      if (solid(x, y)) {
+        if (first < 0) first = x;
+        last = x;
+      }
+    ends.push([first, last]);
+  }
+  const median = (v: number[]) => v.sort((p, q) => p - q)[v.length >> 1];
+  for (let y = top; y <= bottom; y++) {
+    const near = ends.slice(Math.max(0, y - top - 2), y - top + 3).filter(([f]) => f >= 0);
+    if (near.length === 0) continue;
+    const first = median(near.map((e) => e[0]));
+    const last = median(near.map((e) => e[1]));
+    const mid = (first + last + 1) / 2;
+    const half = (last - first + 1) / 2;
+    for (let x = first; x <= last; x++) {
+      if (!solid(x, y)) continue;
+      const nx = Math.max(-0.999, Math.min(0.999, (x + 0.5 - mid) / half));
+      const theta = Math.asin(nx);
+      // Luz da esquerda, um pouco de frente.
+      const shade = 0.62 + 0.45 * Math.cos(theta + 0.45);
+      let rgb: number[];
+      if (y < mouthEnd) {
+        // Borda enrolada (2 linhas de cima) clara; dentro do copo, escuro.
+        rgb = accent.map((c) => c * (y < top + 2 ? 1.05 : 0.5));
+      } else {
+        const u = 0.25 + theta / (2 * Math.PI);
+        const v = (y - mouthEnd) / (bottom - mouthEnd + 1);
+        const k = (Math.min(TH - 1, Math.floor(v * TH)) * TW + Math.min(TW - 1, Math.floor(u * TW))) * 4;
+        const base3 = t[k + 3] >= 128 ? [t[k], t[k + 1], t[k + 2]] : accent;
+        // As 2 linhas de baixo um pouco mais escuras (base do copo).
+        const foot = y > bottom - 2 ? 0.8 : 1;
+        rgb = base3.map((c) => c * shade * foot);
+      }
+      const i = (y * w + x) * 4;
+      o[i] = Math.min(255, Math.round(rgb[0]));
+      o[i + 1] = Math.min(255, Math.round(rgb[1]));
+      o[i + 2] = Math.min(255, Math.round(rgb[2]));
+      o[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+}
+
 /** Agenda na cena: capa pintada com a cor principal do design escolhido. */
 function drawCoverColor(ctx: CanvasRenderingContext2D, w: number, h: number, color: string) {
   ctx.fillStyle = color;
@@ -449,7 +537,7 @@ export function SlotArt({ art, images, collection, index = 0, desktopIcons, cont
 
   // Com zoom, cada pixel da arte vira `u` pixels do canvas: as formas
   // (bordas, alfinetes) mantêm o tamanho e só as imagens ganham nitidez.
-  const pixel = art.sharp || art.kind === "mug" ? 1 : art.kind === "cover" || art.kind === "phone" ? OBJECT_PIXEL : detail ? DETAIL_PIXEL : ART_PIXEL;
+  const pixel = art.sharp || art.kind === "mug" ? 1 : art.kind === "cover" || art.kind === "phone" || art.kind === "cup" ? OBJECT_PIXEL : detail ? DETAIL_PIXEL : ART_PIXEL;
   const u = Math.round(ART_PIXEL / pixel);
   // Área de trabalho: desenhada no plano inclinado (perspectiva da tela).
   const plane = Boolean(desktopIcons);
@@ -482,7 +570,10 @@ export function SlotArt({ art, images, collection, index = 0, desktopIcons, cont
         else if (tabsKey) drawContact(ctx, cw, ch, tabsKey.split("|"), u);
         else if (art.kind === "frame" && art.quad) drawFrameFill(ctx, cw, ch, imgs[Math.min(index, imgs.length - 1)], art.quad);
         else if (art.kind === "frame") drawFrame(ctx, cw, ch, imgs[Math.min(index, imgs.length - 1)], u);
-        else if (art.kind === "mug" && base) drawMugColor(ctx, cw, ch, base, dominantColor(imgs[Math.min(index, imgs.length - 1)]));
+        else if (art.kind === "cup" && base) {
+          const tex = imgs[Math.min(index, imgs.length - 1)];
+          drawCup(ctx, cw, ch, base, tex, dominantColor(tex));
+        } else if (art.kind === "mug" && base) drawMugColor(ctx, cw, ch, base, dominantColor(imgs[Math.min(index, imgs.length - 1)]));
         else if (art.kind === "cover") drawCoverColor(ctx, cw, ch, dominantColor(imgs[Math.min(index, imgs.length - 1)]));
         else if (art.kind === "phone") drawPhone(ctx, cw, ch, imgs[Math.min(index, imgs.length - 1)], art.quad);
         else if (art.kind === "screen" && collection) drawScreenFull(ctx, cw, ch, imgs[Math.min(index, imgs.length - 1)]);

@@ -81,7 +81,7 @@ export type HotspotRect = {
  * - tv: tela da televisão (o vídeo é um iframe por cima; a arte só marca a tela para a luz)
  */
 export type HotspotArt = {
-  kind: "frame" | "screen" | "board" | "mug" | "cover" | "phone" | "papers" | "tv";
+  kind: "frame" | "screen" | "board" | "mug" | "cup" | "cover" | "phone" | "papers" | "tv";
   /** Bounding box da área visível, em % da imagem-base. */
   rect: HotspotRect;
   /** PNG com alfa recortando a área visível (ex.: a cabeça na frente do monitor). */
@@ -94,7 +94,7 @@ export type HotspotArt = {
    * encaixada na perspectiva (scripts/measure-quad.mjs).
    */
   quad?: [number, number][];
-  /** Só `mug`: pixels originais do objeto (PNG com alfa), recoloridos com a cor do design. */
+  /** `mug`: pixels originais do objeto (PNG com alfa), recoloridos com a cor do design; `cup`: só o formato do copo. */
   base?: string;
   /** Desenhado nítido (não pixelado), para ler de longe: quadros com informações. */
   sharp?: boolean;
