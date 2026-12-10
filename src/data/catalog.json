@@ -2560,6 +2560,19 @@
           "height": 1000
         }
       ]
+    },
+    {
+      "slug": "caneca-04",
+      "title": "Caneca · estampa 4",
+      "source": "estampa-04.png",
+      "images": [
+        {
+          "src": "/pieces/caneca-04/01.webp",
+          "thumb": "/pieces/caneca-04/01-thumb.webp",
+          "width": 2400,
+          "height": 1000
+        }
+      ]
     }
   ],
   "canetas": [
@@ -2584,6 +2597,19 @@
         {
           "src": "/pieces/caneta-02/01.webp",
           "thumb": "/pieces/caneta-02/01-thumb.webp",
+          "width": 3000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "slug": "caneta-03",
+      "title": "Caneta · design 3",
+      "source": "caneta 03.png",
+      "images": [
+        {
+          "src": "/pieces/caneta-03/01.webp",
+          "thumb": "/pieces/caneta-03/01-thumb.webp",
           "width": 3000,
           "height": 1000
         }
@@ -2665,6 +2691,25 @@
         {
           "src": "/pieces/agenda-02/02.webp",
           "thumb": "/pieces/agenda-02/02-thumb.webp",
+          "width": 1143,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "slug": "agenda-03",
+      "title": "Agenda · capa 3",
+      "source": "capa 03.jpg",
+      "images": [
+        {
+          "src": "/pieces/agenda-03/01.webp",
+          "thumb": "/pieces/agenda-03/01-thumb.webp",
+          "width": 1143,
+          "height": 1600
+        },
+        {
+          "src": "/pieces/agenda-03/02.webp",
+          "thumb": "/pieces/agenda-03/02-thumb.webp",
           "width": 1143,
           "height": 1600
         }
