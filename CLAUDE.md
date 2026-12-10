@@ -12,11 +12,13 @@ Os objetos da cena são **clicáveis** e representam peças reais do portfólio:
 - Televisão na parede (no lugar dos quadros da esquerda) → um vídeo do YouTube passando sem som
 - Livros na estante → projetos editoriais, brand books, cases com várias páginas
 - Guarda-roupa (estante baixa da esquerda) → roupas criadas pelo Eduardo, penduradas em cabides
-- Monitores → projetos principais (identidade visual, UI, carrosséis, sites)
+- Monitor esquerdo → projetos principais (identidade visual, UI, carrosséis, sites); o direito está vazio por enquanto
 - Mural de cortiça → artes impressas e adesivos
 - Papéis presos na lateral da mesa → rascunhos (processo)
 - Braço do personagem (o próprio Eduardo) → tatuagem do braço fechado, desenho montado por ele
-- Janela, caderno, tablet → sobre mim, contato, extras (fase posterior)
+- O personagem (o Eduardo) → "Sobre mim" com o contato
+- Caderno de RECADOS na mesa → recados dos visitantes sobre o portfólio e os trabalhos (chegam por e-mail; só aparecem os que o Eduardo publicar)
+- Janela, tablet → extras (fase posterior)
 
 Ao clicar, abre um **visualizador** (modal) com a peça em alta resolução, com zoom, título, descrição e galeria quando houver várias páginas.
 
@@ -25,7 +27,7 @@ Ao clicar, abre um **visualizador** (modal) com a peça em alta resolução, com
 ## 2. Stack e convenções
 
 - **Next.js (App Router)**, **TypeScript strict**, **Tailwind CSS**, **Framer Motion**
-- Sem backend na Fase 1: conteúdo em arquivo TypeScript tipado (`src/data/pieces.ts`). Supabase fica para uma fase futura, se fizer sentido.
+- Sem backend na Fase 1: conteúdo em arquivo TypeScript tipado (`src/data/pieces.ts`). Os **recados** do caderno também não usam banco (pedido do Eduardo, 2026-12-10): chegam por **e-mail** (Resend, por `fetch` na rota `src/app/api/recados/route.ts`, sem dependência) e os publicados ficam em `src/data/recados.ts`.
 - Deploy: Vercel.
 - Identificadores de código em **inglês**; textos de interface e conteúdo em **pt-BR**, com campos prontos para i18n (`{ "pt": "...", "en": "..." }`).
 - Componentes funcionais, sem `any`, sem `// @ts-ignore`. Props tipadas.
@@ -52,7 +54,8 @@ src/
       zoom/BoardView.tsx      # itens do mural, clicáveis no zoom
       zoom/ScreenView.tsx     # tela do computador: um projeto por vez, tela cheia
       zoom/DesktopView.tsx    # monitor principal: área de trabalho (pastas, janelas)
-      zoom/ContactView.tsx    # monitor secundário: contato (LinkedIn, Instagram, e-mail, WhatsApp)
+      zoom/AboutView.tsx      # personagem: "Sobre mim" + contato (LinkedIn, Instagram, e-mail, WhatsApp)
+      zoom/GuestbookView.tsx  # caderno de recados aberto: folhear e escrever
       zoom/WipViews.tsx       # projetos em andamento: página rolando, livro, galeria
       zoom/PickerBar.tsx      # setas do quadro e da caneca (troca imagem/estilo)
       zoom/Object3DView.tsx   # caneta, caneca, copo e agenda em 3D (three.js)
@@ -133,7 +136,7 @@ export type HotspotArt = {
 
 `PieceImage` também aceita `thumb?: string` (miniatura usada na lista e na cena; cai para `src`).
 `Piece` aceita `spine?: { color, textColor?, image?, thickness?, height? }` para a lombada do livro na estante (o import não usa mais `lombada.png`: o Eduardo preferiu as lombadas desenhadas pelo código) e `sticker?: true` (adesivo do mural).
-Layouts de coleção também: `papers` (rascunhos; `art.kind: "papers"` com `art.papers` = cantos de cada papel) e `tv` (`art.kind: "tv"`, só marca a tela para a luz) e `wardrobe` (guarda-roupa; sem `art`).
+Layouts de coleção também: `about` (personagem, "Sobre mim"; sem peças nem `art`), `guestbook` (caderno de recados; sem peças nem `art`), `papers` (rascunhos; `art.kind: "papers"` com `art.papers` = cantos de cada papel) e `tv` (`art.kind: "tv"`, só marca a tela para a luz) e `wardrobe` (guarda-roupa; sem `art`).
 
 Regra: **todas as coordenadas são em porcentagem** da imagem-base, nunca em pixels, para escalar com a cena em qualquer tela.
 
@@ -182,6 +185,8 @@ Regra: **todas as coordenadas são em porcentagem** da imagem-base, nunca em pix
 - **Mural**: os papéis começam um pouco para dentro (`LEFT_INSET` em `board-layout.ts`), porque o mural é cortado pela borda esquerda da imagem. **Adesivos** (pedido do Eduardo): a folha de adesivos (`mural/arte 06.pdf`, ou qualquer arquivo com "adesivo" no nome) é recortada pelo import em adesivos soltos com borda branca de corte (`scripts/stickers.mjs`; adesivos avulsos em `mural/adesivos/` entram um por arquivo); cada um é uma peça (`sticker: true`) clicável, com título (o texto do próprio adesivo) e descrição em `DETAILS`. Os compridos vão para os vãos "wide".
 - **Rascunhos** (hotspot `rascunhos`, `layout: "papers"`): os 4 papéis presos na lateral da mesa mostram os rascunhos (máscara e cantos por `scripts/measure-sketches.mjs`; os cantos dos dois papéis da esquerda, que se tocam embaixo da fita, foram ajustados à mão). Zoom → cada papel é um botão (`zoom/PapersView.tsx`) que abre o rascunho. Rascunhos reais em `art-source/pecas/rascunhos/` (seção `rascunhos` do import; desde 2026-12-07 são 4, um por papel). O **4º papel** (entre os da esquerda e o da direita) não existe na arte: camada `public/scene/paper4.png` + a parte dele na máscara `sketches.png`, por `scripts/make-paper4.mjs` (guarda a máscara original em `art-source/sketches-mask-3-papers.png`).
 - **Guarda-roupa** (hotspot `guarda-roupa`, `layout: "wardrobe"`, pedido do Eduardo, 2026-12-04): a estante baixa da esquerda virou um vão único (sem livros, aparelhos, pastas, divisória nem prateleira do meio), com **um varão de ponta a ponta** (inclinado como a tábua de cima) e 18 moletons e camisetas **pendurados de lado**, grandes, quase encostando no chão (manga caída por cima, punho e barra canelados, capuz nas costas, cordão e bolso canguru na frente). Desenhados da direita para a esquerda, para a frente de cada roupa ficar por cima da vizinha. Camada `public/scene/wardrobe.png` gerada por `scripts/make-wardrobe.mjs` (pixel de 3 px, como as miniaturas; começa mais para dentro porque a borda esquerda da cena é cortada pelo enquadramento). O script também grava `src/data/wardrobe.json` (caixa de cada roupa, em %). Zoom → cada roupa é um botão (`zoom/WardrobeView.tsx`; a da esquerda fica por cima, por `z-index`) que abre uma peça, da esquerda para a direita. Peças em `art-source/pecas/roupas/` (seção `roupas` do import: cada imagem/PDF é uma peça; cada subpasta, uma peça com várias imagens). **Como os livros** (pedido do Eduardo): cada peça importada vira uma roupa pendurada, na **cor principal** da 1ª imagem (sem o fundo: transparente ou a cor da borda da foto, já que os mockups têm fundo escuro, creme ou branco; preto puro é clareado um pouco no desenho para não sumir no vão) e com o tipo pelo nome do arquivo/pasta (`canguru`/`hoodie`/`capuz` = moletom com capuz; `moletom`/`blusa`/`sweat` = moletom sem capuz, gola careca; senão camiseta; `GARMENT_TYPES` no import corrige nomes que não dizem, como `Modelo 1.png`), em `garment` no `catalog.json`; o import roda `make-wardrobe.mjs` sozinho. A quantidade de roupas é a de peças, espalhadas pelo varão (poucas: mais afastadas; muitas: mais apertadas). Desde 2026-12-10: 15 roupas reais (8 camisetas, 4 moletons sem capuz, 3 com capuz). Roupas mandadas como PNG transparente (frente sobre as costas) são montadas por `scripts/compose-roupas.mjs` no estilo das que já estavam: camiseta em fundo escuro em degradê (como a Roupa 2), canguru em fundo branco (como a Roupa 9); originais em `art-source/roupas-originais/`. Sem roupas importadas, um guarda-roupa de exemplo (18 roupas, cores fixas) e 4 placeholders clicáveis.
+- **Sobre mim** (hotspot `sobre-mim`, `layout: "about"`, pedido do Eduardo, 2026-12-10): o personagem é o Eduardo, então clicar nele (cabeça e tronco) dá zoom e abre o painel "Sobre mim" (`zoom/AboutView.tsx`, ao lado da cena como a assistente; no celular, uma folha embaixo com × para fechar): foto, nome, profissão, "Disponível para projetos e vagas" (`about.availableForWork`), o resumo (`about.summary`; vazio → a bio do LinkedIn de `contact.ts`), as seções de `about.ts` que estiverem preenchidas (serviços, experiência, formação, idiomas), ferramentas e **o contato** (LinkedIn, Instagram, WhatsApp, e-mail com "Copiar"; e-mail e telefone em pedaços no código, montados só no navegador), mais "Deixar um recado no caderno". O botão fixo **"Contato"** leva para cá. O hotspot da tatuagem vem depois no array: o antebraço fica por cima.
+- **Caderno de recados** (hotspot `recados`, `layout: "guestbook"`, pedido do Eduardo, 2026-12-10): um caderno de espiral com capa mostarda e etiqueta "RECADOS" deitado na mesa, entre o celular e o copo (camada `public/scene/guestbook.png`, `scripts/make-guestbook.mjs`, pixel de 3 px na perspectiva do tampo, com marcadores coloridos saindo das folhas). Zoom → o caderno aberto de frente (`zoom/GuestbookView.tsx`, papel pautado com o texto sempre em cima das linhas), folheado com as setas/← → (duas páginas; no celular uma): 1ª página = convite + "Escrever um recado"; depois os recados publicados (`src/data/recados.ts`), mais novos primeiro (texto, nome, data e, se for sobre uma peça, "sobre: <peça>", que abre a peça); a última página tem o formulário (nome, "Sobre": o portfólio em geral ou uma peça, agrupadas pelo objeto; recado até 600 letras). As páginas são divididas medindo a página de verdade. No visualizador, **"Deixar um recado sobre esta peça"** abre o caderno com ela marcada (`?foco=recados&sobre=<slug>`). **Sem banco de dados** (pedido do Eduardo): o recado enviado vai **por e-mail** para o Eduardo (rota `/api/recados`, POST → API do **Resend** por `fetch`; remetente de teste `onboarding@resend.dev`, que sem domínio próprio só envia para o dono da conta) com um trecho pronto; para publicar, cola-se o trecho em `src/data/recados.ts` e faz deploy. Nada aparece sozinho. Limite de 3 recados por IP a cada 10 min e campo escondido contra robôs. Variáveis `RESEND_API_KEY` e `RECADOS_EMAIL_TO` (só no servidor, `.env.local` e Vercel; o destinatário nunca vai no código); sem elas o GET responde `enabled: false` e o caderno diz "abre em breve" e não mostra o formulário.
 - **Tatuagem** (hotspot `tatuagem`, peça única, pedido do Eduardo, 2026-12-04): o personagem é o Eduardo, que tem o braço fechado com uma tatuagem que ele mesmo montou. Na arte só o antebraço aparece (do pulso ao cotovelo; o resto do braço até o ombro fica embaixo da camiseta), então a tinta é desenhada nele: camada `public/scene/tattoo.png` gerada por `scripts/make-tattoo.mjs` (pele achada por flood fill até o contorno; só a tinta, multiplicada sobre a pele para manter a luz da arte; pixel de 3 px). O desenho vem de `art-source/pecas/tatuagem/` (seção `tatuagem` do import: todas as imagens da pasta = uma peça; o arquivo com `braco`/`manga` no nome, ou o primeiro, é a **manga planificada em pé**, ombro em cima e pulso embaixo; a parte de baixo, o antebraço, é enrolada no braço como num cilindro). O import roda `make-tattoo.mjs` sozinho. Até lá, desenho geométrico **provisório** e placeholder "Tatuagem de exemplo". Clique → zoom + visualizador com a peça.
 - **Coleção**: zoom e as peças aparecem no objeto. `shelf`: lombadas (cor + título, ou `spine.image`). `board`: papéis presos (até 6). `screen`: cada monitor é um **grupo de projetos** (`collection.title`); a tela mostra um projeto por vez em tela cheia, setas/← → trocam de projeto, clicar na imagem ou em "Ampliar" abre o visualizador com a galeria. No monitor direito os controles ficam à direita (a cabeça cobre a esquerda).
 - URL: `?foco=<hotspot>` (zoom) e `?peca=<slug>`. ESC e o "voltar" do navegador desfazem um passo por vez; clicar fora do objeto ou em "← Voltar" sai do zoom.
@@ -206,7 +211,7 @@ Regra: **todas as coordenadas são em porcentagem** da imagem-base, nunca em pix
 - Fora do zoom, `SlotArt` desenha uma miniatura pixelada da mesma área de trabalho (geometria compartilhada em `src/lib/desktop-layout.ts`).
 - Na arte, a tela esquerda é um trapézio (monitor levemente virado). **Fora do zoom**, a miniatura segue essa perspectiva (plano girado em Y, `planeStyle`) para casar com a cena. **Com zoom**, a área de trabalho fica **reta e de frente**, ocupando o retângulo inteiro da tela (`art.rect`, sem máscara) — cobre as pontas inclinadas da moldura.
 - **Projetos em andamento** (peças com `wip: { stage, url?, view? }`) ficam na pasta **"Em andamento"** da área de trabalho e abrem **dentro da janela, sem o `PieceViewer`** (`zoom/WipViews.tsx`), com a etapa em texto ("Rascunho", "Em produção", "Em revisão"). Cada tipo do seu jeito (`wip.view`, ou deduzido): `page` = landing page rolando sozinha (roda/arraste/setas rolam e pausam); `book` = capa sozinha e depois páginas em pares; `gallery` = uma imagem por vez (identidade, quadro…). Escolher um deles na lista abre a janela dele na área de trabalho.
-- **Monitor secundário (direito) = Contato** (`collection.layout: "contact"`, sem peças; `zoom/ContactView.tsx`; dados em `src/data/contact.ts`): navegador fictício com abas **LinkedIn, Instagram, E-mail, WhatsApp**, visual próprio sem logos das marcas. Conteúdo à direita (a cabeça, desfocada, cobre a esquerda). E-mail: "Escrever e-mail" (`mailto:` com assunto) e "Copiar endereço". WhatsApp: `wa.me` com mensagem inicial. E-mail e telefone ficam em pedaços no código e só são montados no navegador (não aparecem no HTML). Instagram: "Link em breve" até `INSTAGRAM_URL` ser preenchido. Botão fixo **"Contato"** ao lado de "Ver lista de peças" leva direto ao monitor. (Isso substitui o "Contato no caderno" previsto na Fase 4.)
+- **Monitor secundário (direito) = vazio por enquanto** (pedido do Eduardo, 2026-12-10, até ele decidir o que vai ali): tela ligada só com o papel de parede da área de trabalho (`idle` no `SlotArt`; `art.glow` mantém a luz da tela à noite), sem clique. O contato que ficava nele (navegador com abas) foi para o **"Sobre mim"** do personagem (5.5). A máscara `screen-r-zoom.png` e o `foreground` (cabeça desfocada) continuam no hotspot, para quando a tela voltar a ter conteúdo.
 - Textos das telas: a camada interna é desenhada 4× maior e reduzida (`--dk` = 1cqw da cena), porque o celular impõe um tamanho mínimo de fonte.
 
 ## 6. Modo debug de hotspots (importante)
@@ -259,13 +264,15 @@ Valores em % — **devem ser calibrados no modo debug**.
 | mural-cortica | mural de cortiça | 0.0 | 20.2 | 14.2 | 22.1 |
 | estante-grande | estante de livros (topo) | 39.2 | 11.7 | 23.3 | 20.8 |
 | monitor-esquerdo | monitor esquerdo | 31.8 | 33.2 | 21.8 | 23.4 |
-| monitor-direito | monitor direito | 53.9 | 32.8 | 19.0 | 21.2 |
+| monitor-direito | monitor direito (vazio, sem clique) | 53.9 | 32.8 | 19.0 | 21.2 |
+| sobre-mim | o personagem: cabeça e tronco ("Sobre mim" + contato) | 53.05 | 35.2 | 14.8 | 37.0 |
 | guarda-roupa | estante baixa da esquerda (guarda-roupa) | 0.0 | 56.5 | 19.0 | 22.3 |
-| caderno | caderno na mesa | 34.0 | 68.4 | 8.3 | 4.6 |
+| agenda | agenda na mesa (capa trocável, em 3D no zoom) | 34.0 | 68.4 | 8.3 | 4.6 |
 | tatuagem | antebraço do personagem (tatuagem) | 48.1 | 65.5 | 7.5 | 8.3 |
 | rascunhos | papéis presos na lateral da mesa | 22.9 | 69.8 | 10.2 | 17.4 |
 | copo | copo d'água ECO, ao lado da luminária | 82.3 | 54.8 | 3.3 | 8.4 |
 | celular | celular deitado na mesa (no lugar da mesa digitalizadora) | 72.3 | 61.4 | 3.0 | 4.4 |
+| recados | caderno de RECADOS na mesa, entre o celular e o copo | 76.0 | 60.8 | 6.25 | 4.95 |
 | janela | janela | 76.9 | 5.2 | 18.0 | 46.0 |
 
 Cada hotspot começa com `pieceSlug: null` ou apontando para uma peça placeholder.

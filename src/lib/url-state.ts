@@ -29,10 +29,12 @@ export function useSearchParam(name: string): string | null {
   return new URLSearchParams(search).get(name);
 }
 
-function buildUrl(name: string, value: string | null): string {
+function buildUrl(updates: Record<string, string | null>): string {
   const url = new URL(window.location.href);
-  if (value === null) url.searchParams.delete(name);
-  else url.searchParams.set(name, value);
+  for (const [name, value] of Object.entries(updates)) {
+    if (value === null) url.searchParams.delete(name);
+    else url.searchParams.set(name, value);
+  }
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
@@ -40,10 +42,15 @@ function buildUrl(name: string, value: string | null): string {
 const STATE_KEY = "roomscenePiece";
 
 export function pushSearchParam(name: string, value: string): void {
+  pushSearchParams({ [name]: value });
+}
+
+/** Vários parâmetros num passo só do histórico (null remove). */
+export function pushSearchParams(updates: Record<string, string | null>): void {
   window.history.pushState(
     { ...(window.history.state as object | null), [STATE_KEY]: true },
     "",
-    buildUrl(name, value),
+    buildUrl(updates),
   );
   window.dispatchEvent(new Event(URL_CHANGE_EVENT));
 }
@@ -59,6 +66,6 @@ export function clearSearchParam(name: string): void {
     window.history.back();
     return;
   }
-  window.history.replaceState(state, "", buildUrl(name, null));
+  window.history.replaceState(state, "", buildUrl({ [name]: null }));
   window.dispatchEvent(new Event(URL_CHANGE_EVENT));
 }

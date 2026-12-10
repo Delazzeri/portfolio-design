@@ -18,13 +18,13 @@ import {
 import type { Hotspot as HotspotData, Piece } from "@/types";
 import { hotspots, scene } from "@/data/hotspots";
 import { getPiece, getPieces, pieces } from "@/data/pieces";
-import { clockDisplay, echoDot, figurinesProp, phoneProp, toolsFrame, paperProp, tattooProp, tvProp, wardrobeProp } from "@/data/scene-extras";
+import { clockDisplay, echoDot, figurinesProp, guestbookProp, phoneProp, toolsFrame, paperProp, tattooProp, tvProp, wardrobeProp } from "@/data/scene-extras";
 import { tv } from "@/data/tv";
 import { useHour } from "@/lib/clock";
 import { phaseForHour } from "@/lib/daylight";
 import { CAMERA_IDLE, fitCamera } from "@/lib/camera";
 import { t } from "@/lib/text";
-import { clearSearchParam, pushSearchParam, useSearchParam } from "@/lib/url-state";
+import { clearSearchParam, pushSearchParam, pushSearchParams, useSearchParam } from "@/lib/url-state";
 import { PieceViewer } from "@/components/viewer/PieceViewer";
 import { PieceList } from "@/components/ui/PieceList";
 import { Ambience, roomTintColor, ZOOM_EXPOSURE } from "./Ambience";
@@ -38,7 +38,8 @@ import { SceneHints } from "./SceneHints";
 import { TypingHands } from "./TypingHands";
 import { WebcamOverlay } from "./WebcamOverlay";
 import { BoardView } from "./zoom/BoardView";
-import { CONTACT_CHANNELS, ContactView } from "./zoom/ContactView";
+import { AboutView } from "./zoom/AboutView";
+import { GuestbookView } from "./zoom/GuestbookView";
 import { Object3DView, preloadObject3D, type Object3DKind } from "./zoom/Object3DView";
 import { PickerBar } from "./zoom/PickerBar";
 import { PhoneView } from "./zoom/PhoneView";
@@ -53,6 +54,8 @@ import { TvScreen } from "./TvScreen";
 
 const PIECE_PARAM = "peca";
 const FOCUS_PARAM = "foco";
+/** Caderno de recados aberto a partir de uma peça: ?foco=recados&sobre=<slug>. */
+const ABOUT_PARAM = "sobre";
 const PARALLAX_MAX_PX = 6;
 /** Leve ampliação para o parallax não revelar as bordas da cena. */
 const PARALLAX_SCALE = 1.012;
@@ -65,7 +68,8 @@ const COLLECTION_NOUN = {
   board: "itens",
   screen: "projetos",
   desktop: "projetos",
-  contact: "canais",
+  about: "",
+  guestbook: "",
   frame: "imagens",
   mug: "estilos",
   cup: "modelos",
@@ -90,7 +94,9 @@ function readSelection(): Record<string, number> {
     return {};
   }
 }
-const CONTACT_ID = "monitor-direito";
+/** O botão "Contato" leva ao personagem ("Sobre mim", com o contato). */
+const ABOUT_ID = "sobre-mim";
+const GUESTBOOK_ID = "recados";
 
 /** Área de trabalho: pastas e imagens soltas (peças fora de pastas). */
 function desktopParts(h: HotspotData): { folders: DesktopFolderView[]; files: Piece[] } {
@@ -114,7 +120,8 @@ function hotspotTitle(h: HotspotData, lampOn: boolean): string {
   const piece = getPiece(h.pieceSlug);
   if (piece) return t(piece.title);
   if (h.action === "lamp") return lampOn ? "Apagar luminária" : "Acender luminária";
-  if (h.collection?.layout === "contact") return `${t(h.label)} · Contato`;
+  if (h.collection?.layout === "about") return `${t(h.label)} · Eduardo e contato`;
+  if (h.collection?.layout === "guestbook") return `Caderno de ${t(h.label).toLowerCase()} · deixe o seu`;
   if (h.collection?.layout === "pen") return `${t(h.label)} · caneta em 3D`;
   if (h.collection?.layout === "assistant") return `${t(h.label)} · pergunte sobre o Eduardo`;
   if (h.collection?.layout === "tv") return `${t(h.label)} · ${t(tv.title)}`;
@@ -126,7 +133,7 @@ function hotspotTitle(h: HotspotData, lampOn: boolean): string {
 }
 
 /** Telas dos monitores (não escurecem à noite). */
-const SCREEN_LAYOUTS = new Set(["screen", "desktop", "contact", "phone"]);
+const SCREEN_LAYOUTS = new Set(["screen", "desktop", "phone"]);
 
 const screenArts = hotspots.flatMap((h) =>
   h.art && (h.art.glow || (h.collection && SCREEN_LAYOUTS.has(h.collection.layout))) ? [h.art] : [],
@@ -142,6 +149,7 @@ const screenArts = hotspots.flatMap((h) =>
 export function RoomScene() {
   const openSlug = useSearchParam(PIECE_PARAM);
   const focusId = useSearchParam(FOCUS_PARAM);
+  const aboutSlug = useSearchParam(ABOUT_PARAM);
   const debug = useSearchParam("debug") === "1";
   const reduceMotion = useReducedMotion();
 
@@ -244,6 +252,11 @@ export function RoomScene() {
     pushSearchParam(PIECE_PARAM, slug);
   }, []);
   const close = useCallback(() => clearSearchParam(PIECE_PARAM), []);
+  /** Do visualizador para o caderno de recados, com a peça marcada. */
+  const commentOn = useCallback(
+    (slug: string) => pushSearchParams({ [PIECE_PARAM]: null, [FOCUS_PARAM]: GUESTBOOK_ID, [ABOUT_PARAM]: slug }),
+    [],
+  );
   const exitZoom = useCallback(() => clearSearchParam(FOCUS_PARAM), []);
 
   const activate = (h: HotspotData) => {
@@ -408,7 +421,7 @@ export function RoomScene() {
             {/* Objetos trocados (camadas por cima da arte): celular no lugar da mesa
                 digitalizadora, caixa de som no lugar do vaso, TV no lugar de dois quadros,
                 miniaturas das ferramentas no lugar da planta e do notebook */}
-            {[echoDot, phoneProp, toolsFrame, tvProp, figurinesProp, wardrobeProp, tattooProp, paperProp].map((prop) => (
+            {[echoDot, phoneProp, guestbookProp, toolsFrame, tvProp, figurinesProp, wardrobeProp, tattooProp, paperProp].map((prop) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={prop.src}
@@ -450,8 +463,9 @@ export function RoomScene() {
               {hotspots.map((h) => {
                 if (!h.art) return null;
                 const list = h.collection ? getPieces(h.collection.pieceSlugs) : getPieces(h.pieceSlug ? [h.pieceSlug] : []);
-                const contact = h.collection?.layout === "contact";
-                if (list.length === 0 && !contact) return null;
+                // Tela sem nada (monitor direito, por enquanto): ligada, só com o papel de parede.
+                const idle = h.art.kind === "screen" && !h.collection && !h.pieceSlug;
+                if (list.length === 0 && !idle) return null;
                 const images = h.collection
                   ? list.flatMap((p) => (p.images[0] ? [p.images[0]] : []))
                   : (list[0]?.images.slice(0, 1) ?? []);
@@ -462,7 +476,7 @@ export function RoomScene() {
                     images={images}
                     collection={Boolean(h.collection)}
                     stickers={h.collection?.layout === "board" ? list.filter((p) => p.images[0]).map((p) => Boolean(p.sticker)) : undefined}
-                    contactTabs={contact ? CONTACT_CHANNELS.map((c) => c.color) : undefined}
+                    idle={idle}
                     desktopIcons={
                       h.collection?.layout === "desktop"
                         ? (() => {
@@ -568,7 +582,6 @@ export function RoomScene() {
                       initialOpen={desktopOpen}
                     />
                   )}
-                  {focusHotspot.collection?.layout === "contact" && focusHotspot.art && <ContactView art={focusHotspot.art} />}
                   {/* Pessoa na frente da tela: fora de foco, por cima do projeto */}
                   {focusHotspot.art?.foreground && (
                     <ForegroundBlur
@@ -660,6 +673,14 @@ export function RoomScene() {
       {focusHotspot?.collection?.layout === "assistant" && !cameraMoving && (
         <AssistantView onActive={setAssistantActive} />
       )}
+      {/* Personagem: "Sobre mim" com o contato, ao lado da cena (como a assistente) */}
+      {focusHotspot?.collection?.layout === "about" && !cameraMoving && (
+        <AboutView onGuestbook={() => pushSearchParam(FOCUS_PARAM, GUESTBOOK_ID)} onClose={exitZoom} />
+      )}
+      {/* Caderno de recados aberto, por cima da cena (no celular, uma página por vez) */}
+      {focusHotspot?.collection?.layout === "guestbook" && !cameraMoving && (
+        <GuestbookView about={aboutSlug} onOpenPiece={open} onClose={exitZoom} keyboard={!modalPiece} />
+      )}
 
       {!debug && !focusHotspot && (
         <div className="absolute right-3 bottom-3 z-30 flex gap-2">
@@ -669,7 +690,7 @@ export function RoomScene() {
             onClick={() => {
               rawX.set(0);
               rawY.set(0);
-              pushSearchParam(FOCUS_PARAM, CONTACT_ID);
+              pushSearchParam(FOCUS_PARAM, ABOUT_ID);
             }}
             className="scene-btn font-pixel"
           >
@@ -705,6 +726,7 @@ export function RoomScene() {
             piece={modalPiece}
             delay={modalDelay}
             onClose={close}
+            onComment={() => commentOn(modalPiece.slug)}
           />
         )}
       </AnimatePresence>

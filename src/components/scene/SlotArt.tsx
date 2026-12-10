@@ -5,7 +5,6 @@ import type { HotspotArt, PieceImage } from "@/types";
 import { boardLayout, stickerLayout } from "@/lib/board-layout";
 import { ART_PIXEL } from "@/data/scene-extras";
 import { dominantColor } from "@/lib/dominant-color";
-import { BAR_H, BROWSER_COLORS, PAGE_TOP, TAB_H } from "@/lib/browser-layout";
 import {
   DESKTOP_COLORS,
   ICON_H,
@@ -29,8 +28,8 @@ type SlotArtProps = {
   index?: number;
   /** Área de trabalho: um item por ícone (null = pasta, imagem = arquivo solto). */
   desktopIcons?: (PieceImage | null)[];
-  /** Contato: navegador com uma aba por canal (cores das abas). */
-  contactTabs?: string[];
+  /** Tela ligada sem peça: só o papel de parede. */
+  idle?: boolean;
   /** Mural: quais imagens são adesivos (recortados, espalhados nos vãos), na ordem de `images`. */
   stickers?: boolean[];
   /** Com zoom: desenha com pixels menores (mais nítido). */
@@ -214,47 +213,14 @@ function drawPhone(ctx: CanvasRenderingContext2D, w: number, h: number, img: HTM
   drawScreenGlow(ctx, w, h);
 }
 
-/** Miniatura do contato (mesma geometria da ContactView): abas, endereço e um cartão à direita. */
-function drawContact(ctx: CanvasRenderingContext2D, w: number, h: number, tabs: string[], u: number) {
-  const tabH = Math.round(TAB_H * h);
-  const barH = Math.round(BAR_H * h);
-  const top = Math.round(PAGE_TOP * h);
-  ctx.fillStyle = BROWSER_COLORS.tabStrip;
-  ctx.fillRect(0, 0, w, tabH);
-  const tw = Math.min(Math.round(w * 0.18), Math.round((w - 4 * u) / Math.max(1, tabs.length)));
-  tabs.forEach((color, i) => {
-    const x = 2 * u + i * (tw + u);
-    ctx.fillStyle = i === 0 ? BROWSER_COLORS.tabActive : BROWSER_COLORS.tab;
-    ctx.fillRect(x, Math.round(tabH * 0.22), tw, tabH - Math.round(tabH * 0.22));
-    ctx.fillStyle = color;
-    ctx.fillRect(x + u, Math.round(tabH * 0.5), u, u);
-  });
-  ctx.fillStyle = BROWSER_COLORS.toolbar;
-  ctx.fillRect(0, tabH, w, barH);
-  ctx.fillStyle = BROWSER_COLORS.address;
-  ctx.fillRect(Math.round(w * 0.12), tabH + Math.round(barH * 0.15), Math.round(w * 0.6), Math.round(barH * 0.7));
-  // Página: faixa da cor do canal e o cartão à direita.
-  ctx.fillStyle = "#eeebe3";
-  ctx.fillRect(0, top, w, h - top);
-  ctx.fillStyle = tabs[0] ?? "#3a78c2";
-  ctx.fillRect(0, top, w, Math.round((h - top) * 0.14));
-  const cx = Math.round(w * 0.44);
-  const cy = top + Math.round((h - top) * 0.08);
-  const cw = Math.round(w * 0.52);
-  const chh = Math.round((h - top) * 0.86);
-  ctx.fillStyle = "#1c1f26";
-  ctx.fillRect(cx, cy, cw, chh);
-  ctx.fillStyle = "#fbfaf6";
-  ctx.fillRect(cx + 1, cy + 1, cw - 2, chh - 2);
-  ctx.fillStyle = tabs[0] ?? "#3a78c2";
-  ctx.fillRect(cx + 2 * u, cy + 2 * u, 4 * u, 4 * u);
-  ctx.fillStyle = "#1c1f26";
-  ctx.fillRect(cx + 8 * u, cy + 3 * u, Math.round(cw * 0.4), u);
-  ctx.fillStyle = "#9aa0aa";
-  ctx.fillRect(cx + 2 * u, cy + 8 * u, Math.round(cw * 0.7), u);
-  ctx.fillRect(cx + 2 * u, cy + 10 * u, Math.round(cw * 0.5), u);
-  ctx.fillStyle = tabs[0] ?? "#3a78c2";
-  ctx.fillRect(cx + 2 * u, cy + chh - 6 * u, Math.round(cw * 0.45), 3 * u);
+/** Tela ligada sem nada (monitor direito, por enquanto): só o papel de parede da área de trabalho. */
+function drawIdle(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, DESKTOP_COLORS.wallpaperTop);
+  g.addColorStop(0.58, DESKTOP_COLORS.wallpaperMid);
+  g.addColorStop(1, DESKTOP_COLORS.wallpaperBottom);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
   drawScreenGlow(ctx, w, h);
 }
 
@@ -530,7 +496,7 @@ function drawPapers(ctx: CanvasRenderingContext2D, w: number, h: number, imgs: H
  * resolução, ampliada com `image-rendering: pixelated` para combinar com a
  * pixel art. A máscara recorta o que está na frente (ex.: a cabeça).
  */
-export function SlotArt({ art, images, collection, index = 0, desktopIcons, contactTabs, stickers, detail, sceneWidth, sceneHeight }: SlotArtProps) {
+export function SlotArt({ art, images, collection, index = 0, desktopIcons, idle, stickers, detail, sceneWidth, sceneHeight }: SlotArtProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const zoomCanvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
@@ -545,7 +511,6 @@ export function SlotArt({ art, images, collection, index = 0, desktopIcons, cont
   const ch = Math.max(8, Math.round((((art.rect.height / 100) * sceneHeight) / pixel) * (plane ? PLANE_SCALE.y : 1)));
   const srcKey = images.map((im) => im.thumb ?? im.src).join("|");
   /** Ícones da área de trabalho ("" = pasta). */
-  const tabsKey = contactTabs ? contactTabs.join("|") : null;
   const desktopKey = desktopIcons ? desktopIcons.map((im) => (im ? (im.thumb ?? im.src) : "")).join("|") : null;
   const stickerKey = stickers ? stickers.map((v) => (v ? 1 : 0)).join("") : "";
 
@@ -562,12 +527,12 @@ export function SlotArt({ art, images, collection, index = 0, desktopIcons, cont
         const canvas = canvasRef.current;
         const ctx = canvas?.getContext("2d");
         const imgs = loaded.filter((im): im is HTMLImageElement => im !== null);
-        if (cancelled || !canvas || !ctx || (!icons && !tabsKey && imgs.length === 0)) return;
+        if (cancelled || !canvas || !ctx || (!icons && !idle && imgs.length === 0)) return;
         ctx.clearRect(0, 0, cw, ch);
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
         if (icons) drawDesktop(ctx, cw, ch, loaded, u);
-        else if (tabsKey) drawContact(ctx, cw, ch, tabsKey.split("|"), u);
+        else if (idle) drawIdle(ctx, cw, ch);
         else if (art.kind === "frame" && art.quad) drawFrameFill(ctx, cw, ch, imgs[Math.min(index, imgs.length - 1)], art.quad);
         else if (art.kind === "frame") drawFrame(ctx, cw, ch, imgs[Math.min(index, imgs.length - 1)], u);
         else if (art.kind === "cup" && base) {
@@ -594,7 +559,7 @@ export function SlotArt({ art, images, collection, index = 0, desktopIcons, cont
     return () => {
       cancelled = true;
     };
-  }, [art, srcKey, desktopKey, tabsKey, stickerKey, collection, index, cw, ch, u]);
+  }, [art, srcKey, desktopKey, idle, stickerKey, collection, index, cw, ch, u]);
 
   const layer = (mask: string): CSSProperties => ({
     left: `${art.rect.left}%`,

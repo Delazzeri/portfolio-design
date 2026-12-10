@@ -113,7 +113,8 @@ export type HotspotArt = {
  * - board: papéis presos no mural
  * - screen: tela do computador, um projeto por vez em tela cheia
  * - desktop: área de trabalho com pastas, imagens e janelas
- * - contact: contato num navegador (abas LinkedIn, Instagram, E-mail, WhatsApp); sem peças
+ * - about: o personagem (o Eduardo): painel "Sobre mim" com o contato; sem peças
+ * - guestbook: caderno de recados (visitantes escrevem, o Eduardo aprova); sem peças
  * - frame: quadro com setas para trocar a imagem (a escolhida fica no quadro)
  * - mug: caneca com setas para trocar o estilo (o escolhido fica na caneca)
  * - cup: copo ECO (copo d'água da mesa), como a caneca; setas só com modelos importados
@@ -125,7 +126,7 @@ export type HotspotArt = {
  * - tv: televisão com um vídeo do YouTube (src/data/tv.ts); sem peças
  */
 export type HotspotCollection = {
-  layout: "shelf" | "board" | "screen" | "desktop" | "contact" | "frame" | "mug" | "cup" | "cover" | "pen" | "phone" | "assistant" | "papers" | "tv" | "wardrobe";
+  layout: "shelf" | "board" | "screen" | "desktop" | "about" | "guestbook" | "frame" | "mug" | "cup" | "cover" | "pen" | "phone" | "assistant" | "papers" | "tv" | "wardrobe";
   /** Nome do grupo (ex.: "Identidade visual"), mostrado na tela e na lista. */
   title?: LocalizedText;
   /** Todas as peças do objeto (no desktop: das pastas e soltas). */
@@ -157,4 +158,15 @@ export type Hotspot = {
   art?: HotspotArt; // onde a peça aparece na cena (opcional)
   /** Só para ver (quadro com informações): a peça aparece, mas não é clicável. */
   displayOnly?: boolean;
+};
+
+/** Recado publicado no caderno (src/data/recados.ts; chega por e-mail pela rota /api/recados). */
+export type GuestbookEntry = {
+  id: string;
+  name: string;
+  message: string;
+  /** Peça sobre a qual é o recado (null = o portfólio em geral). */
+  pieceSlug: string | null;
+  /** Dia do recado, "AAAA-MM-DD". */
+  createdAt: string;
 };

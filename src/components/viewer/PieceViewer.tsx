@@ -16,9 +16,11 @@ type PieceViewerProps = {
   initialIndex?: number;
   /** Atraso (s) para o zoom da câmera aparecer antes do modal. */
   delay?: number;
+  /** Deixar um recado sobre a peça (abre o caderno de recados com ela marcada). */
+  onComment?: () => void;
 };
 
-export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0 }: PieceViewerProps) {
+export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0, onComment }: PieceViewerProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -149,6 +151,12 @@ export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0 }: Pie
             <a href={pdf} target="_blank" rel="noopener noreferrer" className="scene-btn font-pixel self-start no-underline">
               Abrir em nova aba ↗
             </a>
+          )}
+
+          {onComment && (
+            <button type="button" onClick={onComment} className="font-pixel cursor-pointer self-start text-left text-base leading-tight text-white/70 underline decoration-white/30 underline-offset-4 hover:text-(--accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)">
+              Deixar um recado sobre esta peça →
+            </button>
           )}
 
           <p className="mt-auto hidden text-xs leading-relaxed text-white/40 md:block">

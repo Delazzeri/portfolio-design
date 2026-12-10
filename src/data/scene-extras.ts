@@ -92,6 +92,16 @@ export const phoneProp = {
 };
 
 /**
+ * Caderno de RECADOS deitado na mesa, entre o celular e o copo: capa mostarda,
+ * espiral, etiqueta e marcadores (scripts/make-guestbook.mjs). A imagem-base não
+ * é alterada.
+ */
+export const guestbookProp = {
+  rect: { left: 75, top: 59.635, width: 7.994, height: 6.771 },
+  src: "/scene/guestbook.png",
+};
+
+/**
  * Caixa de som inteligente esférica (estilo Echo Dot 5ª geração, sem logo) no
  * lugar do vaso com gravetos da arte: camada com o fundo refeito e a esfera
  * desenhada (scripts/make-echo.mjs). A imagem-base não é alterada.

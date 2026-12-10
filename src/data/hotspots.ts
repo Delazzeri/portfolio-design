@@ -127,17 +127,15 @@ export const hotspots: Hotspot[] = [
   {
     id: "monitor-direito",
     pieceSlug: null,
-    collection: {
-      layout: "contact",
-      title: { pt: "Contato" },
-      pieceSlugs: [],
-    },
+    // Vazio por enquanto (pedido do Eduardo, 2026-12-10): tela ligada só com o
+    // papel de parede, sem clique. O contato foi para o "Sobre mim" (personagem).
     label: { pt: "Monitor direito", en: "Right monitor" },
     rect: { left: 54.0, top: 32.9, width: 19.1, height: 20.8 },
     art: {
       kind: "screen",
       rect: { left: 54.58, top: 33.81, width: 18.02, height: 18.92 },
       mask: "/scene/masks/screen-r.png",
+      glow: true,
       zoomMask: "/scene/masks/screen-r-zoom.png",
       // Gerado por scripts/measure-foreground.mjs.
       foreground: {
@@ -218,6 +216,15 @@ export const hotspots: Hotspot[] = [
     },
   },
   {
+    id: "sobre-mim",
+    pieceSlug: null,
+    // O personagem é o Eduardo: zoom + painel "Sobre mim" com o contato
+    // (zoom/AboutView). Vem antes da tatuagem: o antebraço fica por cima.
+    collection: { layout: "about", pieceSlugs: [] },
+    label: { pt: "Sobre mim", en: "About me" },
+    rect: { left: 53.05, top: 35.2, width: 14.8, height: 37 },
+  },
+  {
     id: "tatuagem",
     // Antebraço do personagem com a tatuagem (camada tattoo.png, scripts/make-tattoo.mjs).
     pieceSlug: groupSlugs.tatuagem[0] ?? null,
@@ -295,5 +302,14 @@ export const hotspots: Hotspot[] = [
         [0.323, 0.971],
       ],
     },
+  },
+  {
+    id: "recados",
+    pieceSlug: null,
+    // Caderno de recados na mesa (camada guestbook.png, scripts/make-guestbook.mjs):
+    // zoom + caderno aberto (zoom/GuestbookView); recados em /api/recados.
+    collection: { layout: "guestbook", pieceSlugs: [] },
+    label: { pt: "Recados", en: "Guestbook" },
+    rect: { left: 76.017, top: 60.807, width: 6.25, height: 4.948 },
   },
 ];

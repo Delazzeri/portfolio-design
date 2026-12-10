@@ -4,7 +4,8 @@ import { INSTAGRAM_URL, LINKEDIN_URL, contactProfile } from "@/data/contact";
 /**
  * Instruções e base de conhecimento da assistente (só no servidor).
  * Monta um texto com o que está preenchido em `about.ts` e `contact.ts`.
- * E-mail e telefone não entram: a assistente indica a tela de Contato.
+ * E-mail e telefone não entram: a assistente indica o botão Contato (que leva ao
+ * "Sobre mim" do personagem, com o contato).
  */
 export function assistantInstructions(): string {
   const facts: string[] = [
