@@ -819,6 +819,16 @@ section:has([data-hotspot]:hover) .hint-sparkle {
   color: #fff;
 }
 
+/* Sites (monitor direito): o que o Eduardo fez em cada site. */
+.site-role {
+  padding: 1px 6px 2px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.08);
+  color: rgb(255 255 255 / 0.9);
+  font-size: clamp(11px, 1.1vw, 15px);
+  line-height: 1.1;
+}
+
 /* "Sobre mim" no personagem (zoom/AboutView): painel ao lado da cena, como a assistente. */
 .about-panel {
   position: absolute;

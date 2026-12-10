@@ -35,6 +35,8 @@ export type Piece = {
   wip?: PieceWip;
   /** Adesivo (recortado, com fundo transparente): espalhado pelo mural, sem papel. */
   sticker?: boolean;
+  /** Site publicado (monitor direito): `images` = a página inteira em blocos, de cima para baixo. */
+  site?: { url: string };
 };
 
 /**
@@ -124,9 +126,10 @@ export type HotspotArt = {
  * - assistant: caixa de som com IA; o visitante pergunta sobre o Eduardo; sem peças
  * - papers: papéis presos na lateral da mesa (rascunhos), um por papel
  * - tv: televisão com um vídeo do YouTube (src/data/tv.ts); sem peças
+ * - browser: navegador com uma aba por site (peças com `site`); a página rola sozinha
  */
 export type HotspotCollection = {
-  layout: "shelf" | "board" | "screen" | "desktop" | "about" | "guestbook" | "frame" | "mug" | "cup" | "cover" | "pen" | "phone" | "assistant" | "papers" | "tv" | "wardrobe";
+  layout: "shelf" | "board" | "screen" | "desktop" | "about" | "guestbook" | "frame" | "mug" | "cup" | "cover" | "pen" | "phone" | "assistant" | "papers" | "tv" | "wardrobe" | "browser";
   /** Nome do grupo (ex.: "Identidade visual"), mostrado na tela e na lista. */
   title?: LocalizedText;
   /** Todas as peças do objeto (no desktop: das pastas e soltas). */

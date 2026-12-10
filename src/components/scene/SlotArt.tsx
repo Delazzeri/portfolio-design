@@ -5,6 +5,7 @@ import type { HotspotArt, PieceImage } from "@/types";
 import { boardLayout, stickerLayout } from "@/lib/board-layout";
 import { ART_PIXEL } from "@/data/scene-extras";
 import { dominantColor } from "@/lib/dominant-color";
+import { BAR_H, BROWSER_COLORS, FAVICON_COLORS, TAB_H } from "@/lib/browser-layout";
 import {
   DESKTOP_COLORS,
   ICON_H,
@@ -30,6 +31,8 @@ type SlotArtProps = {
   desktopIcons?: (PieceImage | null)[];
   /** Tela ligada sem peça: só o papel de parede. */
   idle?: boolean;
+  /** Navegador com uma aba por imagem (sites): mostra o topo da página `index`. */
+  browser?: boolean;
   /** Mural: quais imagens são adesivos (recortados, espalhados nos vãos), na ordem de `images`. */
   stickers?: boolean[];
   /** Com zoom: desenha com pixels menores (mais nítido). */
@@ -221,6 +224,44 @@ function drawIdle(ctx: CanvasRenderingContext2D, w: number, h: number) {
   g.addColorStop(1, DESKTOP_COLORS.wallpaperBottom);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
+  drawScreenGlow(ctx, w, h);
+}
+
+/**
+ * Navegador (sites do monitor direito; mesma geometria da SitesView): abas,
+ * barra de endereço e o topo da página do site `index`, na largura da tela.
+ */
+function drawBrowser(ctx: CanvasRenderingContext2D, w: number, h: number, pages: HTMLImageElement[], index: number, u: number) {
+  const tabH = Math.max(2 * u, Math.round(h * TAB_H));
+  const barH = Math.max(2 * u, Math.round(h * BAR_H));
+  ctx.fillStyle = BROWSER_COLORS.tabStrip;
+  ctx.fillRect(0, 0, w, tabH);
+  const tabW = Math.max(4 * u, Math.min(Math.round(w * 0.2), Math.floor((w - 2 * u) / Math.max(1, pages.length))));
+  pages.forEach((_, i) => {
+    const x = u + i * tabW;
+    ctx.fillStyle = i === index ? BROWSER_COLORS.tabActive : BROWSER_COLORS.tab;
+    ctx.fillRect(x, Math.round(tabH * 0.25), tabW - u, tabH - Math.round(tabH * 0.25));
+    ctx.fillStyle = FAVICON_COLORS[i % FAVICON_COLORS.length];
+    ctx.fillRect(x + u, Math.round(tabH * 0.45), u, u);
+  });
+  ctx.fillStyle = BROWSER_COLORS.toolbar;
+  ctx.fillRect(0, tabH, w, barH);
+  ctx.fillStyle = BROWSER_COLORS.address;
+  ctx.fillRect(Math.round(w * 0.12), tabH + Math.round(barH * 0.2), Math.round(w * 0.8), barH - 2 * Math.round(barH * 0.2));
+  const top = tabH + barH;
+  ctx.fillStyle = BROWSER_COLORS.page;
+  ctx.fillRect(0, top, w, h - top);
+  const img = pages[index];
+  if (img) {
+    const iw = img.naturalWidth || img.width || 1;
+    const ih = img.naturalHeight || img.height || 1;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, top, w, h - top);
+    ctx.clip();
+    ctx.drawImage(img, 0, top, w, Math.round((ih * w) / iw));
+    ctx.restore();
+  }
   drawScreenGlow(ctx, w, h);
 }
 
@@ -496,7 +537,7 @@ function drawPapers(ctx: CanvasRenderingContext2D, w: number, h: number, imgs: H
  * resolução, ampliada com `image-rendering: pixelated` para combinar com a
  * pixel art. A máscara recorta o que está na frente (ex.: a cabeça).
  */
-export function SlotArt({ art, images, collection, index = 0, desktopIcons, idle, stickers, detail, sceneWidth, sceneHeight }: SlotArtProps) {
+export function SlotArt({ art, images, collection, index = 0, desktopIcons, idle, browser, stickers, detail, sceneWidth, sceneHeight }: SlotArtProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const zoomCanvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
@@ -533,6 +574,7 @@ export function SlotArt({ art, images, collection, index = 0, desktopIcons, idle
         ctx.imageSmoothingQuality = "high";
         if (icons) drawDesktop(ctx, cw, ch, loaded, u);
         else if (idle) drawIdle(ctx, cw, ch);
+        else if (browser) drawBrowser(ctx, cw, ch, imgs, Math.min(index, imgs.length - 1), u);
         else if (art.kind === "frame" && art.quad) drawFrameFill(ctx, cw, ch, imgs[Math.min(index, imgs.length - 1)], art.quad);
         else if (art.kind === "frame") drawFrame(ctx, cw, ch, imgs[Math.min(index, imgs.length - 1)], u);
         else if (art.kind === "cup" && base) {
@@ -559,7 +601,7 @@ export function SlotArt({ art, images, collection, index = 0, desktopIcons, idle
     return () => {
       cancelled = true;
     };
-  }, [art, srcKey, desktopKey, idle, stickerKey, collection, index, cw, ch, u]);
+  }, [art, srcKey, desktopKey, idle, browser, stickerKey, collection, index, cw, ch, u]);
 
   const layer = (mask: string): CSSProperties => ({
     left: `${art.rect.left}%`,

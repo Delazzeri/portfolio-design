@@ -1,5 +1,6 @@
 import type { DesktopFolder, Piece, PieceCategory, PieceImage, PieceSpine } from "@/types";
 import catalog from "./catalog.json";
+import { SITE_DESCRIPTION, SITE_LINKS } from "./sites";
 
 /**
  * Catálogo de peças.
@@ -232,7 +233,19 @@ const mobile: Piece[] = [
   placeholder({ slug: "mobile-exemplo-2", title: "Peça mobile de exemplo 2", category: "ui", count: 3, width: 390, height: 844 }),
 ];
 
-export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...roupas, ...tatuagem, ...telas, ...objetos, ...canecas, ...canetas, ...copos, ...mobile];
+/**
+ * Sites que o Eduardo desenhou e desenvolveu (monitor direito). `images` = a
+ * página inteira em blocos (art-source/pecas/sites, import "sites"); link e
+ * descrição em sites.ts. Sem link, o site fica de fora.
+ */
+const sites: Piece[] = catalog.sites.flatMap((e) => {
+  const url = SITE_LINKS[e.slug];
+  if (!url) return [];
+  const piece = fromCatalog(e, "ui", "Página do site");
+  return [{ ...piece, description: piece.description ?? SITE_DESCRIPTION, site: { url } }];
+});
+
+export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...roupas, ...tatuagem, ...telas, ...sites, ...objetos, ...canecas, ...canetas, ...copos, ...mobile];
 
 const bySlug = new Map(pieces.map((piece) => [piece.slug, piece]));
 
@@ -254,6 +267,7 @@ export const groupSlugs = {
   canetas: canetas.map((p) => p.slug),
   copos: copos.map((p) => p.slug),
   agendas: objetos.map((p) => p.slug),
+  sites: sites.map((p) => p.slug),
 };
 
 export function getPieces(slugs: string[]): Piece[] {

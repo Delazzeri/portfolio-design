@@ -24,7 +24,7 @@ import { useHour } from "@/lib/clock";
 import { phaseForHour } from "@/lib/daylight";
 import { CAMERA_IDLE, fitCamera } from "@/lib/camera";
 import { t } from "@/lib/text";
-import { clearSearchParam, pushSearchParam, pushSearchParams, useSearchParam } from "@/lib/url-state";
+import { clearSearchParam, pushSearchParam, pushSearchParams, replaceSearchParams, useSearchParam } from "@/lib/url-state";
 import { PieceViewer } from "@/components/viewer/PieceViewer";
 import { PieceList } from "@/components/ui/PieceList";
 import { Ambience, roomTintColor, ZOOM_EXPOSURE } from "./Ambience";
@@ -46,6 +46,7 @@ import { PhoneView } from "./zoom/PhoneView";
 import { AssistantView } from "./zoom/AssistantView";
 import { DesktopView, type DesktopFolderView } from "./zoom/DesktopView";
 import { ScreenView } from "./zoom/ScreenView";
+import { SiteInfo, SitesView } from "./zoom/SitesView";
 import { ShelfView } from "./zoom/ShelfView";
 import { PapersView } from "./zoom/PapersView";
 import { WardrobeView } from "./zoom/WardrobeView";
@@ -80,6 +81,7 @@ const COLLECTION_NOUN = {
   papers: "rascunhos",
   tv: "",
   wardrobe: "roupas",
+  browser: "projetos",
 } as const;
 
 /** Escolhas do visitante (imagem do quadro, estilo da caneca, aba…), lembradas neste navegador. */
@@ -133,7 +135,7 @@ function hotspotTitle(h: HotspotData, lampOn: boolean): string {
 }
 
 /** Telas dos monitores (não escurecem à noite). */
-const SCREEN_LAYOUTS = new Set(["screen", "desktop", "phone"]);
+const SCREEN_LAYOUTS = new Set(["screen", "desktop", "phone", "browser"]);
 
 const screenArts = hotspots.flatMap((h) =>
   h.art && (h.art.glow || (h.collection && SCREEN_LAYOUTS.has(h.collection.layout))) ? [h.art] : [],
@@ -161,7 +163,8 @@ export function RoomScene() {
   const zoomed = cameraHotspot !== null;
   const cameraKey = `${camera.scale}|${camera.x}|${camera.y}`;
 
-  const modalPiece = openPiece;
+  // Site: a página rola no monitor, sem o visualizador (ver o efeito abaixo).
+  const modalPiece = openPiece?.site ? null : openPiece;
   /** Projeto mostrado em cada tela (por id do hotspot). */
   const [screenIndex, setScreenIndex] = useState<Record<string, number>>(readSelection);
   useEffect(() => {
@@ -243,6 +246,14 @@ export function RoomScene() {
   };
 
   const open = useCallback((slug: string) => {
+    // Site: zoom no monitor com a aba dele (a página rola na tela, sem o visualizador).
+    const siteHotspot = getPiece(slug)?.site ? hotspotForPiece(slug) : null;
+    if (siteHotspot?.collection) {
+      const i = siteHotspot.collection.pieceSlugs.indexOf(slug);
+      setScreenIndex((prev) => ({ ...prev, [siteHotspot.id]: i }));
+      pushSearchParams({ [PIECE_PARAM]: null, [FOCUS_PARAM]: siteHotspot.id });
+      return;
+    }
     // Livro com PDF no celular: PDF embutido funciona mal, abre em nova aba.
     const pdf = getPiece(slug)?.pdf;
     if (pdf && window.matchMedia("(pointer: coarse)").matches) {
@@ -250,7 +261,7 @@ export function RoomScene() {
       return;
     }
     pushSearchParam(PIECE_PARAM, slug);
-  }, []);
+  }, [setScreenIndex]);
   const close = useCallback(() => clearSearchParam(PIECE_PARAM), []);
   /** Do visualizador para o caderno de recados, com a peça marcada. */
   const commentOn = useCallback(
@@ -258,6 +269,23 @@ export function RoomScene() {
     [],
   );
   const exitZoom = useCallback(() => clearSearchParam(FOCUS_PARAM), []);
+
+  // Link direto para um site (?peca=site-…): vira o zoom no monitor com a aba dele.
+  // A aba é escolhida durante a renderização; a URL é trocada no efeito.
+  const openSiteSlug = openPiece?.site ? openPiece.slug : null;
+  const [siteLink, setSiteLink] = useState<string | null>(null);
+  if (openSiteSlug !== siteLink) {
+    setSiteLink(openSiteSlug);
+    const h = openSiteSlug ? hotspotForPiece(openSiteSlug) : null;
+    if (openSiteSlug && h?.collection) {
+      const i = h.collection.pieceSlugs.indexOf(openSiteSlug);
+      setScreenIndex((prev) => ({ ...prev, [h.id]: i }));
+    }
+  }
+  useEffect(() => {
+    const h = openSiteSlug ? hotspotForPiece(openSiteSlug) : null;
+    if (h) replaceSearchParams({ [PIECE_PARAM]: null, [FOCUS_PARAM]: h.id });
+  }, [openSiteSlug]);
 
   const activate = (h: HotspotData) => {
     rawX.set(0);
@@ -477,6 +505,7 @@ export function RoomScene() {
                     collection={Boolean(h.collection)}
                     stickers={h.collection?.layout === "board" ? list.filter((p) => p.images[0]).map((p) => Boolean(p.sticker)) : undefined}
                     idle={idle}
+                    browser={h.collection?.layout === "browser"}
                     desktopIcons={
                       h.collection?.layout === "desktop"
                         ? (() => {
@@ -570,6 +599,14 @@ export function RoomScene() {
                       onExpand={open}
                       keyboard={!modalPiece}
                       controls={focusHotspot.id === "monitor-direito" ? "right" : "left"}
+                    />
+                  )}
+                  {focusHotspot.collection?.layout === "browser" && focusHotspot.art && (
+                    <SitesView
+                      art={focusHotspot.art}
+                      sites={getPieces(focusHotspot.collection.pieceSlugs)}
+                      index={(screenIndex[focusHotspot.id] ?? 0) % Math.max(1, focusHotspot.collection.pieceSlugs.length)}
+                      onIndex={(i) => setScreenIndex((prev) => ({ ...prev, [focusHotspot.id]: i }))}
                     />
                   )}
                   {focusHotspot.collection?.layout === "desktop" && focusHotspot.art && (
@@ -672,6 +709,16 @@ export function RoomScene() {
           a cena é baixa demais, o painel vira uma folha embaixo) */}
       {focusHotspot?.collection?.layout === "assistant" && !cameraMoving && (
         <AssistantView onActive={setAssistantActive} />
+      )}
+      {/* Sites: nome, o que o Eduardo fez, setas e o link (fora da cena: no celular fica embaixo dela) */}
+      {focusHotspot?.collection?.layout === "browser" && !cameraMoving && (
+        <SiteInfo
+          sites={getPieces(focusHotspot.collection.pieceSlugs)}
+          index={(screenIndex[focusHotspot.id] ?? 0) % Math.max(1, focusHotspot.collection.pieceSlugs.length)}
+          onIndex={(i) => setScreenIndex((prev) => ({ ...prev, [focusHotspot.id]: i }))}
+          onComment={commentOn}
+          keyboard={!modalPiece}
+        />
       )}
       {/* Personagem: "Sobre mim" com o contato, ao lado da cena (como a assistente) */}
       {focusHotspot?.collection?.layout === "about" && !cameraMoving && (

@@ -55,6 +55,12 @@ export function pushSearchParams(updates: Record<string, string | null>): void {
   window.dispatchEvent(new Event(URL_CHANGE_EVENT));
 }
 
+/** Troca parâmetros sem criar um passo no histórico (null remove). */
+export function replaceSearchParams(updates: Record<string, string | null>): void {
+  window.history.replaceState(window.history.state, "", buildUrl(updates));
+  window.dispatchEvent(new Event(URL_CHANGE_EVENT));
+}
+
 /**
  * Remove o parâmetro. Se a entrada atual foi criada por `pushSearchParam`,
  * volta no histórico (assim o botão "voltar" não reabre a peça); se a página

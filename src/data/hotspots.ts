@@ -127,9 +127,10 @@ export const hotspots: Hotspot[] = [
   {
     id: "monitor-direito",
     pieceSlug: null,
-    // Vazio por enquanto (pedido do Eduardo, 2026-12-10): tela ligada só com o
-    // papel de parede, sem clique. O contato foi para o "Sobre mim" (personagem).
-    label: { pt: "Monitor direito", en: "Right monitor" },
+    // Sites que o Eduardo desenhou e desenvolveu (pedido dele, 2026-12-10):
+    // navegador com uma aba por site; no zoom a página rola sozinha.
+    collection: { layout: "browser", pieceSlugs: groupSlugs.sites },
+    label: { pt: "Sites", en: "Websites" },
     rect: { left: 54.0, top: 32.9, width: 19.1, height: 20.8 },
     art: {
       kind: "screen",

@@ -12,7 +12,8 @@ Os objetos da cena são **clicáveis** e representam peças reais do portfólio:
 - Televisão na parede (no lugar dos quadros da esquerda) → um vídeo do YouTube passando sem som
 - Livros na estante → projetos editoriais, brand books, cases com várias páginas
 - Guarda-roupa (estante baixa da esquerda) → roupas criadas pelo Eduardo, penduradas em cabides
-- Monitor esquerdo → projetos principais (identidade visual, UI, carrosséis, sites); o direito está vazio por enquanto
+- Monitor esquerdo → projetos principais (identidade visual, UI, carrosséis)
+- Monitor direito → sites que o Eduardo desenhou e desenvolveu, num navegador com uma aba por site
 - Mural de cortiça → artes impressas e adesivos
 - Papéis presos na lateral da mesa → rascunhos (processo)
 - Braço do personagem (o próprio Eduardo) → tatuagem do braço fechado, desenho montado por ele
@@ -57,6 +58,7 @@ src/
       zoom/AboutView.tsx      # personagem: "Sobre mim" + contato (LinkedIn, Instagram, e-mail, WhatsApp)
       zoom/GuestbookView.tsx  # caderno de recados aberto: folhear e escrever
       zoom/WipViews.tsx       # projetos em andamento: página rolando, livro, galeria
+      zoom/SitesView.tsx      # monitor direito: navegador com os sites (abas, página rolando) + painel
       zoom/PickerBar.tsx      # setas do quadro e da caneca (troca imagem/estilo)
       zoom/Object3DView.tsx   # caneta, caneca, copo e agenda em 3D (three.js)
       zoom/PhoneView.tsx      # tela do celular: peça mobile rolando
@@ -78,6 +80,7 @@ src/
     pieces.ts                 # catálogo de peças
     hotspots.ts               # posição de cada hotspot na cena
     tv.ts                     # link, título e descrição do vídeo da TV
+    sites.ts                  # link de cada site do monitor direito e o que o Eduardo fez
     wardrobe.json             # caixa de cada roupa do guarda-roupa (gerado por make-wardrobe.mjs)
   types/
     index.ts
@@ -136,7 +139,8 @@ export type HotspotArt = {
 
 `PieceImage` também aceita `thumb?: string` (miniatura usada na lista e na cena; cai para `src`).
 `Piece` aceita `spine?: { color, textColor?, image?, thickness?, height? }` para a lombada do livro na estante (o import não usa mais `lombada.png`: o Eduardo preferiu as lombadas desenhadas pelo código) e `sticker?: true` (adesivo do mural).
-Layouts de coleção também: `about` (personagem, "Sobre mim"; sem peças nem `art`), `guestbook` (caderno de recados; sem peças nem `art`), `papers` (rascunhos; `art.kind: "papers"` com `art.papers` = cantos de cada papel) e `tv` (`art.kind: "tv"`, só marca a tela para a luz) e `wardrobe` (guarda-roupa; sem `art`).
+`Piece` aceita `site?: { url }` (site publicado, monitor direito; `images` = a página inteira em blocos).
+Layouts de coleção também: `browser` (monitor direito, sites; uma aba por peça com `site`), `about` (personagem, "Sobre mim"; sem peças nem `art`), `guestbook` (caderno de recados; sem peças nem `art`), `papers` (rascunhos; `art.kind: "papers"` com `art.papers` = cantos de cada papel) e `tv` (`art.kind: "tv"`, só marca a tela para a luz) e `wardrobe` (guarda-roupa; sem `art`).
 
 Regra: **todas as coordenadas são em porcentagem** da imagem-base, nunca em pixels, para escalar com a cena em qualquer tela.
 
@@ -211,7 +215,7 @@ Regra: **todas as coordenadas são em porcentagem** da imagem-base, nunca em pix
 - Fora do zoom, `SlotArt` desenha uma miniatura pixelada da mesma área de trabalho (geometria compartilhada em `src/lib/desktop-layout.ts`).
 - Na arte, a tela esquerda é um trapézio (monitor levemente virado). **Fora do zoom**, a miniatura segue essa perspectiva (plano girado em Y, `planeStyle`) para casar com a cena. **Com zoom**, a área de trabalho fica **reta e de frente**, ocupando o retângulo inteiro da tela (`art.rect`, sem máscara) — cobre as pontas inclinadas da moldura.
 - **Projetos em andamento** (peças com `wip: { stage, url?, view? }`) ficam na pasta **"Em andamento"** da área de trabalho e abrem **dentro da janela, sem o `PieceViewer`** (`zoom/WipViews.tsx`), com a etapa em texto ("Rascunho", "Em produção", "Em revisão"). Cada tipo do seu jeito (`wip.view`, ou deduzido): `page` = landing page rolando sozinha (roda/arraste/setas rolam e pausam); `book` = capa sozinha e depois páginas em pares; `gallery` = uma imagem por vez (identidade, quadro…). Escolher um deles na lista abre a janela dele na área de trabalho.
-- **Monitor secundário (direito) = vazio por enquanto** (pedido do Eduardo, 2026-12-10, até ele decidir o que vai ali): tela ligada só com o papel de parede da área de trabalho (`idle` no `SlotArt`; `art.glow` mantém a luz da tela à noite), sem clique. O contato que ficava nele (navegador com abas) foi para o **"Sobre mim"** do personagem (5.5). A máscara `screen-r-zoom.png` e o `foreground` (cabeça desfocada) continuam no hotspot, para quando a tela voltar a ter conteúdo.
+- **Monitor secundário (direito) = sites** (hotspot `monitor-direito`, `collection.layout: "browser"`, pedido do Eduardo, 2026-12-10): os sites que ele desenhou e desenvolveu do zero (Tecnomola, Vispe Capital, Judice, UniDiFranco; ele pediu para destacar **design, UI/UX e fotos**). Navegador fictício com **uma aba por site** e a barra de endereço. Fora do zoom, `SlotArt` (`drawBrowser`) desenha as abas e o topo do site escolhido (geometria em `src/lib/browser-layout.ts`). Com zoom (`zoom/SitesView.tsx`, máscara `screen-r-zoom.png` e a cabeça desfocada por cima), a página inteira **rola sozinha** (`PageView` com `stack`; roda/arraste/↑ ↓ rolam), as abas (ou ← →) trocam de site e um painel embaixo, fora da cena (no celular fica abaixo dela), mostra o nome, "Do zero: Design · UI/UX · Fotos · Desenvolvimento", setas, **"Abrir site ↗"** (nova aba) e "Recado" (caderno com o site marcado). A escolha fica na tela ao sair. Sites não abrem o visualizador: escolher na lista ou um link `?peca=site-…` dá zoom no monitor com a aba dele. **Capturas**: a página inteira na largura de computador (1440), em `art-source/pecas/sites/NN Nome.png` (seção `sites` do import, cortada em blocos de 1800 px para carregar aos poucos); o link vai em `SITE_LINKS` (`src/data/sites.ts`; sem link o site fica de fora). Feitas com o Chrome do Playwright: rolar a página até o fim antes da foto (animações de entrada), recusar o aviso de cookies, trocar vídeos do YouTube pela capa e, em seções presas na rolagem (Vispe), montar com quadros da seção em movimento. O contato que ficava nesse monitor foi para o **"Sobre mim"** do personagem (5.5).
 - Textos das telas: a camada interna é desenhada 4× maior e reduzida (`--dk` = 1cqw da cena), porque o celular impõe um tamanho mínimo de fonte.
 
 ## 6. Modo debug de hotspots (importante)
@@ -249,7 +253,7 @@ Como as posições são calibradas à mão, implementar `DebugLayer`, ativado po
 
 ## 10. Conteúdo inicial (placeholder)
 
-**Peças reais (desde 2026-12-02):** quadros (10), livros (29, com PDF), mural (12 artes + 12 adesivos recortados da folha), canecas (3), canetas (2), copos (3) e agendas (2, frente + contracapa) vêm de `src/data/catalog.json`, gerado a partir de `art-source/pecas/` (o Eduardo coloca as artes lá e roda-se `node scripts/import-pieces.mjs`: WebP + miniaturas em `public/pieces/`, PDFs do mural viram imagem, capa = capa.png/jpg/pdf ou 1ª página). **Livros: só uma prévia vai para o site** (~20% das páginas, mínimo 6, `previa.pdf`; se passar de 3 MB, páginas em JPEG ~150 dpi quando fica menor); o visualizador mostra "Prévia: X de Y páginas" (`Piece.pdfPages`). Títulos vêm das pastas/arquivos; descrição, ano e ferramentas vão em `DETAILS` em `pieces.ts`, só quando o Eduardo informar. Monitor (desde 2026-12-04) e tatuagem também vêm do catálogo; roupas e rascunhos (4) também; o celular continua com placeholders; o vídeo da TV está em `src/data/tv.ts` (falta a descrição). `node scripts/import-pieces.mjs mural agendas` refaz só essas seções (o resto do catálogo fica).
+**Peças reais (desde 2026-12-02):** quadros (10), livros (29, com PDF), mural (12 artes + 12 adesivos recortados da folha), canecas (3), canetas (2), copos (3) e agendas (2, frente + contracapa) vêm de `src/data/catalog.json`, gerado a partir de `art-source/pecas/` (o Eduardo coloca as artes lá e roda-se `node scripts/import-pieces.mjs`: WebP + miniaturas em `public/pieces/`, PDFs do mural viram imagem, capa = capa.png/jpg/pdf ou 1ª página). **Livros: só uma prévia vai para o site** (~20% das páginas, mínimo 6, `previa.pdf`; se passar de 3 MB, páginas em JPEG ~150 dpi quando fica menor); o visualizador mostra "Prévia: X de Y páginas" (`Piece.pdfPages`). Títulos vêm das pastas/arquivos; descrição, ano e ferramentas vão em `DETAILS` em `pieces.ts`, só quando o Eduardo informar. Monitor (desde 2026-12-04) e tatuagem também vêm do catálogo; roupas e rascunhos (4) também; sites (4, seção `sites`) também; o celular continua com placeholders; o vídeo da TV está em `src/data/tv.ts` (falta a descrição). `node scripts/import-pieces.mjs mural agendas` refaz só essas seções (o resto do catálogo fica).
 
 Enquanto o Eduardo não envia as peças reais, usar **placeholders claramente marcados** (ex.: imagem cinza com o texto "Peça de exemplo") e títulos genéricos. **Nunca inventar projetos, clientes ou créditos.** O catálogo real é fornecido pelo Eduardo.
 
@@ -264,7 +268,7 @@ Valores em % — **devem ser calibrados no modo debug**.
 | mural-cortica | mural de cortiça | 0.0 | 20.2 | 14.2 | 22.1 |
 | estante-grande | estante de livros (topo) | 39.2 | 11.7 | 23.3 | 20.8 |
 | monitor-esquerdo | monitor esquerdo | 31.8 | 33.2 | 21.8 | 23.4 |
-| monitor-direito | monitor direito (vazio, sem clique) | 53.9 | 32.8 | 19.0 | 21.2 |
+| monitor-direito | monitor direito (sites, navegador com abas) | 53.9 | 32.8 | 19.0 | 21.2 |
 | sobre-mim | o personagem: cabeça e tronco ("Sobre mim" + contato) | 53.05 | 35.2 | 14.8 | 37.0 |
 | guarda-roupa | estante baixa da esquerda (guarda-roupa) | 0.0 | 56.5 | 19.0 | 22.3 |
 | agenda | agenda na mesa (capa trocável, em 3D no zoom) | 34.0 | 68.4 | 8.3 | 4.6 |

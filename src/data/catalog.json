@@ -2670,5 +2670,155 @@
         }
       ]
     }
+  ],
+  "sites": [
+    {
+      "slug": "site-tecnomola",
+      "title": "Tecnomola",
+      "source": "01 Tecnomola.png",
+      "images": [
+        {
+          "src": "/pieces/site-tecnomola/01.webp",
+          "thumb": "/pieces/site-tecnomola/01-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-tecnomola/02.webp",
+          "thumb": "/pieces/site-tecnomola/02-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-tecnomola/03.webp",
+          "thumb": "/pieces/site-tecnomola/03-thumb.webp",
+          "width": 1425,
+          "height": 1296
+        }
+      ]
+    },
+    {
+      "slug": "site-vispe-capital",
+      "title": "Vispe Capital",
+      "source": "02 Vispe Capital.png",
+      "images": [
+        {
+          "src": "/pieces/site-vispe-capital/01.webp",
+          "thumb": "/pieces/site-vispe-capital/01-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-vispe-capital/02.webp",
+          "thumb": "/pieces/site-vispe-capital/02-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-vispe-capital/03.webp",
+          "thumb": "/pieces/site-vispe-capital/03-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-vispe-capital/04.webp",
+          "thumb": "/pieces/site-vispe-capital/04-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-vispe-capital/05.webp",
+          "thumb": "/pieces/site-vispe-capital/05-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-vispe-capital/06.webp",
+          "thumb": "/pieces/site-vispe-capital/06-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-vispe-capital/07.webp",
+          "thumb": "/pieces/site-vispe-capital/07-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-vispe-capital/08.webp",
+          "thumb": "/pieces/site-vispe-capital/08-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-vispe-capital/09.webp",
+          "thumb": "/pieces/site-vispe-capital/09-thumb.webp",
+          "width": 1425,
+          "height": 280
+        }
+      ]
+    },
+    {
+      "slug": "site-judice",
+      "title": "Judice",
+      "source": "03 Judice.png",
+      "images": [
+        {
+          "src": "/pieces/site-judice/01.webp",
+          "thumb": "/pieces/site-judice/01-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-judice/02.webp",
+          "thumb": "/pieces/site-judice/02-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-judice/03.webp",
+          "thumb": "/pieces/site-judice/03-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-judice/04.webp",
+          "thumb": "/pieces/site-judice/04-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-judice/05.webp",
+          "thumb": "/pieces/site-judice/05-thumb.webp",
+          "width": 1425,
+          "height": 718
+        }
+      ]
+    },
+    {
+      "slug": "site-unidifranco",
+      "title": "UniDiFranco",
+      "source": "04 UniDiFranco.png",
+      "images": [
+        {
+          "src": "/pieces/site-unidifranco/01.webp",
+          "thumb": "/pieces/site-unidifranco/01-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-unidifranco/02.webp",
+          "thumb": "/pieces/site-unidifranco/02-thumb.webp",
+          "width": 1425,
+          "height": 1800
+        },
+        {
+          "src": "/pieces/site-unidifranco/03.webp",
+          "thumb": "/pieces/site-unidifranco/03-thumb.webp",
+          "width": 1425,
+          "height": 74
+        }
+      ]
+    }
   ]
 }

@@ -12,6 +12,9 @@
 //   imagem/PDF é uma peça (PDF = galeria com todas as páginas); subpastas viram
 //   pastas dentro da pasta (cada imagem dela, uma peça); arquivos soltos ficam
 //   soltos na área de trabalho
+// - sites: cada imagem é a captura da página inteira de um site ("01 Nome.png"),
+//   cortada em blocos de 1800 px de altura (a tela rola e carrega aos poucos);
+//   o link e a descrição ficam em src/data/sites.ts
 // - agendas: capa aberta (contracapa à esquerda, frente à direita) vira frente +
 //   contracapa; "contracapa NN.png/jpg" substitui a contracapa da "capa NN"
 // Uso: node scripts/import-pieces.mjs                (refaz tudo; títulos extras em pieces.ts › DETAILS)
@@ -164,7 +167,7 @@ const GARMENT_TYPES = { "Modelo 1.png": "crew", "Modelo 2.png": "crew", "Moletom
 const garmentType = (name) =>
   GARMENT_TYPES[name] ?? (/canguru|hoodie|capuz/i.test(name) ? "hoodie" : /moletom|blusa|sweat/i.test(name) ? "crew" : "tee");
 
-const SECTIONS = ["quadros", "livros", "mural", "rascunhos", "monitor", "roupas", "tatuagem", "canecas", "canetas", "copos", "agendas"];
+const SECTIONS = ["quadros", "livros", "mural", "rascunhos", "monitor", "roupas", "tatuagem", "canecas", "canetas", "copos", "agendas", "sites"];
 const only = process.argv.slice(2);
 if (only.some((s) => !SECTIONS.includes(s))) throw new Error(`Seções: ${SECTIONS.join(", ")}`);
 const run = (section) => only.length === 0 || only.includes(section);
@@ -173,7 +176,7 @@ const STICKER_SHEETS = ["arte 06.pdf"];
 const isSheet = (f) => /adesivo/i.test(f) || STICKER_SHEETS.includes(f);
 
 const previous = fs.existsSync("src/data/catalog.json") ? JSON.parse(fs.readFileSync("src/data/catalog.json", "utf8")) : {};
-const catalog = { quadros: [], livros: [], mural: [], adesivos: [], rascunhos: [], monitor: [], roupas: [], tatuagem: [], canecas: [], canetas: [], copos: [], agendas: [] };
+const catalog = { quadros: [], livros: [], mural: [], adesivos: [], rascunhos: [], monitor: [], roupas: [], tatuagem: [], canecas: [], canetas: [], copos: [], agendas: [], sites: [] };
 for (const key of Object.keys(catalog)) {
   const section = key === "adesivos" ? "mural" : key;
   if (!run(section)) catalog[key] = previous[key] ?? [];
@@ -437,6 +440,23 @@ for (const [i, f] of agendaFiles.filter((f) => !/^contracapa/i.test(f)).entries(
   else if (spread) back = await saveImage(file, slug, "02", { full: 1600, thumb: 400, extract: { left: 0, top: 0, width: half, height: m.height } });
   catalog.agendas.push({ slug, title: `Agenda · capa ${i + 1}`, source: f, images: back ? [front, back] : [front] });
   console.log("agenda", slug, backFile ? `(contracapa: ${backFile})` : spread ? "(capa aberta: frente + contracapa)" : "(sem contracapa)");
+}
+
+// Sites: captura da página inteira (largura de computador), em blocos.
+const SITE_TILE = 1800;
+if (run("sites") && fs.existsSync(SRC + "sites")) for (const f of fs.readdirSync(SRC + "sites").filter(isImg).sort()) {
+  const title = f.replace(/\.[^.]+$/, "").replace(/^\d+\s*[-_.]?\s*/, "");
+  const slug = `site-${slugify(title)}`;
+  fs.rmSync(OUT + slug, { recursive: true, force: true });
+  const file = SRC + "sites/" + f;
+  const m = await sharp(file, { limitInputPixels: false }).metadata();
+  const images = [];
+  for (let top = 0, i = 1; top < m.height; top += SITE_TILE, i++) {
+    const height = Math.min(SITE_TILE, m.height - top);
+    images.push(await saveImage(file, slug, String(i).padStart(2, "0"), { full: 2000, thumb: 480, quality: 82, extract: { left: 0, top, width: m.width, height } }));
+  }
+  catalog.sites.push({ slug, title, source: f, images });
+  console.log("site", slug, images.length, "blocos");
 }
 
 fs.writeFileSync("src/data/catalog.json", JSON.stringify(catalog, null, 2) + "\n");
