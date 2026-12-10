@@ -730,7 +730,8 @@ export function RoomScene() {
       )}
 
       {!debug && !focusHotspot && (
-        <div className="absolute right-3 bottom-3 z-30 flex gap-2">
+        // No centro, embaixo: o canto de baixo à direita é a poltrona com o caderno de recados.
+        <div className="absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 gap-2 whitespace-nowrap">
           {/* Contato sempre a um clique, mesmo sem explorar a cena */}
           <button
             type="button"

@@ -1,23 +1,47 @@
+import type { LocalizedText } from "@/types";
+
 /**
  * Sites que o Eduardo desenhou e desenvolveu (monitor direito, navegador com
  * uma aba por site). As capturas vêm de art-source/pecas/sites ("01 Nome.png",
  * página inteira na largura de computador; import, seção "sites"); aqui ficam
- * o link e o que ele fez, por slug ("site-" + nome do arquivo).
+ * o link, a plataforma e a situação de cada um, por slug ("site-" + nome do arquivo).
+ * Só o que o Eduardo informou (2026-12-10).
  */
 
 /** O que o Eduardo fez em cada site (pedido dele: destacar design, UI/UX e fotos). */
 export const SITE_ROLES = ["Design", "UI/UX", "Fotos", "Desenvolvimento"] as const;
 
-export const SITE_DESCRIPTION = {
-  pt: "Site criado do zero: design, UI/UX e fotos, além do desenvolvimento.",
-  en: "Website built from scratch: design, UI/UX and photography, plus development.",
+export const SITE_DESCRIPTION: LocalizedText = {
+  pt: "Design, UI/UX, fotos e desenvolvimento do site.",
+  en: "Website design, UI/UX, photography and development.",
 };
 
-export const SITE_LINKS: Record<string, string> = {
-  "site-tecnomola": "https://tecnomola.vercel.app/",
-  "site-vispe-capital": "https://vispe.vercel.app/",
-  "site-judice": "https://judice.vercel.app/",
-  "site-unidifranco": "https://unidifranco.com.br/",
+export type SiteDetails = {
+  url: string;
+  /** Plataforma em que foi desenvolvido. */
+  platform: LocalizedText;
+  /** Situação da versão publicada (por que o link é o da Vercel, por exemplo). */
+  note?: LocalizedText;
+};
+
+const CODE: LocalizedText = { pt: "Desenvolvimento sob medida", en: "Custom-coded" };
+const IN_REVIEW: LocalizedText = {
+  pt: "Em fase de aprovação pelo cliente: o link é o da versão de homologação.",
+  en: "Awaiting client approval: the link points to the staging version.",
+};
+
+export const SITES: Record<string, SiteDetails> = {
+  "site-tecnomola": { url: "https://tecnomola.vercel.app/", platform: CODE, note: IN_REVIEW },
+  "site-vispe-capital": {
+    url: "https://vispe.vercel.app/",
+    platform: CODE,
+    note: {
+      pt: "Versão entregue por mim. O site oficial recebeu ajustes posteriores da equipe interna da empresa.",
+      en: "The version I delivered. The official site was later updated by the company's in-house team.",
+    },
+  },
+  "site-judice": { url: "https://judice.vercel.app/", platform: CODE, note: IN_REVIEW },
+  "site-unidifranco": { url: "https://unidifranco.com.br/", platform: { pt: "WordPress", en: "WordPress" } },
 };
 
 /** Endereço curto, como na barra do navegador ("tecnomola.vercel.app"). */

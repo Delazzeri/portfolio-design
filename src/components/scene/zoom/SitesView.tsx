@@ -158,14 +158,19 @@ export function SiteInfo({ sites, index, onIndex, onComment, keyboard }: SiteInf
           </span>
           <span className="min-w-0 truncate">{t(current.title)}</span>
         </p>
-        <ul className="mt-1.5 flex flex-wrap items-center gap-1" aria-label="O que eu fiz, do zero">
-          <li className="mr-1 text-[clamp(11px,1.1vw,15px)] text-white/70">Do zero:</li>
+        <ul className="mt-1.5 flex flex-wrap items-center gap-1" aria-label="O que eu fiz">
           {SITE_ROLES.map((role) => (
             <li key={role} className="site-role">
               {role}
             </li>
           ))}
+          {current.site.platform && (
+            <li className="ml-1 text-[clamp(11px,1.1vw,15px)] text-white/70">· {t(current.site.platform)}</li>
+          )}
         </ul>
+        {current.site.note && (
+          <p className="mt-1.5 text-[clamp(11px,1.1vw,15px)] leading-snug text-white/70">{t(current.site.note)}</p>
+        )}
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-2">
         {count > 1 && (

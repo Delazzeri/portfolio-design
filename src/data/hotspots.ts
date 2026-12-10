@@ -307,10 +307,10 @@ export const hotspots: Hotspot[] = [
   {
     id: "recados",
     pieceSlug: null,
-    // Caderno de recados na mesa (camada guestbook.png, scripts/make-guestbook.mjs):
+    // Caderno de recados no assento da poltrona (camada guestbook.png, scripts/make-guestbook.mjs):
     // zoom + caderno aberto (zoom/GuestbookView); recados em /api/recados.
     collection: { layout: "guestbook", pieceSlugs: [] },
     label: { pt: "Recados", en: "Guestbook" },
-    rect: { left: 76.017, top: 60.807, width: 6.25, height: 4.948 },
+    rect: { left: 87.3, top: 84.0, width: 5.7, height: 6.7 },
   },
 ];

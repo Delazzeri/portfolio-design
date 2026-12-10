@@ -1,6 +1,6 @@
 import type { DesktopFolder, Piece, PieceCategory, PieceImage, PieceSpine } from "@/types";
 import catalog from "./catalog.json";
-import { SITE_DESCRIPTION, SITE_LINKS } from "./sites";
+import { SITE_DESCRIPTION, SITES } from "./sites";
 
 /**
  * Catálogo de peças.
@@ -239,10 +239,10 @@ const mobile: Piece[] = [
  * descrição em sites.ts. Sem link, o site fica de fora.
  */
 const sites: Piece[] = catalog.sites.flatMap((e) => {
-  const url = SITE_LINKS[e.slug];
-  if (!url) return [];
+  const site = SITES[e.slug];
+  if (!site) return [];
   const piece = fromCatalog(e, "ui", "Página do site");
-  return [{ ...piece, description: piece.description ?? SITE_DESCRIPTION, site: { url } }];
+  return [{ ...piece, description: piece.description ?? SITE_DESCRIPTION, site }];
 });
 
 export const pieces: Piece[] = [...quadros, ...livros, ...mural, ...adesivos, ...rascunhos, ...roupas, ...tatuagem, ...telas, ...sites, ...objetos, ...canecas, ...canetas, ...copos, ...mobile];

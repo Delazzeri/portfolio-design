@@ -92,12 +92,12 @@ export const phoneProp = {
 };
 
 /**
- * Caderno de RECADOS deitado na mesa, entre o celular e o copo: capa mostarda,
- * espiral, etiqueta e marcadores (scripts/make-guestbook.mjs). A imagem-base não
- * é alterada.
+ * Caderno de RECADOS no assento da poltrona (o livro da arte com a capa
+ * mostarda, espiral, etiqueta e marcadores; scripts/make-guestbook.mjs). A
+ * imagem-base não é alterada.
  */
 export const guestbookProp = {
-  rect: { left: 75, top: 59.635, width: 7.994, height: 6.771 },
+  rect: { left: 86.919, top: 83.854, width: 5.959, height: 7.292 },
   src: "/scene/guestbook.png",
 };
 

@@ -36,7 +36,7 @@ export type Piece = {
   /** Adesivo (recortado, com fundo transparente): espalhado pelo mural, sem papel. */
   sticker?: boolean;
   /** Site publicado (monitor direito): `images` = a página inteira em blocos, de cima para baixo. */
-  site?: { url: string };
+  site?: { url: string; platform?: LocalizedText; note?: LocalizedText };
 };
 
 /**
