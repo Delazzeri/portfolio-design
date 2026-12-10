@@ -1,3 +1,4 @@
+import nodemailer from "nodemailer";
 import { getPiece } from "@/data/pieces";
 import { t } from "@/lib/text";
 
@@ -6,18 +7,17 @@ import { t } from "@/lib/text";
  * e-mail para o Eduardo. Se ele quiser publicar, cola o trecho pronto que vem no
  * e-mail em `src/data/recados.ts` (é o que aparece no caderno).
  *
- * Envio pela API do Resend (https://resend.com), por fetch, sem dependência.
+ * Envio pelo Gmail do próprio Eduardo, de si para si (nodemailer, SMTP).
  * Variáveis (.env.local e Vercel), só no servidor:
- * - RESEND_API_KEY: chave da conta do Resend;
- * - RECADOS_EMAIL_TO: para onde vai o recado (o e-mail da conta do Resend:
- *   sem domínio próprio, o Resend só envia para o dono da conta).
+ * - GMAIL_USER: o endereço do Gmail que envia;
+ * - GMAIL_APP_PASSWORD: "senha de app" do Google (não a senha da conta; exige
+ *   a verificação em duas etapas ligada);
+ * - RECADOS_EMAIL_TO (opcional): para onde vai o recado; sem ela, o próprio GMAIL_USER.
  */
 
 const MAX_NAME = 40;
 const MIN_MESSAGE = 3;
 const MAX_MESSAGE = 600;
-/** Remetente de teste do Resend (funciona sem domínio próprio). */
-const FROM = "Portfólio · Recados <onboarding@resend.dev>";
 
 /** Limite simples por IP (memória da instância: segura abuso casual, não é infalível). */
 const WINDOW_MS = 10 * 60 * 1000;
@@ -33,10 +33,11 @@ function limited(ip: string): boolean {
   return false;
 }
 
-function config(): { key: string; to: string } | null {
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.RECADOS_EMAIL_TO;
-  return key && to ? { key, to } : null;
+function config(): { user: string; pass: string; to: string } | null {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
+  if (!user || !pass) return null;
+  return { user, pass, to: process.env.RECADOS_EMAIL_TO || user };
 }
 
 const json = (data: unknown, status = 200) => Response.json(data, { status });
@@ -119,20 +120,17 @@ export async function POST(request: Request) {
 </div>`;
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { authorization: `Bearer ${cfg.key}`, "content-type": "application/json" },
-      body: JSON.stringify({
-        from: FROM,
-        to: [cfg.to],
-        subject: `Recado de ${name} · ${about}`,
-        text,
-        html,
-      }),
+    const transport = nodemailer.createTransport({ service: "gmail", auth: { user: cfg.user, pass: cfg.pass } });
+    await transport.sendMail({
+      from: { name: "Portfólio · Recados", address: cfg.user },
+      to: cfg.to,
+      subject: `Recado de ${name} · ${about}`,
+      text,
+      html,
     });
-    if (!res.ok) return json({ error: "unavailable" }, 502);
     return json({ ok: true }, 201);
-  } catch {
+  } catch (err) {
+    console.error("recados: falha ao enviar e-mail", err instanceof Error ? err.message : err);
     return json({ error: "unavailable" }, 502);
   }
 }
