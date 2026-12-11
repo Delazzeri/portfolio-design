@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { about } from "@/data/about";
 import {
   INSTAGRAM_URL,
@@ -13,18 +13,30 @@ import {
   whatsappHref,
 } from "@/data/contact";
 
-/** Seção com lista (só aparece quando o Eduardo preencher em `about.ts`). */
+/**
+ * Caixa que abre e fecha (pedido do Eduardo, 2026-12-11): começa fechada, para
+ * o contato aparecer logo. `<details>` já funciona com teclado e leitor de tela.
+ */
+function Fold({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="about-section about-fold">
+      <summary className="about-h about-fold-title">{title}</summary>
+      <div className="about-fold-body">{children}</div>
+    </details>
+  );
+}
+
+/** Lista numa caixa (só aparece quando o Eduardo preencher em `about.ts`). */
 function ListSection({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
-    <section className="about-section">
-      <h3 className="about-h">{title}</h3>
+    <Fold title={title}>
       <ul className="about-list">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>
-    </section>
+    </Fold>
   );
 }
 
@@ -77,10 +89,6 @@ export function AboutView({ onGuestbook, onClose }: { onGuestbook: () => void; o
       </header>
 
       <div className="about-body">
-        <p className={`about-status ${about.availableForWork ? "is-open" : ""}`}>
-          <span aria-hidden className="about-status-dot" />
-          {about.availableForWork ? "Disponível para projetos e vagas" : "Agenda cheia no momento"}
-        </p>
         {about.availability && <p className="about-text">{about.availability}</p>}
 
         <p className="about-text">{about.summary ?? contactProfile.linkedinBio}</p>
@@ -90,14 +98,13 @@ export function AboutView({ onGuestbook, onClose }: { onGuestbook: () => void; o
         <ListSection title="Formação" items={about.education} />
         <ListSection title="Idiomas" items={about.languages} />
 
-        <section className="about-section">
-          <h3 className="about-h">Ferramentas</h3>
+        <Fold title="Ferramentas">
           <ul className="about-chips">
             {tools.map((tool) => (
               <li key={tool}>{tool}</li>
             ))}
           </ul>
-        </section>
+        </Fold>
 
         <section className="about-section">
           <h3 className="about-h">Fale comigo</h3>

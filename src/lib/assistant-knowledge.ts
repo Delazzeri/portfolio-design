@@ -22,11 +22,6 @@ export function assistantInstructions(): string {
   if (about.education.length) facts.push(`Formação:\n- ${about.education.join("\n- ")}`);
   if (about.services.length) facts.push(`O que faz / oferece: ${about.services.join(", ")}.`);
   if (about.extraTools.length) facts.push(`Outras ferramentas: ${about.extraTools.join(", ")}.`);
-  facts.push(
-    about.availableForWork
-      ? "Situação: disponível para novos projetos e vagas."
-      : "Situação: agenda cheia no momento.",
-  );
   if (about.availability) facts.push(`Disponibilidade: ${about.availability}`);
   if (about.languages.length) facts.push(`Idiomas: ${about.languages.join(", ")}.`);
   if (about.interests.length) facts.push(`Interesses: ${about.interests.join(", ")}.`);

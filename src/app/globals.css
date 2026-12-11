@@ -916,21 +916,6 @@ section:has([data-hotspot]:hover) .hint-sparkle {
   overflow-y: auto;
   padding: 0.8em;
 }
-.about-status {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  color: rgb(255 255 255 / 0.7);
-}
-.about-status.is-open {
-  color: #8fe3a6;
-}
-.about-status-dot {
-  width: 0.6em;
-  height: 0.6em;
-  background: currentColor;
-  box-shadow: 0 0 0 2px #000;
-}
 .about-text {
   color: rgb(255 255 255 / 0.88);
 }
@@ -940,6 +925,42 @@ section:has([data-hotspot]:hover) .hint-sparkle {
   font-size: 0.8em;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+}
+/* Caixas que abrem e fecham (Fold, AboutView): ▸ fechada, ▾ aberta. */
+.about-fold {
+  border: 2px solid rgb(255 255 255 / 0.15);
+  background: rgb(255 255 255 / 0.03);
+}
+.about-fold-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0.45em 0.6em 0.5em;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.about-fold-title::-webkit-details-marker {
+  display: none;
+}
+.about-fold-title::before {
+  content: "▸";
+  color: var(--accent);
+}
+.about-fold[open] > .about-fold-title::before {
+  content: "▾";
+}
+.about-fold-title:hover,
+.about-fold-title:focus-visible {
+  color: var(--accent);
+  outline: none;
+}
+.about-fold[open] > .about-fold-title {
+  border-bottom: 2px solid rgb(255 255 255 / 0.1);
+}
+.about-fold-body {
+  padding: 0.5em 0.6em 0.6em;
 }
 .about-list {
   display: flex;

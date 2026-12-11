@@ -20,8 +20,6 @@ export type AboutInfo = {
   services: string[];
   /** Ferramentas além das da bio do LinkedIn (ex.: "Blender", "After Effects"). */
   extraTools: string[];
-  /** Placa na parede: true = "Disponível para projetos e vagas"; false = "Agenda cheia". */
-  availableForWork: boolean;
   /** Disponibilidade em detalhe (ex.: "Aberto a vagas CLT/PJ e freelas", "Remoto ou híbrido em POA"). */
   availability: string | null;
   /** Idiomas (ex.: "Português nativo", "Inglês intermediário"). */
@@ -53,7 +51,6 @@ export const about: AboutInfo = {
     "Sites institucionais, do design no Figma ao código",
   ],
   extraTools: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Supabase", "WordPress", "Elementor"],
-  availableForWork: true,
   availability: null,
   languages: ["Português (nativo)", "Inglês (intermediário)"],
   interests: [],
