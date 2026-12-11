@@ -142,12 +142,15 @@ function groupFacts(slug: string, group: string): Details {
 
 /** Informações das peças, por slug (preencher com o que o Eduardo mandar). */
 const DETAILS: Record<string, Details> = {
-  // Tatuagens (Eduardo, 2026-12-11). PENDENTE: link do Reels da Mitologias.
-  tatuagem: { title: "Tatuagem Mitologias", description: "Braço fechado que o Eduardo montou e tatuou em si mesmo, em 2025. Reúne deuses e criaturas de cinco mitologias:\n\nGanesha (hindu): o deus com cabeça de elefante, filho de Shiva e Parvati. É o removedor de obstáculos e o senhor dos novos começos, da sabedoria e do intelecto, lembrado no início de qualquer empreitada.\n\nKitsune (japonesa): a raposa espiritual do folclore japonês, mensageira de Inari. Ganha caudas, até nove, à medida que envelhece e fica mais sábia e poderosa.\n\nHórus (egípcia): o deus do céu com cabeça de falcão, filho de Ísis e Osíris. Vingou o pai contra Set e virou símbolo da realeza; seu olho, o Udjat, é um amuleto de proteção.\n\nOdin (nórdica): o pai de todos, rei de Asgard. Trocou um olho por um gole do poço de Mímir e ficou pendurado na árvore Yggdrasil para aprender as runas; é o deus da sabedoria, da guerra e da poesia.\n\nHera (grega): a rainha do Olimpo, esposa de Zeus, deusa do casamento, das mulheres e da família." },
+  // Tatuagens (Eduardo, 2026-12-11). Link = carrossel no Instagram (não é Reels).
+  tatuagem: {
+    title: "Tatuagem Mitologias",
+    link: { url: "https://www.instagram.com/p/DUExV0fkZ38/", label: { pt: "Ver no Instagram", en: "See on Instagram" } },
+    description: "Braço fechado que o Eduardo montou e tatuou em si mesmo, em 2025. Reúne deuses e criaturas de cinco mitologias:\n\nGanesha (hindu): o deus com cabeça de elefante, filho de Shiva e Parvati. É o removedor de obstáculos e o senhor dos novos começos, da sabedoria e do intelecto, lembrado no início de qualquer empreitada.\n\nKitsune (japonesa): a raposa espiritual do folclore japonês, mensageira de Inari. Ganha caudas, até nove, à medida que envelhece e fica mais sábia e poderosa.\n\nHórus (egípcia): o deus do céu com cabeça de falcão, filho de Ísis e Osíris. Vingou o pai contra Set e virou símbolo da realeza; seu olho, o Udjat, é um amuleto de proteção.\n\nOdin (nórdica): o pai de todos, rei de Asgard. Trocou um olho por um gole do poço de Mímir e ficou pendurado na árvore Yggdrasil para aprender as runas; é o deus da sabedoria, da guerra e da poesia.\n\nHera (grega): a rainha do Olimpo, esposa de Zeus, deusa do casamento, das mulheres e da família." },
   "tatuagem-1": {
     title: "Tatuagem Oriental",
     description: "Desenho que o Eduardo montou para o braço de Lucas Martins, sendo tatuado em 2026 (ainda não finalizado). Reúne elementos da cultura oriental:\n\nSamurai: o guerreiro do Japão feudal, guiado pelo bushido, o código de honra, lealdade e disciplina.\n\nMáscara hannya: vem do teatro nô e representa uma mulher que virou demônio, tomada pelo ciúme e pela fúria. Nas tatuagens, é usada para afastar o mal.\n\nPagode: o templo de vários andares, ligado ao budismo e à espiritualidade.\n\nDragão: na cultura oriental, uma criatura sábia da água e do céu, símbolo de força, sabedoria e boa sorte.\n\nLua, nuvens e raios: costuram as cenas e dão o clima de noite e tempestade.",
-    link: { url: null, label: { pt: "Ver o Reels", en: "Watch the Reel" } },
+    link: { url: null, label: { pt: "Ver no Instagram", en: "See on Instagram" } },
   },
   // Lote 2 (livros, roupas, canecas, canetas, copos, agendas, rascunhos): revisado
   // pelo Eduardo em 2026-12-11 (art-source/revisao/lote-2.csv). Livros: ele fez

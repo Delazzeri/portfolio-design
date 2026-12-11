@@ -8,13 +8,10 @@
 
 export const contactProfile = {
   name: "Eduardo Delazeri",
-  role: "Designer gráfico",
-  /**
-   * Texto do LinkedIn. Rascunho a partir do portfólio principal (projetos e
-   * ferramentas reais); o Eduardo revisa.
-   */
+  role: "Designer gráfico e desenvolvedor web",
+  /** Resumo do LinkedIn (copiado do PDF do perfil, 2026-12-11). */
   linkedinBio:
-    "Designer gráfico com projetos profissionais e freelance de sites e interfaces, do protótipo no Figma às peças finais. Ferramentas: Figma, Photoshop, Illustrator, InDesign e Premiere Pro.",
+    "Desenvolvedor Front-End com atuação freelancer em sites institucionais, aplicações web e interfaces de produto. Desenvolvo com React, TypeScript e Tailwind CSS, integro back-end com Supabase e APIs e levo o design criado no Figma e no pacote Adobe para o código com fidelidade e responsividade.",
   /** Texto do Instagram (perfil de projetos). */
   /** Ferramentas (as da bio do LinkedIn): pôster "Ferramentas" na parede e assistente. */
   tools: ["Figma", "Photoshop", "Illustrator", "InDesign", "Premiere Pro", "After Effects"],

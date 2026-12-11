@@ -133,10 +133,6 @@ export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0, onCom
             {t(piece.title)}
           </h2>
 
-          {piece.description && (
-            <p className="text-sm leading-relaxed whitespace-pre-line text-white/75">{t(piece.description)}</p>
-          )}
-
           {piece.link &&
             (piece.link.url ? (
               <a href={piece.link.url} target="_blank" rel="noopener noreferrer" className="scene-btn font-pixel self-start no-underline">
@@ -147,6 +143,10 @@ export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0, onCom
                 {t(piece.link.label)} · em breve
               </button>
             ))}
+
+          {piece.description && (
+            <p className="text-sm leading-relaxed whitespace-pre-line text-white/75">{t(piece.description)}</p>
+          )}
 
           <dl className="space-y-3 text-sm">
             {meta.map((m) => (
