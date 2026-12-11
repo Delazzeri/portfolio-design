@@ -70,6 +70,7 @@ type Details = { title?: string; description?: string; year?: number; client?: s
 const VISPE = "Vispe Capital";
 const UNO = "Vem Pra Uno";
 const G2P = "G2P Tech";
+const PS_AI = ["Photoshop", "Illustrator"];
 
 /** Número da peça no fim do slug (quadro-07 → 7). */
 const num = (slug: string) => Number(slug.match(/-(\d+)$/)?.[1] ?? 0);
@@ -102,18 +103,19 @@ function groupFacts(slug: string, group: string): Details {
         1: G2P, 2: G2P, 9: "Colégio Adventista de Gravataí", 14: "Colégio Adventista de Gravataí",
         10: "Escola Nicolau Chiavaro Neto", 15: "Escola Nicolau Chiavaro Neto",
       };
-      return { client: byNumber[n] ?? VISPE };
+      return { client: byNumber[n] ?? VISPE, tools: ["Photoshop"] };
     }
     case "canecas":
-      return { client: n <= 3 ? VISPE : G2P };
+      return { client: n <= 3 ? VISPE : G2P, tools: PS_AI };
     case "canetas":
-      return { client: n <= 2 ? VISPE : G2P };
+      return { client: n <= 2 ? VISPE : G2P, tools: PS_AI };
     case "copos":
-      return { client: n <= 2 ? G2P : VISPE };
+      return { client: n <= 2 ? G2P : VISPE, tools: PS_AI };
     case "agendas":
-      return { client: [VISPE, UNO, G2P][n - 1] };
+      return { client: [VISPE, UNO, G2P][n - 1], tools: ["Illustrator"] };
     case "sites":
-      return { year: 2026 };
+      // PENDENTE com o Eduardo: as linguagens de programação de cada site.
+      return { year: 2026, tools: ["Figma", "Photoshop"] };
     default:
       return {};
   }
@@ -188,15 +190,15 @@ const DETAILS: Record<string, Details> = {
   // Lote 1 (quadros, mural, adesivos): rascunho do Claude pela arte, revisado e
   // confirmado pelo Eduardo em 2026-12-11 (art-source/revisao/lote-1.csv).
   "quadro-01": { title: "Honre seus compromissos", description: "Quadro da série de pontos de cultura da Vispe Capital: um urso rugindo em tons dourados e a frase \"Se você ver alguém da Vispe lutando com um urso, reze pelo urso!\". Ponto de cultura: honre seus compromissos." },
-  "quadro-02": { title: "Mais ação, menos glamour", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada com a frase \"Você é um mecânico, não é? Devia construir alguma coisa\". Ponto de cultura: mais ação, menos glamour." },
-  "quadro-03": { title: "Se for agregar, comunique-se livremente", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada com a frase \"Se amanhã eu não tiver mais nada, ainda vou ter a minha voz\". Ponto de cultura: se for agregar, comunique-se livremente." },
-  "quadro-04": { title: "A culpa é minha e a solução também", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada com a frase \"O único obstáculo entre você e seu sucesso é a história que você conta pra não fazer o que precisa ser feito\". Ponto de cultura: a culpa é minha e a solução também." },
-  "quadro-05": { title: "Sem intrigas e sem mi-mi-mi", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada com a frase \"Eu estou aqui para criar algo para o longo prazo. Qualquer outra coisa é distração\". Ponto de cultura: sem intrigas e sem mi-mi-mi." },
-  "quadro-06": { title: "Busque suas próprias oportunidades de melhoria", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada com a frase \"Pense constantemente sobre como você pode fazer as coisas melhor e questione a si mesmo\". Ponto de cultura: busque suas próprias oportunidades de melhoria." },
-  "quadro-07": { title: "Intraempreendedorismo", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada com a frase \"Inovação é o que distingue um líder de um seguidor\". Ponto de cultura: intraempreendedorismo." },
-  "quadro-08": { title: "Encare a verdade nua e crua", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada com a frase \"Se você não quiser ser criticado, nunca faça nada\". Ponto de cultura: encare a verdade nua e crua." },
-  "quadro-09": { title: "Sem fofocas", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada com a frase \"A cultura morre onde a fofoca nasce. Proteja a cultura\". Ponto de cultura: sem fofocas." },
-  "quadro-10": { title: "Se for reclamar, já venha com a solução", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada com a frase \"Reclamar me diz que existe um problema. Trazer a solução me diz que posso contar com você\". Ponto de cultura: se for reclamar, já venha com a solução." },
+  "quadro-02": { title: "Mais ação, menos glamour", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada de Robert Downey Jr. como Tony Stark, o Homem de Ferro (ator norte-americano que viveu o personagem nos filmes da Marvel), com a frase \"Você é um mecânico, não é? Devia construir alguma coisa\". Ponto de cultura: mais ação, menos glamour." },
+  "quadro-03": { title: "Se for agregar, comunique-se livremente", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada de Silvio Santos (apresentador e empresário, fundador do SBT e do Grupo Silvio Santos), com a frase \"Se amanhã eu não tiver mais nada, ainda vou ter a minha voz\". Ponto de cultura: se for agregar, comunique-se livremente." },
+  "quadro-04": { title: "A culpa é minha e a solução também", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada de Leonardo DiCaprio como Jordan Belfort em \"O Lobo de Wall Street\" (o ator interpreta o ex-corretor da bolsa cuja história inspirou o filme), com a frase \"O único obstáculo entre você e seu sucesso é a história que você conta pra não fazer o que precisa ser feito\". Ponto de cultura: a culpa é minha e a solução também." },
+  "quadro-05": { title: "Sem intrigas e sem mi-mi-mi", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada de Mark Zuckerberg (cofundador e CEO da Meta, dona do Facebook, do Instagram e do WhatsApp), com a frase \"Eu estou aqui para criar algo para o longo prazo. Qualquer outra coisa é distração\". Ponto de cultura: sem intrigas e sem mi-mi-mi." },
+  "quadro-06": { title: "Busque suas próprias oportunidades de melhoria", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada de Elon Musk (empresário à frente da Tesla e da SpaceX), com a frase \"Pense constantemente sobre como você pode fazer as coisas melhor e questione a si mesmo\". Ponto de cultura: busque suas próprias oportunidades de melhoria." },
+  "quadro-07": { title: "Intraempreendedorismo", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada de Steve Jobs (cofundador e ex-CEO da Apple), com a frase \"Inovação é o que distingue um líder de um seguidor\". Ponto de cultura: intraempreendedorismo." },
+  "quadro-08": { title: "Encare a verdade nua e crua", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada de Jeff Bezos (fundador da Amazon e da Blue Origin), com a frase \"Se você não quiser ser criticado, nunca faça nada\". Ponto de cultura: encare a verdade nua e crua." },
+  "quadro-09": { title: "Sem fofocas", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada de Ben Horowitz (cofundador do fundo de venture capital Andreessen Horowitz, a16z, e autor de \"O Lado Difícil das Situações Difíceis\"), com a frase \"A cultura morre onde a fofoca nasce. Proteja a cultura\". Ponto de cultura: sem fofocas." },
+  "quadro-10": { title: "Se for reclamar, já venha com a solução", description: "Quadro da série de pontos de cultura da Vispe Capital: retrato em colagem dourada de Sheryl Sandberg (ex-COO do Facebook, hoje Meta, e autora de \"Faça Acontecer\"), com a frase \"Reclamar me diz que existe um problema. Trazer a solução me diz que posso contar com você\". Ponto de cultura: se for reclamar, já venha com a solução." },
   "mural-01": { title: "Impulsione sua empresa com a Vispe", description: "Material de apresentação dos serviços da Vispe Capital (CFOaaS, captação de recursos, valuation, M&A e aceleração comercial), em preto e dourado, com o contato da consultora." },
   "mural-02": { title: "Gestoras de Equity", description: "Placa de banheiro feminino com o pictograma de terninho e o trocadilho \"Gestoras de Equity\"." },
   "mural-03": { title: "Gestores de Equity", description: "Placa de banheiro masculino com o pictograma de terno e gravata e o trocadilho \"Gestores de Equity\". Faz par com a placa \"Gestoras de Equity\"." },

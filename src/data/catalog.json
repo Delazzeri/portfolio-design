@@ -933,156 +933,156 @@
     {
       "slug": "adesivo-01",
       "title": "Adesivo 1",
-      "source": "arte 06.pdf #1",
+      "source": "adesivos/01 Rumo ao Bilhão.png",
       "images": [
         {
           "src": "/pieces/adesivo-01/01.webp",
           "thumb": "/pieces/adesivo-01/01-thumb.webp",
-          "width": 875,
-          "height": 913
+          "width": 626,
+          "height": 628
         }
       ]
     },
     {
       "slug": "adesivo-02",
       "title": "Adesivo 2",
-      "source": "arte 06.pdf #2",
+      "source": "adesivos/02 LTV.png",
       "images": [
         {
           "src": "/pieces/adesivo-02/01.webp",
           "thumb": "/pieces/adesivo-02/01-thumb.webp",
-          "width": 827,
-          "height": 407
+          "width": 567,
+          "height": 267
         }
       ]
     },
     {
       "slug": "adesivo-03",
       "title": "Adesivo 3",
-      "source": "arte 06.pdf #3",
+      "source": "adesivos/03 Equity não é só para os grandes.png",
       "images": [
         {
           "src": "/pieces/adesivo-03/01.webp",
           "thumb": "/pieces/adesivo-03/01-thumb.webp",
-          "width": 902,
-          "height": 902
+          "width": 567,
+          "height": 567
         }
       ]
     },
     {
       "slug": "adesivo-04",
       "title": "Adesivo 4",
-      "source": "arte 06.pdf #4",
+      "source": "adesivos/04 O faturamento é bom, mas e teu equity.png",
       "images": [
         {
           "src": "/pieces/adesivo-04/01.webp",
           "thumb": "/pieces/adesivo-04/01-thumb.webp",
-          "width": 558,
-          "height": 542
+          "width": 357,
+          "height": 357
         }
       ]
     },
     {
       "slug": "adesivo-05",
       "title": "Adesivo 5",
-      "source": "arte 06.pdf #5",
+      "source": "adesivos/05 Bad to Good, Good to Great.png",
       "images": [
         {
           "src": "/pieces/adesivo-05/01.webp",
           "thumb": "/pieces/adesivo-05/01-thumb.webp",
-          "width": 821,
-          "height": 628
+          "width": 596,
+          "height": 489
         }
       ]
     },
     {
       "slug": "adesivo-06",
       "title": "Adesivo 6",
-      "source": "arte 06.pdf #6",
+      "source": "adesivos/06 Growth Equity.png",
       "images": [
         {
           "src": "/pieces/adesivo-06/01.webp",
           "thumb": "/pieces/adesivo-06/01-thumb.webp",
-          "width": 962,
-          "height": 868
+          "width": 621,
+          "height": 575
         }
       ]
     },
     {
       "slug": "adesivo-07",
       "title": "Adesivo 7",
-      "source": "arte 06.pdf #7",
+      "source": "adesivos/07 Símbolo Vispe.png",
       "images": [
         {
           "src": "/pieces/adesivo-07/01.webp",
           "thumb": "/pieces/adesivo-07/01-thumb.webp",
-          "width": 608,
-          "height": 609
+          "width": 412,
+          "height": 412
         }
       ]
     },
     {
       "slug": "adesivo-08",
       "title": "Adesivo 8",
-      "source": "arte 06.pdf #8",
+      "source": "adesivos/08 EGPI.png",
       "images": [
         {
           "src": "/pieces/adesivo-08/01.webp",
           "thumb": "/pieces/adesivo-08/01-thumb.webp",
-          "width": 759,
-          "height": 932
+          "width": 505,
+          "height": 607
         }
       ]
     },
     {
       "slug": "adesivo-09",
       "title": "Adesivo 9",
-      "source": "arte 06.pdf #9",
+      "source": "adesivos/09 Símbolo Vispe contorno.png",
       "images": [
         {
           "src": "/pieces/adesivo-09/01.webp",
           "thumb": "/pieces/adesivo-09/01-thumb.webp",
-          "width": 581,
-          "height": 586
+          "width": 389,
+          "height": 389
         }
       ]
     },
     {
       "slug": "adesivo-10",
       "title": "Adesivo 10",
-      "source": "arte 06.pdf #10",
+      "source": "adesivos/10 Honre seus compromissos.png",
       "images": [
         {
           "src": "/pieces/adesivo-10/01.webp",
           "thumb": "/pieces/adesivo-10/01-thumb.webp",
-          "width": 1065,
-          "height": 420
+          "width": 734,
+          "height": 367
         }
       ]
     },
     {
       "slug": "adesivo-11",
       "title": "Adesivo 11",
-      "source": "arte 06.pdf #11",
+      "source": "adesivos/11 Vispe Capital.png",
       "images": [
         {
           "src": "/pieces/adesivo-11/01.webp",
           "thumb": "/pieces/adesivo-11/01-thumb.webp",
           "width": 1400,
-          "height": 295
+          "height": 296
         }
       ]
     },
     {
       "slug": "adesivo-12",
       "title": "Adesivo 12",
-      "source": "arte 06.pdf #12",
+      "source": "adesivos/12 VISPE2030.png",
       "images": [
         {
           "src": "/pieces/adesivo-12/01.webp",
           "thumb": "/pieces/adesivo-12/01-thumb.webp",
-          "width": 724,
-          "height": 153
+          "width": 451,
+          "height": 82
         }
       ]
     }
@@ -2524,18 +2524,18 @@
     {
       "slug": "tatuagem",
       "title": "Tatuagem",
-      "source": "tatuagem_1.jpg",
+      "source": "tatuagem_2 braco.jpg",
       "images": [
         {
           "src": "/pieces/tatuagem/01.webp",
           "thumb": "/pieces/tatuagem/01-thumb.webp",
-          "width": 910,
+          "width": 1414,
           "height": 2000
         },
         {
           "src": "/pieces/tatuagem/02.webp",
           "thumb": "/pieces/tatuagem/02-thumb.webp",
-          "width": 1414,
+          "width": 910,
           "height": 2000
         }
       ]

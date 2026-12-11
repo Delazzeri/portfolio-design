@@ -246,15 +246,18 @@ for (const [i, f] of muralFiles.filter((f) => !isSheet(f)).entries()) {
 // Adesivos: folhas recortadas + avulsos (mural/adesivos/). PNG com alfa (borda de corte).
 if (run("mural")) {
   const stickers = [];
-  for (const f of muralFiles.filter(isSheet)) {
+  const loose = SRC + "mural/adesivos/";
+  // Com adesivos avulsos na pasta (recortados pelo Eduardo), a folha não é mais
+  // recortada: eles a substituem (2026-12-11). A folha continua fora do mural.
+  const hasLoose = fs.existsSync(loose) && fs.readdirSync(loose).some(isImg);
+  for (const f of hasLoose ? [] : muralFiles.filter(isSheet)) {
     // ~2400 px de largura (limiares do recorte calibrados para 1178 px: unit ≈ 2).
     const input = /\.pdf$/i.test(f) ? await pdfImage(SRC + "mural/" + f, 3400) : SRC + "mural/" + f;
     const m = await sharp(input).metadata();
     const parts = await splitStickerSheet(input, m.width / 1178);
     parts.forEach((buf, j) => stickers.push({ buf, source: `${f} #${j + 1}` }));
   }
-  const loose = SRC + "mural/adesivos/";
-  if (fs.existsSync(loose))
+  if (hasLoose)
     for (const f of fs.readdirSync(loose).filter(isImg).sort()) {
       const m = await sharp(loose + f).metadata();
       // Já recortado (com alfa): usa como está; com fundo branco: recorta.
