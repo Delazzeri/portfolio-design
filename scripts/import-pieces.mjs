@@ -8,7 +8,8 @@
 // - mural: folha de adesivos (nome com "adesivo", ou em STICKER_SHEETS) é
 //   recortada em adesivos soltos (scripts/stickers.mjs); adesivos avulsos em
 //   mural/adesivos/ entram um por arquivo
-// - monitor: cada pasta vira uma pasta da área de trabalho; dentro, cada
+// - monitor: cada pasta vira uma pasta da área de trabalho (número no começo do
+//   nome = ordem, não aparece: "01_Vispe" → "Vispe"); dentro, cada
 //   imagem/PDF é uma peça (PDF = galeria com todas as páginas); subpastas viram
 //   pastas dentro da pasta (cada imagem dela, uma peça); arquivos soltos ficam
 //   soltos na área de trabalho
@@ -300,7 +301,13 @@ async function savePdfPages(file, slug) {
 }
 /** Título a partir do nome do arquivo: sem extensão nem o formato no fim ("Cardápio JPEG"). */
 const titleOf = (name) =>
-  name.replace(/\.(png|jpe?g|pdf)$/i, "").replace(/\s+(png|jpe?g|pdf)$/i, "").replace(/_s\b/g, "'s").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
+  name.replace(/\.(png|jpe?g|pdf)$/i, "").replace(/\s+(png|jpe?g|pdf)$/i, "").replace(/_s(?=[\s_]|$)/g, "'s").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
+/**
+ * Nome de pasta na área de trabalho: como `titleOf`, sem o número do começo, que
+ * só dá a ordem ("02_Phill_s_Burguer" → "Phill's Burguer", "05_Aplicações_e_Posts"
+ * → "Aplicações e Posts").
+ */
+const folderTitleOf = (name) => titleOf(name).replace(/^\d+\s*[-.]?\s+/, "");
 const monitorDir = SRC + "monitor/";
 if (run("monitor") && fs.existsSync(monitorDir)) {
   const isArt = (f) => isImg(f) || /.pdf$/i.test(f);
@@ -324,8 +331,8 @@ if (run("monitor") && fs.existsSync(monitorDir)) {
       slug,
       title: titleOf(name),
       source: [folder, subfolder, name].filter(Boolean).join("/"),
-      ...(folder ? { folder: titleOf(folder) } : {}),
-      ...(subfolder ? { subfolder: titleOf(subfolder) } : {}),
+      ...(folder ? { folder: folderTitleOf(folder) } : {}),
+      ...(subfolder ? { subfolder: folderTitleOf(subfolder) } : {}),
       images,
     });
     console.log("monitor", slug, images.length);

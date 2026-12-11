@@ -320,6 +320,8 @@ body {
   line-height: 1.1;
   text-align: center;
   overflow-wrap: break-word;
+  /* Palavra maior que o ícone ("Apresentação"): quebra na sílaba, com hífen. */
+  hyphens: auto;
   /* Nomes compridos (pastas reais): 2 linhas e reticências, sem invadir o ícone de baixo. */
   display: -webkit-box;
   -webkit-box-orient: vertical;
