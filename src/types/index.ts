@@ -15,6 +15,11 @@ export type PieceCategory =
   | "ui"
   | "social"
   | "process"
+  | "print" // impressos: mural, adesivos
+  | "merch" // brindes: canecas, canetas, copos, agendas
+  | "apparel" // roupas
+  | "tattoo"
+  | "web" // sites (monitor direito)
   | "other";
 
 export type Piece = {

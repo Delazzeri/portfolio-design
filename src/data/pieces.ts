@@ -285,10 +285,10 @@ const livros: Piece[] = (catalog.livros as CatalogBook[]).map((e) => ({
 }));
 
 /** Artes presas no mural de cortiça (com adesivos, até 5 aparecem). */
-const mural: Piece[] = catalog.mural.map((e) => fromCatalog(e, "social", "Arte", "mural"));
+const mural: Piece[] = catalog.mural.map((e) => fromCatalog(e, "print", "Arte", "mural"));
 
 /** Adesivos espalhados pelo mural (cada um clicável, com descrição). */
-const adesivos: Piece[] = catalog.adesivos.map((e) => ({ ...fromCatalog(e, "branding", "Adesivo", "adesivos"), sticker: true }));
+const adesivos: Piece[] = catalog.adesivos.map((e) => ({ ...fromCatalog(e, "print", "Adesivo", "adesivos"), sticker: true }));
 
 /**
  * Rascunhos nos papéis presos na lateral da mesa (3 papéis). Vêm de
@@ -307,7 +307,7 @@ const rascunhos: Piece[] = catalog.rascunhos.length
  * estiver vazia, PLACEHOLDER.
  */
 const roupas: Piece[] = catalog.roupas.length
-  ? catalog.roupas.map((e) => fromCatalog(e, "branding", "Peça de roupa", "roupas"))
+  ? catalog.roupas.map((e) => fromCatalog(e, "apparel", "Peça de roupa", "roupas"))
   : [1, 2, 3, 4].map((i) =>
       placeholder({ slug: `roupa-exemplo-${i}`, title: `Roupa de exemplo ${i}`, category: "branding", count: 1, width: 1200, height: 1200 }),
     );
@@ -318,8 +318,8 @@ const roupas: Piece[] = catalog.roupas.length
  * a pasta estiver vazia, PLACEHOLDER (desenho provisório de make-tattoo.mjs).
  */
 const tatuagem: Piece[] = catalog.tatuagem.length
-  ? catalog.tatuagem.map((e) => fromCatalog(e, "other", "Tatuagem", "tatuagem"))
-  : [placeholder({ slug: "tatuagem", title: "Tatuagem de exemplo", category: "other", count: 1, width: 900, height: 1200 })];
+  ? catalog.tatuagem.map((e) => fromCatalog(e, "tattoo", "Tatuagem", "tatuagem"))
+  : [placeholder({ slug: "tatuagem", title: "Tatuagem de exemplo", category: "tattoo", count: 1, width: 900, height: 1200 })];
 
 /**
  * Área de trabalho do monitor principal. Vem de art-source/pecas/monitor (import,
@@ -329,11 +329,13 @@ const tatuagem: Piece[] = catalog.tatuagem.length
  */
 type CatalogMonitor = CatalogEntry & { folder?: string; subfolder?: string };
 const monitorEntries: CatalogMonitor[] = catalog.monitor;
-/** Categoria só pelo que o próprio nome diz (identidade visual, brand…). */
-const monitorCategory = (e: CatalogMonitor): PieceCategory =>
-  /identidade|brand|logo/i.test(`${e.folder ?? ""} ${e.title}`) ? "branding" : "other";
+/**
+ * Desde 2026-12-11 as pastas do monitor são por empresa, com a identidade de
+ * cada uma (MIV, logos, cores, padrões, aplicações): tudo é identidade visual.
+ */
+const monitorCategory = (): PieceCategory => "branding";
 const telas: Piece[] = monitorEntries.length
-  ? monitorEntries.map((e) => fromCatalog(e, monitorCategory(e), e.title))
+  ? monitorEntries.map((e) => fromCatalog(e, monitorCategory(), e.title))
   : [1, 2, 3, 4].map((i) =>
       placeholder({
         slug: `tela-exemplo-${i}`,
@@ -370,27 +372,27 @@ export const monitorFolders: DesktopFolder[] = monitorEntries.length
     ];
 
 /** Capas da agenda (setas trocam; a escolhida fica na agenda da mesa). `images` = [frente, contracapa]. */
-const objetos: Piece[] = catalog.agendas.map((e) => fromCatalog(e, "editorial", "Capa da agenda", "agendas"));
+const objetos: Piece[] = catalog.agendas.map((e) => fromCatalog(e, "merch", "Capa da agenda", "agendas"));
 
 /**
  * Estilos da caneca (setas trocam; o escolhido fica estampado na caneca).
  * `images[0]` = estampa que envolve a caneca (proporção 2,4:1): arte 1 na
  * metade esquerda, arte 2 na direita; a alça fica na emenda (bordas da imagem).
  */
-const canecas: Piece[] = catalog.canecas.map((e) => fromCatalog(e, "other", "Estampa da caneca", "canecas"));
+const canecas: Piece[] = catalog.canecas.map((e) => fromCatalog(e, "merch", "Estampa da caneca", "canecas"));
 
 /**
  * Designs da caneta (setas trocam; o escolhido envolve a caneta 3D e dá a cor da
  * caneta do porta-canetas). `images[0]` = arte do corpo, 3 : 1, ponta à esquerda.
  */
-const canetas: Piece[] = catalog.canetas.map((e) => fromCatalog(e, "other", "Design da caneta", "canetas"));
+const canetas: Piece[] = catalog.canetas.map((e) => fromCatalog(e, "merch", "Design da caneta", "canetas"));
 
 /**
  * Modelos do copo ECO (copo d'água da mesa; setas trocam, o escolhido fica no
  * copo). `images[0]` = estampa que envolve o copo (2 : 1): arte 1 na metade
  * esquerda (de frente), arte 2 na direita.
  */
-const copos: Piece[] = catalog.copos.map((e) => fromCatalog(e, "other", "Estampa do copo", "copos"));
+const copos: Piece[] = catalog.copos.map((e) => fromCatalog(e, "merch", "Estampa do copo", "copos"));
 
 /**
  * Peças mobile (celular da mesa). As imagens de uma peça são telas empilhadas
@@ -409,7 +411,7 @@ const mobile: Piece[] = [
 const sites: Piece[] = catalog.sites.flatMap((e) => {
   const site = SITES[e.slug];
   if (!site) return [];
-  const piece = fromCatalog(e, "ui", "Página do site", "sites");
+  const piece = fromCatalog(e, "web", "Página do site", "sites");
   return [{ ...piece, client: piece.client ?? e.title, description: piece.description ?? SITE_DESCRIPTION, site }];
 });
 

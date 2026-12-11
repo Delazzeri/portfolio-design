@@ -30,11 +30,12 @@ export function WebcamOverlay({ zoom = 1 }: WebcamOverlayProps) {
         REC
       </div>
 
-      {/* Câmera */}
-      <div className="font-pixel absolute top-[3%] right-[2.5%] text-[clamp(14px,2.2vw,28px)] leading-none text-white/85 drop-shadow-[2px_2px_0_rgba(0,0,0,0.85)]">
-        CAM 01
-        {zoom > 1.01 && <span className="ml-3 text-(--accent)">ZOOM {zoom.toFixed(1)}×</span>}
-      </div>
+      {/* Zoom da câmera (só com zoom; não há "CAM 02", então sem "CAM 01", pedido do Eduardo) */}
+      {zoom > 1.01 && (
+        <div className="font-pixel absolute top-[3%] right-[2.5%] text-[clamp(14px,2.2vw,28px)] leading-none text-(--accent) drop-shadow-[2px_2px_0_rgba(0,0,0,0.85)]">
+          ZOOM {zoom.toFixed(1)}×
+        </div>
+      )}
 
       {/* Timestamp */}
       <div className="font-pixel absolute bottom-[3%] left-[2.5%] text-[clamp(14px,2.2vw,28px)] leading-none whitespace-pre text-white/90 tabular-nums drop-shadow-[2px_2px_0_rgba(0,0,0,0.85)]">

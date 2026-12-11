@@ -190,6 +190,8 @@ export function RoomScene() {
   const sceneRef = useRef<HTMLDivElement>(null);
   const listButtonRef = useRef<HTMLButtonElement>(null);
   const [listOpen, setListOpen] = useState(false);
+  /** Botão "Contato": o "Sobre mim" abre já rolado até o "Fale comigo". */
+  const [jumpToContact, setJumpToContact] = useState(false);
 
   /** Última peça aberta / último foco, para devolver o foco do teclado. */
   const lastSlugRef = useRef<string | null>(null);
@@ -722,7 +724,12 @@ export function RoomScene() {
       )}
       {/* Personagem: "Sobre mim" com o contato, ao lado da cena (como a assistente) */}
       {focusHotspot?.collection?.layout === "about" && !cameraMoving && (
-        <AboutView onGuestbook={() => pushSearchParam(FOCUS_PARAM, GUESTBOOK_ID)} onClose={exitZoom} />
+        <AboutView
+          onGuestbook={() => pushSearchParam(FOCUS_PARAM, GUESTBOOK_ID)}
+          onClose={exitZoom}
+          scrollToContact={jumpToContact}
+          onContactShown={() => setJumpToContact(false)}
+        />
       )}
       {/* Caderno de recados aberto, por cima da cena (no celular, uma página por vez) */}
       {focusHotspot?.collection?.layout === "guestbook" && !cameraMoving && (
@@ -738,6 +745,7 @@ export function RoomScene() {
             onClick={() => {
               rawX.set(0);
               rawY.set(0);
+              setJumpToContact(true);
               pushSearchParam(FOCUS_PARAM, ABOUT_ID);
             }}
             className="scene-btn font-pixel"

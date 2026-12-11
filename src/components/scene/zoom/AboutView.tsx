@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { about } from "@/data/about";
 import {
   INSTAGRAM_URL,
@@ -46,10 +46,36 @@ function ListSection({ title, items }: { title: string; items: string[] }) {
  * `src/data/about.ts` e o contato (LinkedIn, Instagram, e-mail, WhatsApp).
  * E-mail e telefone só são montados aqui, no navegador.
  * `onGuestbook` leva ao caderno de recados; `onClose` sai do zoom (no celular o
- * painel cobre o "← Voltar").
+ * painel cobre o "← Voltar"). Com `scrollToContact` (botão "Contato"), abre já
+ * rolado até o "Fale comigo" e avisa por `onContactShown`.
  */
-export function AboutView({ onGuestbook, onClose }: { onGuestbook: () => void; onClose: () => void }) {
+export function AboutView({
+  onGuestbook,
+  onClose,
+  scrollToContact = false,
+  onContactShown,
+}: {
+  onGuestbook: () => void;
+  onClose: () => void;
+  scrollToContact?: boolean;
+  onContactShown?: () => void;
+}) {
   const reduceMotion = useReducedMotion();
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!scrollToContact) return;
+    const body = bodyRef.current;
+    const contact = contactRef.current;
+    if (body && contact) {
+      const top = contact.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
+      body.scrollTo({ top: Math.max(0, top - 8), behavior: reduceMotion ? "auto" : "smooth" });
+      // Leva o foco do teclado para lá também (sem rolar de novo).
+      contact.focus({ preventScroll: true });
+    }
+    onContactShown?.();
+  }, [scrollToContact, onContactShown, reduceMotion]);
   const [copied, setCopied] = useState(false);
   const email = contactEmail();
   const tools = [...contactProfile.tools, ...about.extraTools.filter((x) => !contactProfile.tools.includes(x))];
@@ -87,7 +113,7 @@ export function AboutView({ onGuestbook, onClose }: { onGuestbook: () => void; o
         </button>
       </header>
 
-      <div className="about-body">
+      <div ref={bodyRef} className="about-body">
         {about.availability && <p className="about-text">{about.availability}</p>}
 
         <p className="about-text">{about.summary ?? contactProfile.linkedinBio}</p>
@@ -105,7 +131,7 @@ export function AboutView({ onGuestbook, onClose }: { onGuestbook: () => void; o
           </ul>
         </Fold>
 
-        <section className="about-section">
+        <section ref={contactRef} tabIndex={-1} aria-label="Fale comigo" className="about-section outline-none">
           <h3 className="about-h">Fale comigo</h3>
           <div className="about-contacts">
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="about-btn" data-zoom-item="">

@@ -16,26 +16,42 @@ type PieceListProps = {
 
 type Group = { label: string; pieces: Piece[] };
 
-/** Agrupa as peças pelo objeto da cena onde estão (estante, mural, parede…). */
+/**
+ * Agrupa as peças pelo objeto da cena onde estão (estante, mural, monitor…).
+ * Objeto com uma peça só (tatuagem, agenda…) vira um grupo com o nome dele; uma
+ * peça que não está em objeto nenhum entra no grupo de mesma categoria (a
+ * Tatuagem Oriental vai para "Tatuagem") ou, sem nenhum, em "Outros".
+ */
 function groupPieces(hotspots: Hotspot[], pieces: Piece[]): Group[] {
   const bySlug = new Map(pieces.map((p) => [p.slug, p]));
   const used = new Set<string>();
   const groups: Group[] = [];
-  const walls: Piece[] = [];
+  const add = (label: string, list: Piece[]) => {
+    const fresh = list.filter((p) => !used.has(p.slug));
+    if (!fresh.length) return;
+    fresh.forEach((p) => used.add(p.slug));
+    const same = groups.find((g) => g.label === label);
+    if (same) same.pieces.push(...fresh);
+    else groups.push({ label, pieces: fresh });
+  };
   for (const h of hotspots) {
     if (h.collection) {
       const list = h.collection.pieceSlugs.flatMap((s) => (bySlug.has(s) ? [bySlug.get(s) as Piece] : []));
-      list.forEach((p) => used.add(p.slug));
-      const label = h.collection.title ? `${t(h.label)} · ${t(h.collection.title)}` : t(h.label);
-      if (list.length) groups.push({ label, pieces: list });
+      add(h.collection.title ? `${t(h.label)} · ${t(h.collection.title)}` : t(h.label), list);
     } else if (h.pieceSlug && bySlug.has(h.pieceSlug)) {
-      used.add(h.pieceSlug);
-      walls.push(bySlug.get(h.pieceSlug) as Piece);
+      add(t(h.label), [bySlug.get(h.pieceSlug) as Piece]);
     }
   }
-  if (walls.length) groups.unshift({ label: "Quadros", pieces: walls });
-  const rest = pieces.filter((p) => !used.has(p.slug));
-  if (rest.length) groups.push({ label: "Outros", pieces: rest });
+  const others: Piece[] = [];
+  for (const p of pieces) {
+    if (used.has(p.slug)) continue;
+    const home = groups.find((g) => g.pieces.length > 0 && g.pieces.every((q) => q.category === p.category));
+    if (home) {
+      home.pieces.push(p);
+      used.add(p.slug);
+    } else others.push(p);
+  }
+  if (others.length) groups.push({ label: "Outros", pieces: others });
   return groups;
 }
 
@@ -121,8 +137,10 @@ export function PieceList({ hotspots, pieces, onSelect, onClose }: PieceListProp
                     </span>
                     <span className="mt-0.5 block text-sm text-white/55">
                       {t(categoryLabels[piece.category])}
+                      {piece.client ? ` · ${piece.client}` : ""}
                       {piece.year ? ` · ${piece.year}` : ""}
-                      {piece.images.length > 1 ? ` · ${piece.images.length} imagens` : ""}
+                      {/* Sites: as imagens são blocos da mesma página, não conta */}
+                      {piece.images.length > 1 && !piece.site ? ` · ${piece.images.length} imagens` : ""}
                     </span>
                   </span>
                 </button>
