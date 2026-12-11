@@ -161,6 +161,11 @@ export type Hotspot = {
   id: string;
   /** Peça única: clicar dá zoom no objeto e abre a peça. */
   pieceSlug: string | null; // null = hotspot decorativo/ainda sem peça
+  /**
+   * Peça única com irmãs: no visualizador, setas/← →/swipe trocam entre estas
+   * (como a galeria do quadro). Ex.: tatuagem = Mitologias e Oriental.
+   */
+  pieceSet?: string[];
   /** Várias peças: clicar dá zoom e mostra as peças no objeto. */
   collection?: HotspotCollection;
   /** Objeto interativo sem peça (ex.: acender/apagar a luminária). */

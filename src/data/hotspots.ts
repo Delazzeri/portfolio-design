@@ -229,6 +229,8 @@ export const hotspots: Hotspot[] = [
     id: "tatuagem",
     // Antebraço do personagem com a tatuagem (camada tattoo.png, scripts/make-tattoo.mjs).
     pieceSlug: groupSlugs.tatuagem[0] ?? null,
+    // As duas tatuagens no visualizador, trocadas com as setas (pedido do Eduardo).
+    pieceSet: groupSlugs.tatuagem,
     label: { pt: "Tatuagem", en: "Tattoo" },
     rect: { left: 48.1, top: 65.5, width: 7.5, height: 8.3 },
   },

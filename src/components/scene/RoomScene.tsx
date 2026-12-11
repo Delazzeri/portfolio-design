@@ -115,7 +115,10 @@ function desktopParts(h: HotspotData): { folders: DesktopFolderView[]; files: Pi
 
 /** Hotspot onde a peça está (peça única ou dentro de uma coleção). */
 function hotspotForPiece(slug: string): HotspotData | null {
-  return hotspots.find((h) => h.pieceSlug === slug || h.collection?.pieceSlugs.includes(slug)) ?? null;
+  return (
+    hotspots.find((h) => h.pieceSlug === slug || h.pieceSet?.includes(slug) || h.collection?.pieceSlugs.includes(slug)) ??
+    null
+  );
 }
 
 function hotspotTitle(h: HotspotData, lampOn: boolean): string {
@@ -165,6 +168,19 @@ export function RoomScene() {
 
   // Site: a página rola no monitor, sem o visualizador (ver o efeito abaixo).
   const modalPiece = openPiece?.site ? null : openPiece;
+  /** Peça de um conjunto (tatuagens): as setas do visualizador trocam de peça, sem novo passo no histórico. */
+  const setSlugs = modalPiece ? (pieceHotspot?.pieceSet ?? null) : null;
+  const setIndex = modalPiece && setSlugs ? setSlugs.indexOf(modalPiece.slug) : -1;
+  const modalSet =
+    setSlugs && setIndex >= 0 && setSlugs.length > 1
+      ? {
+          index: setIndex,
+          count: setSlugs.length,
+          onStep: (step: 1 | -1) =>
+            replaceSearchParams({ [PIECE_PARAM]: setSlugs[(setIndex + step + setSlugs.length) % setSlugs.length] }),
+          preload: getPieces(setSlugs).flatMap((p) => (p.slug === modalPiece?.slug || !p.images[0] ? [] : [p.images[0].src])),
+        }
+      : null;
   /** Projeto mostrado em cada tela (por id do hotspot). */
   const [screenIndex, setScreenIndex] = useState<Record<string, number>>(readSelection);
   useEffect(() => {
@@ -778,8 +794,9 @@ export function RoomScene() {
       <AnimatePresence onExitComplete={restoreFocus}>
         {modalPiece && (
           <PieceViewer
-            key={modalPiece.slug}
+            key={modalSet ? `set:${pieceHotspot?.id}` : modalPiece.slug}
             piece={modalPiece}
+            set={modalSet ?? undefined}
             delay={modalDelay}
             onClose={close}
             onComment={() => commentOn(modalPiece.slug)}

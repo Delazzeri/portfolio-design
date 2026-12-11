@@ -18,9 +18,14 @@ type PieceViewerProps = {
   delay?: number;
   /** Deixar um recado sobre a peça (abre o caderno de recados com ela marcada). */
   onComment?: () => void;
+  /**
+   * Conjunto de peças (ex.: as duas tatuagens): com uma imagem só, as setas,
+   * ← → e o swipe trocam de peça em vez de imagem.
+   */
+  set?: { index: number; count: number; onStep: (step: 1 | -1) => void; preload?: string[] };
 };
 
-export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0, onComment }: PieceViewerProps) {
+export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0, onComment, set }: PieceViewerProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -30,24 +35,46 @@ export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0, onCom
   /** Livro com PDF: mostra o PDF no lugar da galeria. */
   const pdf = piece.pdf;
   const count = pdf ? 0 : piece.images.length;
-  const [index, setIndex] = useState(() => Math.min(Math.max(0, initialIndex), Math.max(0, piece.images.length - 1)));
+  // A imagem volta para a 1ª quando a peça troca (conjunto de peças).
+  const [pos, setPos] = useState(() => ({
+    slug: piece.slug,
+    index: Math.min(Math.max(0, initialIndex), Math.max(0, piece.images.length - 1)),
+  }));
+  const index = pos.slug === piece.slug ? pos.index : 0;
   const image = piece.images[index];
 
+  const goImage = useCallback(
+    (step: 1 | -1) => setPos((p) => ({ slug: piece.slug, index: ((p.slug === piece.slug ? p.index : 0) + step + count) % count })),
+    [count, piece.slug],
+  );
+  /** Setas trocam de peça quando a peça é de um conjunto e tem uma imagem só. */
+  const pieceNav = count <= 1 && set && set.count > 1 ? set : null;
+  const navCount = pieceNav ? pieceNav.count : count;
   const go = useCallback(
-    (step: 1 | -1) => setIndex((i) => (i + step + count) % count),
-    [count],
+    (step: 1 | -1) => (pieceNav ? pieceNav.onStep(step) : goImage(step)),
+    [pieceNav, goImage],
   );
 
-  // ← → trocam de imagem.
+  // ← → trocam de imagem (ou de peça, num conjunto).
   useEffect(() => {
-    if (count <= 1) return;
+    if (navCount <= 1) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") go(1);
       else if (e.key === "ArrowLeft") go(-1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [count, go]);
+  }, [navCount, go]);
+
+  // Pré-carrega as imagens das outras peças do conjunto (troca sem esperar).
+  const preloadKey = set?.preload?.join("\n") ?? "";
+  useEffect(() => {
+    for (const src of preloadKey ? preloadKey.split("\n") : []) {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = src;
+    }
+  }, [preloadKey]);
 
   // Pré-carrega a próxima imagem da galeria.
   useEffect(() => {
@@ -120,10 +147,16 @@ export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0, onCom
             <ZoomPan
               key={image.src}
               image={image}
-              onSwipe={count > 1 ? go : undefined}
+              onSwipe={navCount > 1 ? go : undefined}
             />
           )}
-          <Gallery index={index} count={count} onPrev={() => go(-1)} onNext={() => go(1)} />
+          <Gallery
+            index={pieceNav ? pieceNav.index : index}
+            count={navCount}
+            onPrev={() => go(-1)}
+            onNext={() => go(1)}
+            unit={pieceNav ? "piece" : "image"}
+          />
         </div>
         )}
 

@@ -5,6 +5,8 @@ type GalleryProps = {
   count: number;
   onPrev: () => void;
   onNext: () => void;
+  /** O que as setas trocam: imagens da peça (padrão) ou peças de um conjunto. */
+  unit?: "image" | "piece";
 };
 
 function Arrow({ direction }: { direction: "left" | "right" }) {
@@ -23,15 +25,16 @@ function Arrow({ direction }: { direction: "left" | "right" }) {
 }
 
 /** Setas laterais e indicador "2 / 8". Não renderiza nada com uma imagem só. */
-export function Gallery({ index, count, onPrev, onNext }: GalleryProps) {
+export function Gallery({ index, count, onPrev, onNext, unit = "image" }: GalleryProps) {
   if (count <= 1) return null;
+  const word = unit === "piece" ? "Peça" : "Imagem";
 
   return (
     <>
       <button
         type="button"
         onClick={onPrev}
-        aria-label="Imagem anterior"
+        aria-label={`${word} anterior`}
         className="viewer-btn absolute top-1/2 left-2 z-10 size-11 -translate-y-1/2 border-2 border-[#2a2a2f] bg-[#111113]/90 shadow-[2px_2px_0_0_#000]"
       >
         <Arrow direction="left" />
@@ -39,7 +42,7 @@ export function Gallery({ index, count, onPrev, onNext }: GalleryProps) {
       <button
         type="button"
         onClick={onNext}
-        aria-label="Próxima imagem"
+        aria-label={unit === "piece" ? "Próxima peça" : "Próxima imagem"}
         className="viewer-btn absolute top-1/2 right-2 z-10 size-11 -translate-y-1/2 border-2 border-[#2a2a2f] bg-[#111113]/90 shadow-[2px_2px_0_0_#000]"
       >
         <Arrow direction="right" />
@@ -48,7 +51,7 @@ export function Gallery({ index, count, onPrev, onNext }: GalleryProps) {
         aria-live="polite"
         className="font-pixel absolute bottom-3 left-3 z-10 border-2 border-[#2a2a2f] bg-[#111113]/90 px-2 py-1 text-lg leading-none text-white tabular-nums shadow-[2px_2px_0_0_#000]"
       >
-        <span className="sr-only">Imagem </span>
+        <span className="sr-only">{word} </span>
         {index + 1} / {count}
       </p>
     </>
