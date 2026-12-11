@@ -10,8 +10,9 @@ import type { LocalizedText } from "@/types";
  */
 export const tv: { url: string; title: LocalizedText; description?: LocalizedText } = {
   url: "https://www.youtube.com/watch?v=C3egR831630",
-  // Título do próprio vídeo no YouTube (canal Vispe). PENDENTE com o Eduardo: a descrição.
+  // Título do próprio vídeo no YouTube (canal Vispe).
   title: { pt: "Como escalar no modelo de franquias sem quebrar a operação, com Max Satiro | EquityTalks 030" },
+  description: { pt: "EquityTalks, o podcast da Vispe Capital." },
 };
 
 /** Código do vídeo a partir do link (ou null se não reconhecer). */

@@ -59,6 +59,7 @@ export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0, onCom
   }, [index, count, piece.images]);
 
   const meta: { label: string; value: string }[] = [
+    ...(piece.client ? [{ label: "Cliente", value: piece.client }] : []),
     { label: "Categoria", value: t(categoryLabels[piece.category]) },
     ...(piece.year ? [{ label: "Ano", value: String(piece.year) }] : []),
     ...(piece.tools?.length ? [{ label: "Ferramentas", value: piece.tools.join(", ") }] : []),

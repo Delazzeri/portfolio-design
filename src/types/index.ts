@@ -23,6 +23,8 @@ export type Piece = {
   description?: LocalizedText;
   category: PieceCategory;
   year?: number;
+  /** Empresa para quem a peça foi feita (só o que o Eduardo informar). */
+  client?: string;
   tools?: string[]; // ex.: ["Photoshop", "Illustrator"]
   images: PieceImage[]; // 1 = peça única; várias = galeria
   /** Lombada, para livros na estante. Sem imagem, é desenhada com cor + título. */
