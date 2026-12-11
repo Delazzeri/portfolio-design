@@ -42,7 +42,7 @@ export const about: AboutInfo = {
     "2026 (jun–set): desenvolvedor front-end freelance na Judice. Repaginação do front-end de um site integrado ao sistema da empresa (React, TypeScript e Tailwind CSS).",
     "2026 (mai–ago): desenvolvedor web freelance na UniDiFranco. Site institucional em WordPress e Elementor, com layouts responsivos.",
   ],
-  education: ["Ciência da Computação (bacharelado), Centro Universitário Cesuca, 2024–2028 (em andamento)."],
+  education: ["Ciência da Computação (bacharelado), Centro Universitário Cesuca, 2024–2027 (em andamento)."],
   services: [
     "Identidade visual e construção de marca",
     "Conteúdo e peças para redes sociais",
