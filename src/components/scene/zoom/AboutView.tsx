@@ -78,10 +78,9 @@ export function AboutView({ onGuestbook, onClose }: { onGuestbook: () => void; o
         <div className="min-w-0">
           <p className="about-kicker">Sobre mim</p>
           <h2 className="about-name">{contactProfile.name}</h2>
-          <p className="about-role">
-            {contactProfile.role}
-            {about.location ? ` · ${about.location}` : ""}
-          </p>
+          <p className="about-role">{contactProfile.role}</p>
+          {/* Cidade sempre na linha de baixo (pedido do Eduardo). */}
+          {about.location && <p className="about-role">{about.location}</p>}
         </div>
         <button type="button" onClick={onClose} className="about-close" aria-label="Fechar">
           ×
