@@ -388,13 +388,16 @@ if (run("tatuagem") && fs.existsSync(tattooDir)) {
   const all = fs.readdirSync(tattooDir).filter((f) => isImg(f) || /.pdf$/i.test(f)).sort();
   const main = all.find((f) => /bra[cç]o|manga/i.test(f)) ?? all[0];
   const files = main ? [main, ...all.filter((f) => f !== main)] : [];
-  const images = [];
-  for (const [j, f] of files.entries()) {
+  // Cada desenho é uma peça (2026-12-11): o do braço é "tatuagem" (o hotspot
+  // aponta para ele); os outros, "tatuagem-<nome do arquivo>".
+  fs.rmSync(OUT + "tatuagem", { recursive: true, force: true });
+  for (const f of files) {
+    const slug = f === main ? "tatuagem" : `tatuagem-${slugify(f.replace(/\.\w+$/, "").replace(/^tatuagem[_\s-]*/i, ""))}`;
     const input = /.pdf$/i.test(f) ? await pdfImage(tattooDir + f, 2400) : tattooDir + f;
-    images.push(await saveImage(input, "tatuagem", String(j + 1).padStart(2, "0"), { full: 2000, thumb: 480 }));
+    const img = await saveImage(input, slug, "01", { full: 2000, thumb: 480 });
+    catalog.tatuagem.push({ slug, title: "Tatuagem", source: f, images: [img] });
+    console.log("tatuagem", slug, f);
   }
-  if (images.length) catalog.tatuagem.push({ slug: "tatuagem", title: "Tatuagem", source: main, images });
-  console.log("tatuagem", images.length);
 }
 
 // Canecas (estampa = textura da volta inteira: arte 1 na metade esquerda, arte 2 na direita)

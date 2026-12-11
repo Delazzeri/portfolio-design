@@ -24,24 +24,25 @@ export type SiteDetails = {
   note?: LocalizedText;
 };
 
-const CODE: LocalizedText = { pt: "Desenvolvimento sob medida", en: "Custom-coded" };
+const NEXT: LocalizedText = { pt: "Next.js, React, TypeScript e Tailwind CSS", en: "Next.js, React, TypeScript and Tailwind CSS" };
+const NEXT_DB: LocalizedText = { pt: "Next.js, React, TypeScript, Tailwind CSS e Supabase", en: "Next.js, React, TypeScript, Tailwind CSS and Supabase" };
 const IN_REVIEW: LocalizedText = {
   pt: "Em fase de aprovação pelo cliente: o link é o da versão de homologação.",
   en: "Awaiting client approval: the link points to the staging version.",
 };
 
 export const SITES: Record<string, SiteDetails> = {
-  "site-tecnomola": { url: "https://tecnomola.vercel.app/", platform: CODE, note: IN_REVIEW },
+  "site-tecnomola": { url: "https://tecnomola.vercel.app/", platform: NEXT_DB, note: IN_REVIEW },
   "site-vispe-capital": {
     url: "https://vispe.vercel.app/",
-    platform: CODE,
+    platform: NEXT_DB,
     note: {
       pt: "Versão entregue por mim. O site oficial recebeu ajustes posteriores da equipe interna da empresa.",
       en: "The version I delivered. The official site was later updated by the company's in-house team.",
     },
   },
-  "site-judice": { url: "https://judice.vercel.app/", platform: CODE, note: IN_REVIEW },
-  "site-unidifranco": { url: "https://unidifranco.com.br/", platform: { pt: "WordPress", en: "WordPress" } },
+  "site-judice": { url: "https://judice.vercel.app/", platform: NEXT, note: IN_REVIEW },
+  "site-unidifranco": { url: "https://unidifranco.com.br/", platform: { pt: "WordPress e Elementor", en: "WordPress and Elementor" } },
 };
 
 /** Endereço curto, como na barra do navegador ("tecnomola.vercel.app"). */

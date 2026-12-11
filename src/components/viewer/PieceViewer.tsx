@@ -134,8 +134,19 @@ export function PieceViewer({ piece, onClose, initialIndex = 0, delay = 0, onCom
           </h2>
 
           {piece.description && (
-            <p className="text-sm leading-relaxed text-white/75">{t(piece.description)}</p>
+            <p className="text-sm leading-relaxed whitespace-pre-line text-white/75">{t(piece.description)}</p>
           )}
+
+          {piece.link &&
+            (piece.link.url ? (
+              <a href={piece.link.url} target="_blank" rel="noopener noreferrer" className="scene-btn font-pixel self-start no-underline">
+                {t(piece.link.label)} ↗
+              </a>
+            ) : (
+              <button type="button" disabled className="scene-btn font-pixel cursor-not-allowed self-start opacity-50">
+                {t(piece.link.label)} · em breve
+              </button>
+            ))}
 
           <dl className="space-y-3 text-sm">
             {meta.map((m) => (

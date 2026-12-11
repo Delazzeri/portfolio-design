@@ -2531,10 +2531,17 @@
           "thumb": "/pieces/tatuagem/01-thumb.webp",
           "width": 1414,
           "height": 2000
-        },
+        }
+      ]
+    },
+    {
+      "slug": "tatuagem-1",
+      "title": "Tatuagem",
+      "source": "tatuagem_1.jpg",
+      "images": [
         {
-          "src": "/pieces/tatuagem/02.webp",
-          "thumb": "/pieces/tatuagem/02-thumb.webp",
+          "src": "/pieces/tatuagem-1/01.webp",
+          "thumb": "/pieces/tatuagem-1/01-thumb.webp",
           "width": 910,
           "height": 2000
         }

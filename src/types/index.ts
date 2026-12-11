@@ -25,6 +25,8 @@ export type Piece = {
   year?: number;
   /** Empresa para quem a peça foi feita (só o que o Eduardo informar). */
   client?: string;
+  /** Link externo no visualizador (ex.: Reels). `url: null` = botão bloqueado, "em breve". */
+  link?: { url: string | null; label: LocalizedText };
   tools?: string[]; // ex.: ["Photoshop", "Illustrator"]
   images: PieceImage[]; // 1 = peça única; várias = galeria
   /** Lombada, para livros na estante. Sem imagem, é desenhada com cor + título. */
