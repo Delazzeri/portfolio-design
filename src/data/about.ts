@@ -3,7 +3,7 @@
  * responder. Ela responde SÓ com o que estiver aqui e em `contact.ts`; o que
  * ficar vazio (null ou lista vazia), ela diz que não sabe e indica o contato.
  *
- * Preenchido em 2026-12-11 com o PDF do LinkedIn do Eduardo (cidade: ele informou).
+ * Preenchido em 2026-12-11 com o PDF do LinkedIn do Eduardo (idiomas: ele informou).
  * O que estiver vazio continua vazio de propósito (não inventar).
  * Escreva em frases curtas, em pt-BR.
  */
@@ -33,7 +33,7 @@ export type AboutInfo = {
 };
 
 export const about: AboutInfo = {
-  location: "Cachoeirinha, RS",
+  location: "Porto Alegre, RS",
   summary:
     "Designer gráfico e desenvolvedor web. Desde 2025 cuido do marketing, da identidade visual e do site da Vispe Capital, e faço projetos freelance de marca e de sites institucionais. Levo o design criado no Figma e no pacote Adobe para o código, com React, TypeScript e Tailwind CSS.",
   experience: [
@@ -55,7 +55,7 @@ export const about: AboutInfo = {
   extraTools: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Supabase", "WordPress", "Elementor"],
   availableForWork: true,
   availability: null,
-  languages: [],
+  languages: ["Português (nativo)", "Inglês (intermediário)"],
   interests: [],
   faq: [],
 };
